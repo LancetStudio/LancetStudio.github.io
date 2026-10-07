@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh" data-color-scheme="Light">
+<head>
+{{HEAD}}
+</head>
+<body class="{{BODY_CLASS}}">
+    <a class="ls-skip" href="#ls-main" data-i18n="skipToContent">跳到正文</a>
+    <p class="ls-visually-hidden" aria-live="polite" aria-atomic="true" data-language-status></p>
+    <div class="ls-site">
+        <header class="ls-header" data-site-header>
+    <div class="ls-container ls-header__inner">
+        <a class="ls-brand" href="/" rel="home" aria-label="柳叶刀科技工作室 · Lancet Studio">
+            <span class="ls-brand__mark" aria-hidden="true">
+                <img src="/assets/images/lancet-studio-mark.svg" width="42" height="42" alt="">
+            </span>
+            <span class="ls-brand__text" aria-hidden="true"><span class="ls-brand__wordmark"><span class="ls-brand__name">Lancet</span><span class="ls-brand__studio">Studio</span></span><span class="ls-brand__cn">柳叶刀科技工作室</span></span>
+        </a>
+
+        <nav id="ls-navigation" class="ls-navigation" aria-label="主导航" data-i18n-aria-label="primaryNavigation" data-navigation>
+            <ul class="nav">
+                <li><a href="/#products" data-i18n="products">产品</a></li>
+                <li><a href="/#about" data-i18n="about">关于</a></li>
+                <li><a href="/#faq" data-i18n="faq">说明</a></li>
+                <li class="ls-language-item">
+                    <div class="ls-language-switch" role="group" aria-label="语言" data-i18n-aria-label="language">
+                        <button class="ls-language-switch__option" type="button" aria-label="中文" aria-pressed="true" data-language-option="zh">中</button>
+                        <span class="ls-language-switch__divider" aria-hidden="true">/</span>
+                        <button class="ls-language-switch__option" type="button" aria-label="English" aria-pressed="false" data-language-option="en">EN</button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <button class="ls-menu-button" type="button" aria-controls="ls-navigation" aria-expanded="false" aria-label="打开菜单" data-i18n-aria-label="openMenu" data-label-open="打开菜单" data-label-close="关闭菜单" data-menu-button>
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+        <main id="ls-main" class="ls-main" tabindex="-1">{{CONTENT}}</main>
+        <footer class="ls-footer">
+    <div class="ls-container ls-footer__inner">
+        <div>
+            <a class="ls-brand" href="/" rel="home" aria-label="柳叶刀科技工作室 · Lancet Studio">
+                <span class="ls-brand__mark" aria-hidden="true">
+                    <img src="/assets/images/lancet-studio-mark.svg" width="42" height="42" alt="">
+                </span>
+                <span class="ls-brand__text" aria-hidden="true"><span class="ls-brand__wordmark"><span class="ls-brand__name">Lancet</span><span class="ls-brand__studio">Studio</span></span><span class="ls-brand__cn">柳叶刀科技工作室</span></span>
+            </a>
+        </div>
+        <div class="ls-footer__meta">
+            <nav aria-label="页脚导航" data-i18n-aria-label="footerNavigation">
+                <ul class="nav">
+                    <li><a href="/#products" data-i18n="products">产品</a></li>
+                    <li><a href="/#about" data-i18n="about">关于</a></li>
+                    <li><a href="/#faq" data-i18n="faq">说明</a></li>
+                    <li><a href="/privacy/" data-i18n="privacy">隐私</a></li>
+                </ul>
+            </nav>
+            <div class="ls-language-switch" role="group" aria-label="语言" data-i18n-aria-label="language">
+                <button class="ls-language-switch__option" type="button" aria-label="中文" aria-pressed="true" data-language-option="zh">中</button>
+                <span class="ls-language-switch__divider" aria-hidden="true">/</span>
+                <button class="ls-language-switch__option" type="button" aria-label="English" aria-pressed="false" data-language-option="en">EN</button>
+            </div>
+            <a class="ls-footer__contact" href="mailto:support@lancet.studio">support@lancet.studio</a>
+            <p>© 2026 柳叶刀科技工作室 · Lancet Studio</p>
+        </div>
+    </div>
+</footer>
+    </div>
+    <script src="/assets/js/theme.js" defer></script>
+    
+</body>
+</html>
