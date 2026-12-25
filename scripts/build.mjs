@@ -6,9 +6,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
 const destination = path.join(root, 'dist');
 const preview = process.env.PREVIEW === '1';
+const customDomain = (process.env.CUSTOM_DOMAIN || '').trim();
+
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const pagePath = (value) => typeof value === 'string' && /^\/(?:[A-Za-z0-9_-]+\/)*$/.test(value);
 const inside = (base, candidate) => candidate.startsWith(base + path.sep);
+
 function imageMime(buffer) {
   if (buffer.length >= 12 && buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
   if (buffer.length >= 8 && buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return 'image/png';
@@ -17,10 +20,25 @@ function imageMime(buffer) {
   return null;
 }
 
-function siteOrigin() {
-  const url = new URL(process.env.SITE_URL || 'https://lancet.studio');
-  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash || url.pathname !== '/') throw new Error('SITE_URL must be an HTTP(S) origin without path, credentials, query or fragment.');
+function siteOrigin(cleanDomain) {
+  const defaultOrigin = cleanDomain ? `https://${cleanDomain}` : 'https://lancetstudio.github.io';
+  const raw = (process.env.SITE_URL || '').trim();
+  const url = new URL(raw || defaultOrigin);
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
+    throw new Error('SITE_URL must be an HTTP(S) origin without path, credentials, query or fragment.');
+  }
+  if (cleanDomain && url.hostname.toLowerCase() !== cleanDomain) {
+    throw new Error(`SITE_URL host (${url.hostname}) conflicts with CUSTOM_DOMAIN (${cleanDomain}).`);
+  }
   return url.origin;
+}
+
+function validateCustomDomain(domain) {
+  if (!domain) return '';
+  if (!/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(domain)) {
+    throw new Error(`Invalid CUSTOM_DOMAIN: ${domain}`);
+  }
+  return domain.toLowerCase();
 }
 
 async function readSource(relative) {
@@ -32,14 +50,41 @@ async function readSource(relative) {
   return fs.readFile(file, 'utf8');
 }
 
+function buildRedirectHtml(targetPath, origin) {
+  const absolute = origin + targetPath;
+  const escapedPath = escape(targetPath);
+  const escapedAbsolute = escape(absolute);
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>正在跳转 · Redirecting</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="${escapedAbsolute}">
+    <meta http-equiv="refresh" content="0; url=${escapedPath}">
+    <script>window.location.replace(${JSON.stringify(targetPath)});</script>
+</head>
+<body>
+    <main id="ls-main"><p>正在跳转到 <a href="${escapedPath}">${escapedPath}</a> …</p></main>
+</body>
+</html>
+`;
+}
+
 async function main() {
-  const origin = siteOrigin();
+  const cleanDomain = validateCustomDomain(customDomain);
+  const origin = siteOrigin(cleanDomain);
   const pages = JSON.parse(await fs.readFile(path.join(source, 'pages.json'), 'utf8'));
   const redirects = JSON.parse(await fs.readFile(path.join(source, 'redirects.json'), 'utf8'));
   const layout = await fs.readFile(path.join(source, 'layout.html'), 'utf8');
+
   if (!Array.isArray(pages) || !pages.length) throw new Error('pages.json must contain a nonempty array.');
   if (!redirects || typeof redirects !== 'object' || Array.isArray(redirects)) throw new Error('redirects.json must contain a mapping.');
-  for (const placeholder of ['{{HEAD}}', '{{BODY_CLASS}}', '{{CONTENT}}']) if (layout.split(placeholder).length !== 2) throw new Error(`Layout must contain ${placeholder} exactly once.`);
+  for (const placeholder of ['{{HEAD}}', '{{BODY_CLASS}}', '{{CONTENT}}']) {
+    if (layout.split(placeholder).length !== 2) throw new Error(`Layout must contain ${placeholder} exactly once.`);
+  }
+
   const paths = new Set();
   for (const page of pages) {
     if (!page || !pagePath(page.path) || paths.has(page.path)) throw new Error('Page paths must be safe, unique and end in a slash.');
@@ -48,17 +93,23 @@ async function main() {
     paths.add(page.path);
   }
   if (!paths.has('/')) throw new Error('The homepage is missing.');
+
   for (const [from, to] of Object.entries(redirects)) {
     if (!pagePath(from) || !pagePath(to) || paths.has(from) || from === to) throw new Error(`Invalid redirect: ${from}`);
     const visited = new Set([from]);
     let target = to;
-    while (redirects[target]) { if (visited.has(target)) throw new Error(`Redirect loop: ${from}`); visited.add(target); target = redirects[target]; }
+    while (redirects[target]) {
+      if (visited.has(target)) throw new Error(`Redirect loop: ${from}`);
+      visited.add(target);
+      target = redirects[target];
+    }
     if (!paths.has(target)) throw new Error(`Redirect target is missing: ${from}`);
   }
+
   const stage = await fs.mkdtemp(path.join(root, '.dist-build-'));
   let backup = null, installed = false, assetCount = 0;
   const written = new Set();
-  const contentTypeHeaders = [];
+
   const write = async (relative, content) => {
     const file = path.resolve(stage, relative);
     if (!inside(stage, file) || written.has(relative)) throw new Error(`Output collision or unsafe path: ${relative}`);
@@ -67,6 +118,7 @@ async function main() {
     await fs.mkdir(path.dirname(file), { recursive: true });
     await fs.writeFile(file, content);
   };
+
   const copyPublic = async (directory, relative = '') => {
     for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
       const original = path.join(directory, entry.name);
@@ -77,39 +129,95 @@ async function main() {
         const buffer = await fs.readFile(original);
         const actualMime = imageMime(buffer);
         const extensionMime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' }[path.extname(target).toLowerCase()];
-        if (actualMime && actualMime !== extensionMime) contentTypeHeaders.push(`/${target}\n  Content-Type: ${actualMime}\n`);
-        await write(target, buffer); assetCount++;
+        if (actualMime && extensionMime && actualMime !== extensionMime) {
+          throw new Error(`Image MIME mismatch (GitHub Pages requires matching extension): ${target} is ${actualMime}`);
+        }
+        await write(target, buffer);
+        assetCount++;
+      } else {
+        throw new Error(`Unsupported public file: ${target}`);
       }
-      else throw new Error(`Unsupported public file: ${target}`);
     }
   };
-  const compose = (head, bodyClass, content) => layout.replace('{{HEAD}}', () => head + (preview ? '\n<meta name="robots" content="noindex,nofollow">' : '')).replace('{{BODY_CLASS}}', () => escape(bodyClass)).replace('{{CONTENT}}', () => content);
+
+  const applyOrigin = (text) => text.replaceAll('{{ORIGIN}}', origin);
+  const compose = (head, bodyClass, content) => layout
+    .replace('{{HEAD}}', () => applyOrigin(head) + (preview ? '\n    <meta name="robots" content="noindex,nofollow">' : ''))
+    .replace('{{BODY_CLASS}}', () => escape(bodyClass))
+    .replace('{{CONTENT}}', () => applyOrigin(content));
+
   try {
     await copyPublic(path.join(root, 'public'));
+
     for (const page of pages) {
       const [head, content] = await Promise.all([readSource(page.head), readSource(page.content)]);
       await write(page.path.slice(1) + 'index.html', compose(head, page.bodyClass, content));
     }
+
+    // Static GitHub Pages HTML redirect pages for legacy routes
+    for (const [from, to] of Object.entries(redirects)) {
+      await write(from.slice(1) + 'index.html', buildRedirectHtml(to, origin));
+    }
+
+    // RSS feed + legacy /rss/ compatibility redirect
+    try {
+      const feed = await readSource('feed.xml');
+      await write('rss.xml', applyOrigin(feed));
+      await write('rss/index.html', buildRedirectHtml('/rss.xml', origin));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+
+    // AI / LLM documentation endpoints
+    for (const doc of ['llms.txt', 'llms-full.txt']) {
+      try {
+        const text = await readSource(doc);
+        await write(doc, applyOrigin(text));
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+    }
+
     const sitemapEntries = pages.map((page) => `  <url><loc>${escape(origin + page.path)}</loc>${page.lastmod ? `<lastmod>${escape(page.lastmod)}</lastmod>` : ''}</url>`).join('\n');
     await write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`);
     await write('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
-    await write('404.html', compose('<title>页面未找到 · Lancet Studio</title>\n<meta name="robots" content="noindex">', 'ls-not-found', '<section class="ls-section"><div class="ls-container"><h1>页面未找到 / Page not found</h1><p><a href="/">返回首页 / Back to home</a></p></div></section>'));
-    const lines = Object.entries(redirects).map(([from, to]) => `${from} ${to} 301`);
-    try { const feed = await readSource('feed.xml'); await write('rss.xml', feed); lines.push('/rss/ /rss.xml 200'); }
-    catch (error) { if (error.code !== 'ENOENT') throw error; }
-    await write('_redirects', lines.join('\n') + '\n');
-    await write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n${preview ? '  X-Robots-Tag: noindex, nofollow\n' : ''}/assets/*\n  Cache-Control: public, max-age=86400\n/content/*\n  Cache-Control: public, max-age=86400\n/public/*\n  Cache-Control: public, max-age=86400\n${contentTypeHeaders.join('')}`);
+    await write(
+      '404.html',
+      compose(
+        '    <title>页面未找到 · Lancet Studio</title>\n    <meta name="robots" content="noindex">',
+        'ls-not-found',
+        '<section class="ls-section"><div class="ls-container"><h1 data-i18n="notFoundTitle">页面未找到</h1><p style="margin-top:16px"><a class="ls-button" href="/" data-i18n="notFoundBack">返回首页</a></p></div></section>'
+      )
+    );
+
+    // Disable Jekyll on GitHub Pages so files are served verbatim
+    await write('.nojekyll', '');
+    if (cleanDomain) await write('CNAME', cleanDomain + '\n');
+
     try {
       const stat = await fs.lstat(destination);
       if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error('dist/ must be a regular directory.');
       backup = await fs.mkdtemp(path.join(root, '.dist-old-'));
       await fs.rmdir(backup);
       await fs.rename(destination, backup);
-    } catch (error) { if (error.code !== 'ENOENT') throw error; }
-    try { await fs.rename(stage, destination); installed = true; }
-    catch (error) { if (backup) { await fs.rename(backup, destination); backup = null; } throw error; }
-    if (backup) { await fs.rm(backup, { recursive: true, force: true }); backup = null; }
-    console.log(`Built ${pages.length} pages and ${assetCount} assets${preview ? ' (preview, noindex)' : ''}.`);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    try {
+      await fs.rename(stage, destination);
+      installed = true;
+    } catch (error) {
+      if (backup) {
+        await fs.rename(backup, destination);
+        backup = null;
+      }
+      throw error;
+    }
+    if (backup) {
+      await fs.rm(backup, { recursive: true, force: true });
+      backup = null;
+    }
+    console.log(`Built ${pages.length} pages, ${Object.keys(redirects).length} redirect(s), and ${assetCount} assets for ${origin}${cleanDomain ? ` (CNAME: ${cleanDomain})` : ''}${preview ? ' (preview, noindex)' : ''}.`);
   } finally {
     if (!installed) await fs.rm(stage, { recursive: true, force: true });
   }

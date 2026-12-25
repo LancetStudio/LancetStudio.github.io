@@ -936,7 +936,8 @@ li {
     margin-top: clamp(40px, 5vw, 64px);
 }
 
-.ls-product-hero h1 > [data-i18n="shutterMapDisplayName"] {
+.ls-product-hero h1 > [data-i18n="shutterMapDisplayName"],
+.ls-product-hero h1 > [data-i18n="openLoupeDisplayName"] {
     color: var(--ls-muted);
     display: block;
     font-size: clamp(17px, 1.6vw, 22px);
@@ -4501,25 +4502,6 @@ html[data-color-scheme="Dark"] .ls-footer .ls-brand__mark {
         width: 100%;
     }
 }
-.ls-dayveil-card-art {
-    align-items: center;
-    aspect-ratio: 16 / 10;
-    background: linear-gradient(145deg, #e5eddf, #c7d8c8);
-    border-radius: calc(var(--ls-radius-lg) - 12px);
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.ls-product-card__media .ls-dayveil-card-art img,
-.ls-home .ls-product-card__media .ls-dayveil-card-art img {
-    aspect-ratio: 1;
-    border-radius: 22%;
-    box-shadow: 0 18px 38px rgba(16, 48, 37, 0.22);
-    height: auto;
-    object-fit: cover;
-    width: min(40%, 210px);
-}
 
 @media (max-width: 680px) {
     html:not(.menu-ready) .ls-header,
@@ -4570,4 +4552,237 @@ html[data-color-scheme="Dark"] .ls-footer .ls-brand__mark {
 html:not(.menu-ready) .ls-language-switch,
 html:not(.menu-ready) [data-copy-mini-program-name] {
     display: none;
+}
+
+/* v1.27: OpenLoupe product visuals and balanced 3-card product grid. */
+@media (min-width: 1080px) {
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card__body {
+        min-height: 276px;
+        padding: 26px;
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card h3 {
+        font-size: clamp(24px, 2.05vw, 30px);
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-shuttermap-art__app,
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-openloupe-art__app {
+        border-radius: 20px;
+        height: 82px;
+        width: 82px;
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-shuttermap-art__caption strong,
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-openloupe-art__caption strong {
+        font-size: clamp(22px, 2.2vw, 30px);
+    }
+}
+
+@media (min-width: 681px) and (max-width: 1079px) {
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card__body {
+        min-height: 0;
+    }
+
+    .ls-home .ls-shuttermap-art__app,
+    .ls-home .ls-openloupe-art__app {
+        border-radius: 18px;
+        height: 76px;
+        width: 76px;
+    }
+
+    .ls-home .ls-shuttermap-art__caption strong,
+    .ls-home .ls-openloupe-art__caption strong {
+        font-size: 26px;
+    }
+
+    .ls-home .ls-shuttermap-art__caption > span,
+    .ls-home .ls-openloupe-art__caption > span {
+        font-size: 12px;
+    }
+}
+
+.ls-openloupe-art {
+    aspect-ratio: 16 / 10;
+    background:
+        radial-gradient(circle at 68% 42%, rgba(44, 198, 128, 0.22), transparent 36%),
+        radial-gradient(circle at 76% 62%, rgba(56, 132, 255, 0.24), transparent 34%),
+        linear-gradient(145deg, #0e1924, #060a10 74%);
+    border-radius: inherit;
+    color: #ffffff;
+    display: block;
+    isolation: isolate;
+    min-height: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.ls-openloupe-art::after {
+    background: linear-gradient(180deg, transparent 55%, rgba(3, 6, 11, 0.64));
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+}
+
+.ls-openloupe-art__grid {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 9% 15%;
+    inset: 0;
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.72), transparent 95%);
+    position: absolute;
+}
+
+.ls-openloupe-art__optics {
+    inset: 0;
+    height: 100%;
+    position: absolute;
+    width: 100%;
+    z-index: 1;
+}
+
+.ls-openloupe-art__ring {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 2;
+}
+
+.ls-openloupe-art__ring--inner {
+    stroke: rgba(115, 169, 255, 0.34);
+    stroke-dasharray: 8 8;
+}
+
+.ls-openloupe-art__axis {
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 1.5;
+}
+
+.ls-openloupe-art__signal--green {
+    fill: rgba(54, 211, 138, 0.34);
+    stroke: rgba(116, 240, 182, 0.72);
+    stroke-width: 2.5;
+}
+
+.ls-openloupe-art__signal--blue {
+    fill: rgba(74, 146, 255, 0.28);
+    stroke: rgba(135, 184, 255, 0.7);
+    stroke-width: 2.5;
+}
+
+.ls-openloupe-art__signal--amber {
+    fill: rgba(255, 174, 66, 0.34);
+    stroke: rgba(255, 204, 128, 0.74);
+    stroke-width: 2;
+}
+
+.ls-openloupe-art__app {
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.66);
+    border-radius: clamp(18px, 3vw, 34px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+    display: flex;
+    height: clamp(82px, 15vw, 150px);
+    justify-content: center;
+    left: 9%;
+    overflow: hidden;
+    position: absolute;
+    top: 11%;
+    transform: rotate(-4deg);
+    width: clamp(82px, 15vw, 150px);
+    z-index: 3;
+}
+
+.ls-openloupe-art__app img {
+    border-radius: inherit;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.ls-openloupe-art__caption {
+    bottom: 8%;
+    display: grid;
+    gap: 2px;
+    left: 8%;
+    position: absolute;
+    z-index: 3;
+}
+
+.ls-openloupe-art__caption strong {
+    font-size: clamp(22px, 4vw, 44px);
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+}
+
+.ls-openloupe-art__caption > span {
+    color: rgba(255, 255, 255, 0.74);
+    font-size: clamp(11px, 1.4vw, 15px);
+    letter-spacing: 0.05em;
+}
+
+.ls-product-hero__media--openloupe-ui {
+    background:
+        radial-gradient(circle at 86% 12%, rgba(54, 198, 134, 0.16), transparent 30%),
+        radial-gradient(circle at 14% 84%, rgba(80, 142, 255, 0.18), transparent 32%),
+        linear-gradient(145deg, #eef3fb, #dfe8f5);
+    overflow: hidden;
+}
+
+html[data-color-scheme="Dark"] .ls-product-hero__media--openloupe-ui {
+    background:
+        radial-gradient(circle at 86% 12%, rgba(54, 198, 134, 0.16), transparent 32%),
+        linear-gradient(145deg, #121c2c, #0c121d);
+}
+
+.ls-openloupe-hero-visual {
+    border-radius: calc(var(--ls-radius-lg) - 12px);
+    padding: clamp(10px, 2vw, 24px);
+}
+
+.ls-openloupe-hero-visual__mac {
+    border: 1px solid rgba(16, 28, 48, 0.14);
+    border-radius: clamp(10px, 1.4vw, 18px);
+    box-shadow: 0 24px 56px rgba(16, 28, 48, 0.2);
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.ls-openloupe-shot {
+    justify-self: stretch;
+    max-width: 720px;
+}
+
+@media (max-width: 680px) {
+    .ls-openloupe-art__app {
+        border-radius: 16px;
+        height: 68px;
+        width: 68px;
+    }
+
+    .ls-openloupe-art__caption > span {
+        font-size: 11px;
+    }
+
+    .ls-openloupe-hero-visual {
+        padding: 4px;
+    }
 }

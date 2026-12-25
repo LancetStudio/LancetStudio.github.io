@@ -1,0 +1,117 @@
+# 柳叶刀科技工作室｜Lancet Studio
+
+> 柳叶刀科技工作室（Lancet Studio）开发 BSA 微信小程序、OpenLoupe 显微切片阅片器和 ShutterMap 摄影位置管理应用，提供产品介绍、获取方式与隐私说明。
+
+Static public documentation for AI and LLM tooling.
+
+## Pages
+
+### 关于工作室 / About Lancet Studio
+URL: {{ORIGIN}}/about/
+Updated: 2026-12-09
+
+柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、科研显微阅片与摄影位置管理应用。
+
+- [BSA 体表面积计算]({{ORIGIN}}/product/bsa/)：通过微信小程序提供成人体表面积计算及乳腺肿瘤常用方案复核。仅用于辅助计算，不能代替处方或临床判断。
+- [ShutterMap｜快门地图]({{ORIGIN}}/product/shuttermap/)：用于记录拍摄位置、管理 GPX，并按拍摄时间为照片和视频匹配位置。可从 App Store 获取，适用于 iPhone、iPad 与 Mac。
+- [OpenLoupe]({{ORIGIN}}/product/openloupe/)：MIT 开源的原生 macOS 全景病理与多色荧光显微切片阅片器，支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，完全本地离线运行。仅用于科研与教学浏览，非医疗器械。
+
+联系邮箱：support@lancet.studio
+
+---
+
+### 隐私 / Privacy
+URL: {{ORIGIN}}/privacy/
+Updated: 2026-12-09
+
+- **BSA 体表面积计算**：计算在设备本地完成，仅保存公式、方案、剂量比例和字号等使用偏好，不保存身高、体重、年龄与肌酐等当次输入，也不要求姓名、身份证号或病历号。
+- **ShutterMap**：位置、照片、视频及用户选择写入的创作者信息仅在用户设备和用户本人的私人 iCloud / CloudKit / iCloud Drive 中处理。不含广告、不跟踪、无第三方分析。完整隐私政策：{{ORIGIN}}/privacy/shuttermap/
+- **OpenLoupe**：在 macOS App Sandbox 下完全离线运行且不申请网络权限。切片读取、解码与 GPU 渲染仅在 Mac 本地完成，不含广告、不跟踪、无第三方统计。
+
+---
+
+### ShutterMap 隐私政策 / Privacy Policy
+URL: {{ORIGIN}}/privacy/shuttermap/
+Updated: 2026-08-22
+
+位置、照片、视频及用户选择写入的作者、邮箱、网址和版权等信息，仅在用户的设备和用户自己的私人 iCloud、CloudKit 或 iCloud Drive 中处理。Lancet Studio 不会收集、访问、出售或向第三方分享这些数据。不包含广告，不跟踪用户，不使用第三方分析服务。
+
+---
+
+### 柳叶刀隐私政策 / Privacy Policy
+URL: {{ORIGIN}}/liuyedao-privacy/
+Updated: 2026-09-01
+
+适用于 iOS 和 iPadOS 应用“柳叶刀”（本机照片马赛克打码工具）。不要求注册账号，不接入广告、分析或跟踪服务，不收集或上传照片、使用记录、设备标识符或位置信息。
+
+---
+
+### 柳叶刀支持 / Support
+URL: {{ORIGIN}}/liuyedao-support/
+Updated: 2026-09-01
+
+适用于 iPhone 和 iPad 的图片隐私打码工具，在设备本地处理照片并始终生成新副本（JPEG，不保留 GPS、设备信息或嵌入缩略图），不修改原图。
+
+---
+
+### ShutterMap App Review Samples / 审核样例
+URL: {{ORIGIN}}/shuttermap-review-samples/
+Updated: 2026-08-22
+
+Permanent synthetic GPX, JPEG (with preserved DateTimeOriginal EXIF), and MOV samples for ShutterMap App Review:
+- ZIP bundle: {{ORIGIN}}/content/files/2026/08/ShutterMap-Review-Samples.zip
+- GPX track: {{ORIGIN}}/content/files/2026/08/ShutterMap-Review-Sample-Shanghai-1.gpx
+- Photo sample: {{ORIGIN}}/content/images/2026/08/ShutterMap-Review-Sample-Photo-1.jpg
+- Video sample: {{ORIGIN}}/content/files/2026/08/ShutterMap-Review-Sample-Video.mov
+
+---
+
+## Products
+
+### OpenLoupe｜macOS 全景病理与多色荧光显微切片阅片器
+URL: {{ORIGIN}}/product/openloupe/
+Status: GitHub 开源发布 · macOS（MIT License）
+Download: https://github.com/LancetStudio/OpenLoupe/releases
+Source: https://github.com/LancetStudio/OpenLoupe
+Updated: 2026-12-09
+
+基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 3DHISTECH MIRAX (.mrxs)、Aperio SVS (.svs)、Hamamatsu NDPI (.ndpi)、OME-TIFF 与金字塔 TIFF / BigTIFF。
+
+- **多色荧光**：Metal GPU 实时多通道叠加混合，提供单通道开关、Solo 单通道独显、伪彩预设、黑场/白场与 Gamma 滑杆及一键自动对比度。
+- **原生体验**：光标定点缩放、触控板捏合、5×–20× 倍率预设、基于 MPP 的物理比例尺、微缩导航图与 1×/2×/4× PNG/TIFF 无损导出。
+- **隐私与边界**：macOS App Sandbox 下 100% 本地离线运行且无网络权限；仅用于医学科研、教学与一般显微图像浏览，并非医疗器械，不可用于临床病理诊断或医疗决策。
+- **系统要求**：macOS 14.0 及以上（Apple Silicon 与 Intel Mac）；GitHub Releases 免费提供通用架构 .dmg，Mac App Store 官方签名版正在审核中。
+
+---
+
+### ShutterMap｜快门地图
+URL: {{ORIGIN}}/product/shuttermap/
+Status: App Store 已上架 · iPhone / iPad / Mac
+Download: https://apps.apple.com/app/shuttermap/id6798739295
+Privacy: {{ORIGIN}}/privacy/shuttermap/
+Updated: 2026-08-30
+
+用 iPhone 或 iPad 记录拍摄轨迹，再在 iPhone、iPad 或 Mac 上按拍摄时间为照片和视频匹配地点；支持按日期管理轨迹、导入/导出 GPX，并按需写入位置与创作者信息。
+
+- **四步工作流**：记录地点 → 整理轨迹 → 按拍摄时间匹配（支持校正时区与相机时钟偏差）→ 检查并写入。
+- **原文件保护**：作为文件处理的 RAW 绝不改写原文件，仅生成同名 XMP 边车文件（已有 XMP 不覆盖）；Apple Photos 中的 RAW 仅更新图库位置；照片默认导出副本，替换支持文件前先写临时文件并读回验证；视频仅更新容器元数据，不转码画面或音频。
+- **试用与授权**：14 天完整功能试用，试用结束后可一次购买“完整访问”，无订阅不自动续费。iPhone / iPad 需要 iOS / iPadOS 18 及以上，Mac 需要 macOS 15 及以上。
+
+---
+
+### BSA 体表面积计算｜微信小程序
+URL: {{ORIGIN}}/product/bsa/
+Status: 微信小程序 · 已发布
+Access: https://wxmpurl.cn/3UIPxBqWlff（微信搜索“体表面积BSA”）
+Updated: 2026-10-06
+
+BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供 Gehan-George、Du Bois 和 Mosteller 三种成人 BSA 公式、乳腺肿瘤常见方案（HR+/HER2−、HER2 阳性、三阴性）剂量依据、卡铂 AUC 分别处理与配药提示。
+
+- **隐私与使用边界**：所有计算在设备本地完成，仅保存公式、方案、剂量比例和字号等偏好，不保存当次输入。本产品仅用于辅助计算与复核，不能代替处方或临床判断。
+
+---
+
+## Optional
+- RSS Feed: {{ORIGIN}}/rss.xml
+- Sitemap: {{ORIGIN}}/sitemap.xml
+- Summary index: {{ORIGIN}}/llms.txt

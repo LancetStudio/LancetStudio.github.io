@@ -16,7 +16,7 @@
             viewProducts: "查看产品",
             heroEyebrow: "柳叶刀科技工作室 · Lancet Studio",
             heroHeadline: "开发真正需要的软件",
-            heroLead: "柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、摄影位置管理与壁纸应用。",
+            heroLead: "柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、科研显微阅片与摄影位置管理应用。",
             heroSecondary: "了解工作室",
             currentBuild: "App Store 已上架",
             currentProduct: "已发布产品",
@@ -25,16 +25,16 @@
             productsDescription: "查看各产品的功能、适用设备和获取方式。",
             aboutLead: "柳叶刀科技工作室（Lancet Studio）由独立开发者运营，围绕明确的使用场景开发和维护软件，并对产品范围、验证与发布负责。",
             aboutBody: "工作室负责需求分析、界面设计、代码实现、测试与文档，并使用人工智能工具辅助资料整理和开发工作。产品判断、质量审核与最终发布仍由工作室完成。",
-            aboutBodyTwo: "验证方法按产品用途确定。计算功能重点核对公式来源、计算过程和使用边界；位置与文件功能重点检查权限、数据存放、原文件处理和写入结果。",
+            aboutBodyTwo: "验证方法按产品用途确定。计算功能重点核对公式来源、计算过程和使用边界；显微阅片与位置文件功能重点检查格式解码、权限、数据存放、原文件处理和写入结果。",
             aboutFocus: "产品功能、适用设备及数据处理方式在对应产品页面中说明。",
             contactStudio: "联系工作室",
             faqTitle: "开发与使用边界",
             faqWhoTitle: "开发与审核",
             faqWhoBody: "Lancet Studio 负责产品方向、功能范围、质量审核与发布。人工智能工具用于辅助资料整理、设计、开发、测试和文档，不替代最终判断。",
             faqReleaseTitle: "获取产品",
-            faqReleaseBody: "BSA 可通过微信小程序使用；ShutterMap 可从 App Store 下载，适用于 iPhone、iPad 与 Mac。iPhone 与 iPad 需要 iOS 或 iPadOS 18 及以上版本；Mac 需要 macOS 15 及以上版本。价格、试用和兼容性以 App Store 当前页面为准。日见可从 App Store 下载，适用于 iOS 或 iPadOS 17 及以上版本的 iPhone 与 iPad；尚未提供独立的 Mac 版本。",
+            faqReleaseBody: "BSA 可通过微信小程序使用；ShutterMap 可从 App Store 下载，适用于 iPhone、iPad 与 Mac（需要 iOS / iPadOS 18 或 macOS 15 及以上版本，价格与试用条款以 App Store 页面为准）；OpenLoupe 可从 GitHub Releases 免费下载通用架构 .dmg（需要 macOS 14 及以上版本），Mac App Store 官方签名版正在审核中。",
             faqDataTitle: "数据与文件",
-            faqDataBody: "BSA 的计算在设备本地完成，只保存公式、方案和显示方式等偏好，不保存当次计算输入。ShutterMap 的位置及受支持设置可通过用户本人的私人 iCloud 同步；照片默认导出副本，视频更新元数据时不转码画面或音频。",
+            faqDataBody: "BSA 的计算在设备本地完成，只保存公式、方案和显示方式等偏好，不保存当次计算输入。ShutterMap 的位置及受支持设置可通过用户本人的私人 iCloud 同步；照片默认导出副本，视频更新元数据时不转码画面或音频。OpenLoupe 在 macOS 沙盒下完全离线运行且不申请网络权限，所有切片文件仅在本地读取。",
             ctaTitle: "产品咨询与使用反馈",
             ctaBody: "如需咨询产品或反馈问题，请在邮件中注明产品名称、设备、系统版本和复现步骤，便于定位和处理。",
             ctaButton: "发送邮件",
@@ -62,22 +62,63 @@
             shutterMapDisplayName: "快门地图",
             shutterMapHeroHeadline: "为照片与视频补全拍摄地点",
             shutterMapSummary: "用 iPhone 或 iPad 记录地点，再在 iPhone、iPad 或 Mac 上按拍摄时间完成匹配。也可按日期管理轨迹、导入或导出 GPX，并按需写入创作者信息。",
-            dayveilStatus: "App Store 已上架 · iPhone / iPad",
-            dayveilTitle: "日见 · Dayveil",
-            dayveilHeroHeadline: "每天，看见新的风景",
-            dayveilSummary: "日见每日推荐一张经过人工审核的照片，也可从本周 7 张照片中手动选择；通过系统快捷指令设置壁纸或安排每日更换。",
-            dayveilIconAlt: "日见 · Dayveil 的山峦与朝阳应用图标",
-            dayveilImagesTitle: "每日图片与手动选择",
-            dayveilImagesBody: "日见每天推荐一张照片，也可浏览本周 7 张照片并手动选择。iPhone 提供竖幅照片，iPad 提供横幅照片。浏览时加载缩略图；设置壁纸时再获取原图，无需先保存到相册。",
-            dayveilShortcutsTitle: "通过系统快捷指令设置壁纸",
-            dayveilShortcutsBody: "日见提供所选照片、今日推荐、随机照片和每日自动更换四种快捷指令。随机照片从当前设备对应的图池中选择。添加后需在系统快捷指令中确认，首次运行时按提示授权；每日自动更换还需自行设置定时自动化。打开添加页面不表示壁纸已设置成功。",
-            dayveilCreditsTitle: "图片来源",
-            dayveilCreditsBody: "图库现有 2,000 张经审核的照片，涵盖自然风景、建筑与静物，保留作者、来源和许可信息。新增图片需先完成审核。",
-            dayveilCreditsLink: "查看图片来源与许可",
-            dayveilAvailabilityTitle: "下载与试用",
-            dayveilAvailabilityBody: "日见已在 App Store 上架，iPhone 与 iPad 需要 iOS 或 iPadOS 17 及以上版本，尚未提供独立的 Mac 版本。App Store 另列出 macOS 14 及以上、Apple M1 或更新芯片的 Mac 兼容条件，属于 iPad 版兼容运行；商店标注该版本未针对 Mac 验证。",
-            dayveilTrialBody: "14 天完整功能试用需在应用内主动开启，不会自动扣费。试用结束后，可另行购买年度订阅；订阅由 Apple 自动续费，价格与续订条款以 App Store 商店页为准。",
-            viewDayveil: "了解日见",
+            openLoupeStatus: "GitHub 开源发布 · macOS",
+            openLoupeTitle: "OpenLoupe",
+            openLoupeDisplayName: "全景病理与多色荧光阅片器",
+            openLoupeHeroHeadline: "在 Mac 上流畅浏览全景病理与多色荧光切片",
+            openLoupeSummary: "基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。",
+            viewOpenLoupe: "查看 OpenLoupe",
+            openLoupeDownloadGitHub: "前往 GitHub 下载",
+            openLoupeSeeFormats: "查看支持格式",
+            openLoupeViewSource: "查看开源代码",
+            openLoupePrivacyLink: "查看隐私说明",
+            openLoupeSupportLink: "联系产品支持",
+            openLoupeHeroArtLabel: "OpenLoupe 显微切片与多色荧光视野示意图",
+            openLoupeArtCaption: "全景切片 · 多色荧光 · 离线",
+            openLoupeHeroFactsLabel: "OpenLoupe 产品特点",
+            openLoupeHeroFactNative: "MIT 开源 · 纯原生 Swift 与 Metal",
+            openLoupeHeroFactOffline: "100% 本地离线 · 无网络权限",
+            openLoupeHeroFactResearch: "仅供科研与教学 · 非医疗器械",
+            openLoupeHeroInterfaceLabel: "OpenLoupe 在 Mac 上浏览多色荧光切片的真实界面",
+            openLoupeMacScreenshotAlt: "Mac 版 OpenLoupe 浏览多通道免疫荧光 MRXS 切片并实时调节通道参数的主界面",
+            openLoupeHeroInterfaceCaption: "原生 Metal GPU 瓦片渲染与实时多通道荧光调色，支持物理比例尺与导航图。",
+            openLoupeFormatsTitle: "支持五类主流显微切片格式",
+            openLoupeFormatsBody: "核心解码引擎基于纯 Swift 与苹果系统框架构建，直接读取本地全景病理与多色荧光切片金字塔，无需额外部署命令行工具或服务器。",
+            openLoupeFormatMiraxBody: "支持明场 RGB 与多通道荧光（含多组 FilterLevel 通道打包）、金字塔层级以及缩略图、宏观图与标签图；直接拖入同名数据文件夹即可一步打开。",
+            openLoupeFormatSvsBody: "支持分块 JPEG（含 JPEGTables 与色彩校准）及 JPEG 2000（33003/33005）、金字塔层级、物镜倍率与 MPP 物理分辨率以及附属图像。",
+            openLoupeFormatNdpiBody: "读取滨松切片的多倍率金字塔层级（SourceLens）、宏观图与导航图，并自动换算物理像素比例尺。",
+            openLoupeFormatTiffTitle: "OME-TIFF 与金字塔 TIFF / BigTIFF",
+            openLoupeFormatTiffBody: "兼容经典 TIFF 与 64 位 BigTIFF、8-bit / 16-bit 多通道荧光堆叠、OME-XML 通道伪彩与波长、SubIFD 金字塔及主流无损与有损压缩。",
+            openLoupeFluorescenceEyebrow: "多色荧光",
+            openLoupeFluorescenceTitle: "GPU 实时多重免疫荧光调色",
+            openLoupeFluorescenceBody: "右侧面板提供单通道开关、单通道独显（Solo）、常用荧光伪彩预设、黑场/白场与 Gamma 滑杆，以及一键自动对比度。",
+            openLoupeFluorescencePointOne: "不限通道数的 Metal 硬件叠加混合",
+            openLoupeFluorescencePointTwo: "拖动滑杆全程 GPU 实时计算，无需重新解码瓦片",
+            openLoupeFluorescencePointThree: "支持 Solo（S）单通道独显与一键重置",
+            openLoupeFluorescenceNote: "静态浏览时按需渲染瓦片，CPU 与 GPU 保持近零占用，大尺寸多通道切片同样流畅。",
+            openLoupeDetailScreenshotAlt: "OpenLoupe 在高倍视野下实时调节三通道免疫荧光黑场、白场与 Gamma 的界面",
+            openLoupeDetailScreenshotCaption: "实时调节各通道黑场、白场、Gamma 与伪彩预设，高倍细节即时更新。",
+            openLoupeWorkflowEyebrow: "原生体验",
+            openLoupeWorkflowTitle: "流畅缩放、物理标尺与快照导出",
+            openLoupeWorkflowBody: "针对 macOS 键鼠与触控板细节打磨，并整合切片元数据、附属图像与高清视野导出，便于日常阅片与科研作图整理。",
+            openLoupeWorkflowPointOne: "鼠标滚轮光标定点缩放、触控板捏合与 5×–20× 倍率预设",
+            openLoupeWorkflowPointTwo: "基于 MPP 元数据的实时 µm/mm 标尺与交互微缩导航图",
+            openLoupeWorkflowPointThree: "支持 ⌘E 按 1×、2×、4× 无损导出 PNG 或 TIFF 并可选比例尺",
+            openLoupeWorkflowNote: "切片信息面板集中展示像素尺寸、物理尺寸、物镜倍率、压缩方式与缩略图、宏观图、标签图。",
+            openLoupeBrightfieldScreenshotAlt: "OpenLoupe 浏览明场 Aperio SVS 切片并展示切片信息与附属图像的界面",
+            openLoupeBrightfieldScreenshotCaption: "明场病理切片浏览、切片元数据核查与缩略图、宏观图、标签图查看。",
+            openLoupeTrustTitle: "本地隐私与使用边界",
+            openLoupeTrustBody: "OpenLoupe 面向科研与教学显微图像浏览设计，在系统架构层面隔绝网络访问并明示用途边界。",
+            openLoupeTrustOfflineTitle: "100% 本地离线与沙盒",
+            openLoupeTrustOfflineBody: "开启 macOS App Sandbox 且不申请网络权限。所有切片读取、解码与 GPU 渲染仅在本地完成，文件不会离开设备，也不包含广告或统计。",
+            openLoupeTrustOpenSourceTitle: "MIT 开源与零外部依赖",
+            openLoupeTrustOpenSourceBody: "项目采用 MIT 协议开源，仅依赖苹果系统框架与 zlib，无需安装额外运行库，代码可公开查阅或从源码自行构建。",
+            openLoupeTrustScopeTitle: "仅用于科研与教学",
+            openLoupeTrustScopeBody: "OpenLoupe 仅用于医学科研、教学与一般显微图像浏览，并非医疗器械，不可用于临床病理诊断或医疗决策。",
+            openLoupeTrustMiraxTitle: "MRXS 切片打开方式",
+            openLoupeTrustMiraxBody: "每张 .mrxs 切片需与同名数据文件夹（含 Slidedat.ini 与数据文件）同目录存放；在沙盒模式下直接拖入同名数据文件夹即可一步完成授权与打开。",
+            openLoupeAvailabilityTitle: "下载与系统要求",
+            openLoupeAvailabilityBody: "OpenLoupe 适用于 macOS 14.0 及以上版本的 Apple Silicon 与 Intel Mac。当前可在 GitHub Releases 免费下载通用架构 .dmg（未附带苹果开发者签名，首次打开可在“系统设置 → 隐私与安全性”点击“仍要打开”）；带苹果官方签名的 Mac App Store 版本正在审核中，获批后同步提供。",
             shutterMapHeroFactsLabel: "ShutterMap 产品特点",
             shutterMapHeroFactRecord: "iPhone / iPad 记录地点",
             shutterMapHeroFactRaw: "RAW 原文件保持不变",
@@ -160,7 +201,23 @@
             backToHomepage: "返回首页",
             pagination: "分页",
             previous: "上一页",
-            next: "下一页"
+            next: "下一页",
+            footerTagline: "面向临床计算、科研显微阅片与摄影位置管理的独立软件工作室。",
+            rssFeed: "RSS 订阅",
+            githubOrg: "GitHub 开源主页",
+            themeSwitchLabel: "外观模式",
+            themeSystem: "跟随系统",
+            themeLight: "浅色模式",
+            themeDark: "深色模式",
+            themeChanged: "外观已切换为{theme}",
+            lightboxClose: "关闭预览",
+            lightboxOpen: "点击放大查看截图",
+            notFoundTitle: "页面未找到",
+            notFoundBack: "返回首页",
+            aboutPageTitle: "关于工作室",
+            productsPageTitle: "产品",
+            miniProgramTag: "微信小程序",
+            lightboxLabel: "图片预览"
         },
         en: {
             skipToContent: "Skip to content",
@@ -171,7 +228,7 @@
             viewProducts: "View products",
             heroEyebrow: "Lancet Studio · 柳叶刀科技工作室",
             heroHeadline: "Software built around real needs",
-            heroLead: "Lancet Studio (柳叶刀科技工作室) is run by an independent developer, building and maintaining apps for clinical calculations, photography location management, and wallpapers.",
+            heroLead: "Lancet Studio (柳叶刀科技工作室) is run by an independent developer, building and maintaining apps for clinical calculations, research microscopy viewing, and photography location management.",
             heroSecondary: "About the studio",
             currentBuild: "Available on the App Store",
             currentProduct: "Released product",
@@ -180,16 +237,16 @@
             productsDescription: "Explore each product’s features, supported devices, and download options.",
             aboutLead: "Lancet Studio (柳叶刀科技工作室) is run by an independent developer. It builds and maintains software for defined use cases and remains responsible for product scope, verification, and release.",
             aboutBody: "The studio handles requirements, interface design, implementation, testing, and documentation, with AI tools assisting research and development work. Product decisions, quality review, and final release remain the studio's responsibility.",
-            aboutBodyTwo: "Verification follows the product's purpose. Calculation features require checks of source formulas, calculation behavior, and use limits. Location and file features require checks of permissions, storage, original-file handling, and write results.",
+            aboutBodyTwo: "Verification follows the product's purpose. Calculation features require checks of source formulas, calculation behavior, and use limits. Microscopy and file features require checks of format decoding, permissions, storage, original-file handling, and write results.",
             aboutFocus: "Each product page explains its features, supported devices, and data handling.",
             contactStudio: "Contact the studio",
             faqTitle: "Development and use boundaries",
             faqWhoTitle: "Development and review",
             faqWhoBody: "Lancet Studio is responsible for product direction, feature scope, quality review, and release. AI tools assist research, design, development, testing, and documentation but do not replace final judgment.",
             faqReleaseTitle: "Get the products",
-            faqReleaseBody: "BSA is available as a WeChat Mini Program, and ShutterMap can be downloaded from the App Store for iPhone, iPad, and Mac. iPhone and iPad require iOS or iPadOS 18 or later. Mac requires macOS 15 or later. Availability, pricing, trial terms, and compatibility follow the current App Store listing. Dayveil can be downloaded from the App Store for iPhone and iPad running iOS or iPadOS 17 or later. A standalone Mac version is not available.",
+            faqReleaseBody: "BSA is available as a WeChat Mini Program. ShutterMap can be downloaded from the App Store for iPhone, iPad, and Mac (requires iOS/iPadOS 18 or macOS 15 or later; pricing and trial terms follow the App Store listing). OpenLoupe is available as a free universal .dmg from GitHub Releases (requires macOS 14 or later), while the Apple-signed Mac App Store edition is under review.",
             faqDataTitle: "Data and files",
-            faqDataBody: "BSA calculations stay on the device. The Mini Program saves formula, regimen, and display preferences but not the inputs from a calculation. ShutterMap can sync locations and supported settings through the user's private iCloud. Photos export as copies by default, and video metadata is updated without transcoding picture or audio.",
+            faqDataBody: "BSA calculations stay on the device. The Mini Program saves formula, regimen, and display preferences but not the inputs from a calculation. ShutterMap can sync locations and supported settings through the user's private iCloud; photos export as copies by default, and video metadata is updated without transcoding picture or audio. OpenLoupe runs completely offline under the macOS App Sandbox with no network entitlement, reading slides locally only.",
             ctaTitle: "Product enquiries and feedback",
             ctaBody: "For product enquiries or issue reports, include the product name, device, system version, and reproduction steps so the problem can be identified and handled efficiently.",
             ctaButton: "Send email",
@@ -217,22 +274,63 @@
             shutterMapDisplayName: "Photography location workflow",
             shutterMapHeroHeadline: "Add capture locations to your photos and videos",
             shutterMapSummary: "Record locations on iPhone or iPad, then match them by capture time on iPhone, iPad, or Mac. Manage tracks by date, import or export GPX, and add creator information when needed.",
-            dayveilStatus: "Available on the App Store · iPhone / iPad",
-            dayveilTitle: "Dayveil · 日见",
-            dayveilHeroHeadline: "A new view, every day",
-            dayveilSummary: "Dayveil features one reviewed photo each day and lets you choose from this week's seven photos. Use Apple Shortcuts to set wallpaper or schedule daily changes.",
-            dayveilIconAlt: "Dayveil app icon showing mountains and a rising sun",
-            dayveilImagesTitle: "Daily image and manual selection",
-            dayveilImagesBody: "Dayveil shows a featured photo each day. Browse this week's seven photos and choose another if you wish. iPhone uses portrait photos, while iPad uses landscape photos. Browsing loads previews; the original image is downloaded when you set wallpaper, without first saving it to Photos.",
-            dayveilShortcutsTitle: "Set wallpaper with Apple Shortcuts",
-            dayveilShortcutsBody: "Dayveil offers four Shortcuts: selected photo, today's photo, random photo, and daily changes. Random photos come from the photo pool for your current device. Confirm each Shortcut in Apple Shortcuts and grant permissions when prompted on first use. Daily changes also require you to create a scheduled automation. Opening the add screen does not mean wallpaper has been set.",
-            dayveilCreditsTitle: "Photo sources",
-            dayveilCreditsBody: "The library contains 2,000 reviewed photos covering natural landscapes, architecture, and still life, with creator, source, and license information retained. New images are reviewed before being added.",
-            dayveilCreditsLink: "View photo sources and licenses",
-            dayveilAvailabilityTitle: "Download and trial",
-            dayveilAvailabilityBody: "Dayveil is available on the App Store for iPhone and iPad running iOS or iPadOS 17 or later. A standalone Mac version is not available. The App Store also lists Mac compatibility requirements of macOS 14 or later and an Apple M1 chip or later for running the iPad version. The listing marks it as designed for iPad and not verified for Mac.",
-            dayveilTrialBody: "Start the 14-day full-feature trial in the app when you are ready; it does not trigger an automatic charge. After the trial, an annual subscription is a separate purchase. Apple renews the subscription automatically; prices and renewal terms follow the App Store listing.",
-            viewDayveil: "View Dayveil",
+            openLoupeStatus: "Open-Source Release · macOS",
+            openLoupeTitle: "OpenLoupe",
+            openLoupeDisplayName: "Whole-slide & fluorescence viewer",
+            openLoupeHeroHeadline: "Fast, native whole-slide & fluorescence viewing on Mac",
+            openLoupeSummary: "A lightweight, native macOS microscopy viewer built in pure Swift, SwiftUI, and Metal. Opens MRXS, SVS, NDPI, OME-TIFF, and pyramidal TIFF completely offline for research and educational use.",
+            viewOpenLoupe: "View OpenLoupe",
+            openLoupeDownloadGitHub: "Download on GitHub",
+            openLoupeSeeFormats: "Supported formats",
+            openLoupeViewSource: "View source on GitHub",
+            openLoupePrivacyLink: "View privacy information",
+            openLoupeSupportLink: "Contact product support",
+            openLoupeHeroArtLabel: "Illustration of OpenLoupe viewing a multiplex fluorescence whole-slide image",
+            openLoupeArtCaption: "Whole-Slide · Fluorescence · Offline",
+            openLoupeHeroFactsLabel: "OpenLoupe product highlights",
+            openLoupeHeroFactNative: "MIT open source · Native Swift & Metal",
+            openLoupeHeroFactOffline: "100% offline · No network entitlement",
+            openLoupeHeroFactResearch: "Research & education only · Not a medical device",
+            openLoupeHeroInterfaceLabel: "Real OpenLoupe interface on Mac displaying a multiplex fluorescence slide",
+            openLoupeMacScreenshotAlt: "OpenLoupe on Mac displaying a multi-channel fluorescence MRXS slide with real-time channel controls",
+            openLoupeHeroInterfaceCaption: "Native Metal GPU tile rendering and real-time multiplex fluorescence controls with a calibrated scale bar and minimap.",
+            openLoupeFormatsTitle: "Five whole-slide & microscopy formats",
+            openLoupeFormatsBody: "Built on a pure-Swift decoder using Apple system frameworks to read pyramidal pathology and fluorescence slides locally—no external runtime or server required.",
+            openLoupeFormatMiraxBody: "Brightfield RGB and multi-channel fluorescence (including multiple FilterLevel groups), pyramid levels, and thumbnail, macro, and label images. Drag the companion folder directly into OpenLoupe to open in one step.",
+            openLoupeFormatSvsBody: "Tiled JPEG (with JPEGTables and color calibration) and JPEG 2000 (33003/33005), pyramid levels, objective magnification, MPP calibration, and associated images.",
+            openLoupeFormatNdpiBody: "Multi-resolution magnification levels (SourceLens), macro and overview map images, and calibrated physical pixel spacing.",
+            openLoupeFormatTiffTitle: "OME-TIFF & Pyramidal TIFF / BigTIFF",
+            openLoupeFormatTiffBody: "Classic TIFF and 64-bit BigTIFF, 8-bit and 16-bit multi-channel fluorescence stacks, OME-XML channel colors and wavelengths, SubIFD pyramids, and standard lossless or JPEG/JP2K compressions.",
+            openLoupeFluorescenceEyebrow: "Fluorescence",
+            openLoupeFluorescenceTitle: "Real-time GPU multiplex fluorescence controls",
+            openLoupeFluorescenceBody: "The inspector panel offers per-channel toggles, Solo (S) isolation, fluorophore pseudocolor presets, Min/Max black and white levels, Gamma sliders, and one-click Auto-Contrast.",
+            openLoupeFluorescencePointOne: "Unlimited-channel Metal hardware-additive blending",
+            openLoupeFluorescencePointTwo: "Live GPU slider updates with zero tile re-decoding",
+            openLoupeFluorescencePointThree: "Solo (S) single-channel view and one-click reset",
+            openLoupeFluorescenceNote: "On-demand tile rendering keeps idle CPU and GPU usage near zero, staying responsive on large multi-channel whole slides.",
+            openLoupeDetailScreenshotAlt: "OpenLoupe displaying high-magnification three-channel fluorescence with real-time Min, Max, and Gamma controls",
+            openLoupeDetailScreenshotCaption: "Adjust black level, white level, Gamma, and pseudocolor presets in real time at high magnification.",
+            openLoupeWorkflowEyebrow: "Native workflow",
+            openLoupeWorkflowTitle: "Fluid zoom, scale bar, and snapshot export",
+            openLoupeWorkflowBody: "Tuned for macOS mouse, trackpad, and keyboard navigation, combining slide metadata, associated images, and lossless viewport export for research figures.",
+            openLoupeWorkflowPointOne: "Cursor-anchored wheel zoom, trackpad pinch, and 5×–20× magnification presets",
+            openLoupeWorkflowPointTwo: "Live µm/mm scale bar derived from MPP metadata and interactive minimap",
+            openLoupeWorkflowPointThree: "Export 1×, 2×, or 4× lossless PNG or TIFF snapshots (⌘E) with an optional scale bar",
+            openLoupeWorkflowNote: "The Slide Info tab brings together pixel and physical dimensions, objective magnification, compression details, and thumbnail, macro, and label images.",
+            openLoupeBrightfieldScreenshotAlt: "OpenLoupe displaying a brightfield Aperio SVS slide with the Slide Info metadata and associated images inspector",
+            openLoupeBrightfieldScreenshotCaption: "Inspect brightfield pathology slides alongside scanner metadata and thumbnail, macro, and label images.",
+            openLoupeTrustTitle: "Offline privacy and intended use",
+            openLoupeTrustBody: "OpenLoupe is built for scientific research and educational microscopy inspection, enforcing local-only execution at the system architecture level.",
+            openLoupeTrustOfflineTitle: "100% offline & App Sandbox",
+            openLoupeTrustOfflineBody: "Compiled with macOS App Sandbox enabled and no network entitlement. Slide reading, decoding, and GPU rendering happen solely on your Mac, with no ads or analytics.",
+            openLoupeTrustOpenSourceTitle: "MIT licensed with zero third-party deps",
+            openLoupeTrustOpenSourceBody: "Released under the MIT License using only Apple system frameworks and zlib. The full source code is open on GitHub to audit or build locally.",
+            openLoupeTrustScopeTitle: "Research and educational use only",
+            openLoupeTrustScopeBody: "OpenLoupe is designed exclusively for scientific research, teaching, and general microscopy image inspection. It is not a medical device and must not be used for clinical pathology diagnosis or medical decision-making.",
+            openLoupeTrustMiraxTitle: "Opening MRXS slides in App Sandbox",
+            openLoupeTrustMiraxBody: "Keep each .mrxs index file next to its same-name companion folder (containing Slidedat.ini and data files); dragging the companion folder directly into OpenLoupe opens it in one step.",
+            openLoupeAvailabilityTitle: "Download and requirements",
+            openLoupeAvailabilityBody: "OpenLoupe runs on Apple Silicon and Intel Macs with macOS 14.0 or later. Download the free universal .dmg from GitHub Releases today (unsigned—on first launch, use System Settings → Privacy & Security → Open Anyway). The Apple-signed Mac App Store edition is currently under review.",
             shutterMapHeroFactsLabel: "ShutterMap product highlights",
             shutterMapHeroFactRecord: "Record on iPhone and iPad",
             shutterMapHeroFactRaw: "Original RAW files stay untouched",
@@ -315,7 +413,23 @@
             backToHomepage: "Back to homepage",
             pagination: "Pagination",
             previous: "Previous",
-            next: "Next"
+            next: "Next",
+            footerTagline: "Independent software studio building apps for clinical calculation, research microscopy, and photography location workflows.",
+            rssFeed: "RSS Feed",
+            githubOrg: "GitHub Organization",
+            themeSwitchLabel: "Color scheme",
+            themeSystem: "Follow system",
+            themeLight: "Light mode",
+            themeDark: "Dark mode",
+            themeChanged: "Appearance set to {theme}",
+            lightboxClose: "Close preview",
+            lightboxOpen: "Click to enlarge screenshot",
+            notFoundTitle: "Page not found",
+            notFoundBack: "Back to homepage",
+            aboutPageTitle: "About Lancet Studio",
+            productsPageTitle: "Products",
+            miniProgramTag: "WeChat Mini Program",
+            lightboxLabel: "Image preview"
         }
     };
 
@@ -383,29 +497,36 @@
                 }
 
                 if (url.origin !== window.location.origin) return;
-                if (url.pathname.startsWith("/content/") || url.pathname.startsWith("/assets/")) return;
-                url.searchParams.set("lang", currentLanguage);
+                if (url.pathname.startsWith("/content/") || url.pathname.startsWith("/assets/") || /\.(?:xml|txt|gpx|zip|mov|jpg|png|webp|svg)$/i.test(url.pathname)) return;
+                if (currentLanguage === "zh") url.searchParams.delete("lang");
+                else url.searchParams.set("lang", currentLanguage);
 
                 link.href = url.href;
             });
         }
 
         function updateDocumentTitle() {
-            if (body.classList.contains("ls-home")) {
-                document.title = currentLanguage === "zh" ? initialTitle : "Lancet Studio";
+            if (currentLanguage === "zh") {
+                document.title = initialTitle;
                 return;
             }
 
-            if (body.classList.contains("page-privacy")) {
-                document.title = textFor("privacy", "隐私") + " | Lancet Studio";
-            } else if (body.classList.contains("ls-product-page") && document.querySelector('[data-i18n="bsaTitle"]')) {
+            if (body.classList.contains("ls-home")) {
+                document.title = "Lancet Studio";
+            } else if (body.classList.contains("page-privacy")) {
+                document.title = textFor("privacy", "Privacy") + " | Lancet Studio";
+            } else if (body.classList.contains("page-about")) {
+                document.title = textFor("aboutPageTitle", "About Lancet Studio") + " | Lancet Studio";
+            } else if (body.classList.contains("ls-product-archive")) {
+                document.title = textFor("productsPageTitle", "Products") + " | Lancet Studio";
+            } else if (body.classList.contains("ls-not-found")) {
+                document.title = textFor("notFoundTitle", "Page not found") + " | Lancet Studio";
+            } else if (body.classList.contains("ls-product-page") && document.querySelector('main .ls-product-hero [data-i18n="bsaTitle"]')) {
                 document.title = textFor("bsaTitle") + " | Lancet Studio";
-            } else if (body.classList.contains("ls-product-page") && document.querySelector('[data-i18n="shutterMapDisplayName"]')) {
+            } else if (body.classList.contains("ls-product-page") && document.querySelector('main .ls-product-hero [data-i18n="shutterMapDisplayName"]')) {
                 document.title = textFor("shutterMapTitle") + " | Lancet Studio";
-            } else if (body.classList.contains("ls-product-page") && document.querySelector('[data-i18n="dayveilTitle"]')) {
-                document.title = textFor("dayveilTitle") + " | Lancet Studio";
-            } else if (currentLanguage === "zh") {
-                document.title = initialTitle;
+            } else if (body.classList.contains("ls-product-page") && document.querySelector('main .ls-product-hero [data-i18n="openLoupeDisplayName"]')) {
+                document.title = textFor("openLoupeTitle") + " | Lancet Studio";
             }
         }
 
@@ -1001,11 +1122,157 @@
         scheduleActiveSectionUpdate();
     }
 
+    function initColorScheme(language) {
+        const storageKey = "LANCET_COLOR_SCHEME";
+        const valid = ["system", "light", "dark"];
+        const buttons = Array.from(document.querySelectorAll("[data-color-scheme-toggle]"));
+        if (!buttons.length) return;
+
+        function readScheme() {
+            const attr = String(root.getAttribute("data-color-scheme") || "").toLowerCase();
+            if (valid.includes(attr)) return attr;
+            try {
+                const stored = window.localStorage.getItem(storageKey);
+                if (valid.includes(stored)) return stored;
+            } catch (error) {
+                // Storage can be disabled in private browsing contexts.
+            }
+            return "system";
+        }
+
+        function labelKey(scheme) {
+            if (scheme === "light") return "themeLight";
+            if (scheme === "dark") return "themeDark";
+            return "themeSystem";
+        }
+
+        function syncTooltips() {
+            buttons.forEach(function (button) {
+                const scheme = button.getAttribute("data-color-scheme-toggle");
+                const label = language.text(labelKey(scheme));
+                button.setAttribute("aria-label", label);
+                button.setAttribute("title", label);
+            });
+        }
+
+        function applyScheme(scheme, persist, announce) {
+            const next = valid.includes(scheme) ? scheme : "system";
+            root.setAttribute("data-color-scheme", next);
+            if (persist) {
+                try {
+                    window.localStorage.setItem(storageKey, next);
+                } catch (error) {
+                    // Ignore storage failures.
+                }
+            }
+            buttons.forEach(function (button) {
+                const active = button.getAttribute("data-color-scheme-toggle") === next;
+                button.setAttribute("aria-pressed", String(active));
+            });
+            syncTooltips();
+            if (announce) {
+                const status = document.querySelector("[data-language-status]");
+                if (status) {
+                    status.textContent = language.text("themeChanged", "外观已切换为{theme}")
+                        .replace("{theme}", language.text(labelKey(next)));
+                }
+            }
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                const target = button.getAttribute("data-color-scheme-toggle");
+                if (target !== readScheme()) applyScheme(target, true, true);
+            });
+        });
+
+        document.addEventListener("lancet:languagechange", syncTooltips);
+        applyScheme(readScheme(), false, false);
+    }
+
+    function initLightbox(language) {
+        const selector = ".ls-openloupe-hero-visual__mac, .ls-shuttermap-hero-visual img, .ls-shuttermap-shot img, .ls-product-shot img, .kg-image-card .kg-image";
+        const images = Array.from(document.querySelectorAll(selector)).filter(function (image) {
+            return !image.closest("a");
+        });
+        if (!images.length || typeof HTMLDialogElement === "undefined") return;
+
+        const dialog = document.createElement("dialog");
+        dialog.className = "ls-lightbox";
+        dialog.setAttribute("aria-modal", "true");
+        dialog.setAttribute("aria-label", language.text("lightboxLabel", "图片预览"));
+        dialog.innerHTML =
+            '<div class="ls-lightbox__frame">' +
+                '<img class="ls-lightbox__img" alt="">' +
+                '<p class="ls-lightbox__caption"></p>' +
+                '<button class="ls-lightbox__close" type="button" data-lightbox-close></button>' +
+            "</div>";
+        document.body.appendChild(dialog);
+
+        const previewImage = dialog.querySelector(".ls-lightbox__img");
+        const previewCaption = dialog.querySelector(".ls-lightbox__caption");
+        const closeButton = dialog.querySelector("[data-lightbox-close]");
+        let triggerElement = null;
+
+        function updateCloseLabel() {
+            dialog.setAttribute("aria-label", language.text("lightboxLabel", "图片预览"));
+            closeButton.textContent = "× " + language.text("lightboxClose", "关闭预览");
+        }
+
+        function openLightbox(image) {
+            triggerElement = image;
+            previewImage.src = image.currentSrc || image.src;
+            previewImage.alt = image.alt || "";
+            const figcaption = image.closest("figure")?.querySelector("figcaption");
+            const captionText = figcaption ? figcaption.textContent.trim() : (image.alt || "");
+            previewCaption.textContent = captionText;
+            previewCaption.hidden = !captionText;
+            updateCloseLabel();
+            dialog.showModal();
+            closeButton.focus({preventScroll: true});
+        }
+
+        function closeLightbox() {
+            if (dialog.open) dialog.close();
+        }
+
+        closeButton.addEventListener("click", closeLightbox);
+        dialog.addEventListener("click", function (event) {
+            if (event.target === dialog) closeLightbox();
+        });
+        dialog.addEventListener("close", function () {
+            if (triggerElement && typeof triggerElement.focus === "function") {
+                triggerElement.focus({preventScroll: true});
+            }
+            triggerElement = null;
+        });
+
+        images.forEach(function (image) {
+            image.setAttribute("data-zoomable-image", "");
+            image.setAttribute("tabindex", "0");
+            image.setAttribute("role", "button");
+            image.addEventListener("click", function () {
+                openLightbox(image);
+            });
+            image.addEventListener("keydown", function (event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openLightbox(image);
+                }
+            });
+        });
+
+        document.addEventListener("lancet:languagechange", updateCloseLabel);
+        updateCloseLabel();
+    }
+
     const language = initLanguage();
+    initColorScheme(language);
     initMenu();
     initHeader();
     initReveals();
     initDeferredMedia();
     initMiniProgramCopy(language);
     initProductPage(language);
+    initLightbox(language);
 }());

@@ -4,18 +4,6 @@ body.menu-open {
     overscroll-behavior: contain;
 }
 
-.ls-header.is-scrolled,
-.ls-product-nav {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background-color: color-mix(in srgb, var(--ls-surface) 97%, transparent);
-}
-
-body:not(.ls-home) .ls-header {
-    transition: background-color 0.18s ease-out, border-color 0.18s ease-out,
-        padding 0.18s ease-out;
-}
-
 @media (max-width: 680px) {
     .ls-navigation {
         overscroll-behavior: contain;
@@ -30,13 +18,13 @@ body:not(.ls-home) .ls-header {
     }
 
     .reveal-ready [data-reveal] {
-        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @media (max-width: 680px) {
         .menu-ready .ls-navigation {
-            transition: opacity 0.18s ease-out, visibility 0s linear 0.18s;
+            transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.2s;
         }
 
         .menu-ready .ls-navigation.is-open {
@@ -46,7 +34,7 @@ body:not(.ls-home) .ls-header {
         .menu-ready .ls-navigation .nav {
             opacity: 0;
             transform: translate3d(0, 8px, 0);
-            transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+            transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .menu-ready .ls-navigation.is-open .nav {
@@ -57,10 +45,6 @@ body:not(.ls-home) .ls-header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body:not(.ls-home) .ls-header {
-        transition: none;
-    }
-
     .reveal-ready [data-reveal],
     .reveal-ready [data-reveal]:not(.is-visible) {
         opacity: 1;

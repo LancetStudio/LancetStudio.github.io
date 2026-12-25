@@ -1,0 +1,1294 @@
+/* ==========================================================================
+   Lancet Studio — siwei.li (Flair 2.0.0) Inspired Editorial Design Layer
+   Calm neutral surfaces (#fff / #1a1a1a), warm vermilion accent (#E54B34),
+   DM Sans + Apple CJK typography, floating translucent nav pill, hairline
+   dividers, tactile pointer feedback, and 3-state appearance system.
+   ========================================================================== */
+
+@font-face {
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/dm-sans-variable-1.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("../fonts/dm-sans-variable-2.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens (Light & Dark — synced to siwei.li Flair 2.0.0)
+   -------------------------------------------------------------------------- */
+:root {
+    --ls-bg: #ffffff;
+    --ls-surface: #ffffff;
+    --ls-surface-alt: #fafafa;
+    --ls-bg-opac: rgba(255, 255, 255, 0.78);
+    --ls-bg-reverse: #1f1f1f;
+    --ls-text: #262626;
+    --ls-muted: #666666;
+    --ls-prose: #595959;
+    --ls-accent: #e54b34;
+    --ls-accent-btn: #c93d28;
+    --ls-accent-btn-hover: #b33320;
+    --ls-accent-strong: #c93d28;
+    --ls-accent-soft: #fdf2f0;
+    --ls-on-accent: #ffffff;
+    --ls-line: #e6e6e6;
+    --ls-line-strong: #d4d4d4;
+    --ls-shadow: 0 5px 25px -5px rgba(0, 0, 0, 0.1);
+    --ls-shadow-nav: 0 9px 22px -6px rgba(0, 0, 0, 0.1);
+    --ls-shadow-btn: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 5px 5px 1px rgba(229, 75, 52, 0.12);
+    --ls-shadow-btn-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 6px 16px 1px rgba(229, 75, 52, 0.24);
+    --ls-radius-sm: 12px;
+    --ls-radius-md: 16px;
+    --ls-radius-lg: 20px;
+    --ls-container: 1200px;
+    --ls-gutter: clamp(16px, 2vw + 10px, 32px);
+    --ls-section: clamp(56px, 5vw + 28px, 88px);
+    --ls-font: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    --ls-font-heading: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+}
+
+html[data-color-scheme="dark"] {
+    --ls-bg: #1a1a1a;
+    --ls-surface: #1f1f1f;
+    --ls-surface-alt: #242424;
+    --ls-bg-opac: rgba(26, 26, 26, 0.76);
+    --ls-bg-reverse: #1f1f1f;
+    --ls-text: #e6e6e6;
+    --ls-muted: #b3b3b3;
+    --ls-prose: #b3b3b3;
+    --ls-accent: #e54b34;
+    --ls-accent-btn: #c93d28;
+    --ls-accent-btn-hover: #b33320;
+    --ls-accent-strong: #ed8171;
+    --ls-accent-soft: rgba(229, 75, 52, 0.14);
+    --ls-on-accent: #ffffff;
+    --ls-line: #2e2e2e;
+    --ls-line-strong: #404040;
+    --ls-shadow: 0 0 3px 0 rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+    --ls-shadow-nav: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
+    --ls-shadow-btn: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 5px 10px 0 rgba(229, 75, 52, 0.22);
+    --ls-shadow-btn-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 6px 18px 1px rgba(229, 75, 52, 0.34);
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-color-scheme="system"] {
+        --ls-bg: #1a1a1a;
+        --ls-surface: #1f1f1f;
+        --ls-surface-alt: #242424;
+        --ls-bg-opac: rgba(26, 26, 26, 0.76);
+        --ls-bg-reverse: #1f1f1f;
+        --ls-text: #e6e6e6;
+        --ls-muted: #b3b3b3;
+        --ls-prose: #b3b3b3;
+        --ls-accent: #e54b34;
+        --ls-accent-strong: #ed8171;
+        --ls-accent-soft: rgba(229, 75, 52, 0.14);
+        --ls-on-accent: #ffffff;
+        --ls-line: #2e2e2e;
+        --ls-line-strong: #404040;
+        --ls-shadow: 0 0 3px 0 rgba(255, 255, 255, 0.1), 0 12px 28px -10px rgba(0, 0, 0, 0.45);
+        --ls-shadow-nav: 0 10px 26px -6px rgba(0, 0, 0, 0.45);
+        --ls-shadow-btn: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 5px 10px 0 rgba(229, 75, 52, 0.22);
+        --ls-shadow-btn-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 6px 18px 1px rgba(229, 75, 52, 0.34);
+        color-scheme: dark;
+    }
+}
+
+html[data-color-scheme="dark"] .ls-brand__mark img {
+    content: url("../images/lancet-studio-mark-reverse.svg");
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-color-scheme="system"] .ls-brand__mark img {
+        content: url("../images/lancet-studio-mark-reverse.svg");
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Typography & Container Rhythm
+   -------------------------------------------------------------------------- */
+body {
+    background: var(--ls-bg);
+    color: var(--ls-text);
+    font-family: var(--ls-font);
+    font-optical-sizing: auto;
+    font-size: 16px;
+    line-height: 1.65;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ls-home,
+.ls-product-page {
+    --ls-container: 1200px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--ls-font-heading);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.ls-content p,
+.ls-content li {
+    color: var(--ls-prose);
+}
+
+.ls-content a:not(.ls-button):not(.ls-text-link) {
+    color: var(--ls-accent-strong);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ls-accent-strong) 38%, transparent);
+    text-underline-offset: 4px;
+    transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.ls-content a:not(.ls-button):not(.ls-text-link):hover {
+    color: var(--ls-accent);
+    text-decoration-color: var(--ls-accent);
+}
+
+/* Clean replacement for Ghost cards.min.css */
+.kg-image-card {
+    margin: 28px 0;
+}
+
+.kg-image-card .kg-image {
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius-md);
+    display: block;
+    height: auto;
+    margin-inline: auto;
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Floating Translucent Pill Header (siwei.li signature)
+   -------------------------------------------------------------------------- */
+.ls-header {
+    background: transparent;
+    border-bottom: 0;
+    padding-block: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ls-header::after {
+    background-image: linear-gradient(to right, transparent, var(--ls-line), transparent);
+    bottom: 0;
+    content: "";
+    height: 1px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    transition: opacity 0.25s ease;
+}
+
+.ls-header.is-scrolled,
+.ls-home .ls-header.is-scrolled {
+    background: var(--ls-bg-opac);
+    -webkit-backdrop-filter: saturate(170%) blur(18px);
+    backdrop-filter: saturate(170%) blur(18px);
+    border-bottom: 0;
+    padding-block: 12px;
+    position: sticky;
+}
+
+.ls-header.is-scrolled::after {
+    opacity: 1;
+}
+
+.ls-header__inner {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.ls-header__brand {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.ls-header__actions {
+    align-items: center;
+    display: flex;
+    flex: 1 1 0;
+    gap: 8px;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.ls-brand {
+    font-size: 18px;
+    font-weight: 700;
+    gap: 10px;
+}
+
+.ls-brand img {
+    border-radius: 9px;
+    height: 32px;
+    width: 32px;
+}
+
+.ls-brand__name {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.ls-brand__studio {
+    color: var(--ls-muted);
+    font-weight: 500;
+}
+
+.ls-brand__cn {
+    color: var(--ls-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* Floating center glass pill */
+.ls-navigation .nav {
+    background: var(--ls-bg-opac);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    backdrop-filter: saturate(160%) blur(12px);
+    border: 1px solid var(--ls-line);
+    border-radius: 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    gap: 2px;
+    padding: 4px;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ls-header.is-scrolled .ls-navigation .nav {
+    box-shadow: var(--ls-shadow-nav);
+}
+
+.ls-navigation a {
+    border-radius: 20px;
+    color: var(--ls-muted);
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 34px;
+    padding: 0 15px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ls-navigation a:hover,
+.ls-navigation .nav-current a {
+    background: var(--ls-surface-alt);
+    color: var(--ls-text);
+    text-decoration: none;
+}
+
+.ls-mobile-only {
+    display: none !important;
+}
+
+/* Compact language switch */
+.ls-header__actions .ls-language-switch,
+.ls-footer__controls .ls-language-switch {
+    background: var(--ls-surface-alt);
+    border: 1px solid var(--ls-line);
+    border-radius: 20px;
+    min-height: 36px;
+    padding: 2px 5px;
+}
+
+.ls-language-switch__option {
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 28px;
+    min-width: 28px;
+    padding-inline: 7px;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.1s ease-out;
+}
+
+.ls-language-switch__option[aria-pressed="true"] {
+    background: var(--ls-bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    color: var(--ls-text);
+    font-weight: 600;
+}
+
+.ls-language-switch__option:active {
+    transform: scale(0.94);
+}
+
+.ls-language-switch__divider {
+    display: none;
+}
+
+@media (max-width: 680px) {
+    .ls-header__brand {
+        flex: 0 1 auto;
+    }
+
+    .ls-header__actions {
+        flex: 0 0 auto;
+    }
+
+    .ls-header__actions .ls-language-switch {
+        display: none;
+    }
+
+    .ls-mobile-only {
+        display: flex !important;
+    }
+
+    .ls-navigation {
+        background: var(--ls-bg);
+    }
+
+    .ls-navigation .nav {
+        background: transparent;
+        backdrop-filter: none;
+        border: 0;
+        box-shadow: none;
+        gap: 6px;
+    }
+
+    .ls-navigation a {
+        font-size: 24px;
+        font-weight: 600;
+        min-height: 50px;
+        padding: 0 18px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Buttons & Tactile Feedback (siwei.li #E54B34 + Apple instant press)
+   -------------------------------------------------------------------------- */
+.ls-button,
+.ls-home .ls-button,
+.kg-btn,
+.ls-home .kg-btn {
+    background: var(--ls-accent-btn);
+    border: 1px solid var(--ls-accent-btn);
+    border-radius: var(--ls-radius-lg);
+    box-shadow: var(--ls-shadow-btn);
+    color: var(--ls-on-accent);
+    font-size: 15px;
+    font-weight: 600;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 22px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-home .ls-button:has(.ls-button__icon) {
+    padding: 0 10px 0 20px;
+}
+
+.ls-button__icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 15px;
+    height: 30px;
+    width: 30px;
+}
+
+.ls-button:hover,
+.ls-home .ls-button:hover,
+.kg-btn:hover,
+.ls-home .kg-btn:hover {
+    background: var(--ls-accent-btn-hover);
+    border-color: var(--ls-accent-btn-hover);
+    box-shadow: var(--ls-shadow-btn-hover);
+    color: var(--ls-on-accent);
+    transform: translateY(-1px);
+}
+
+.ls-button:active,
+.ls-home .ls-button:active,
+.kg-btn:active,
+.ls-home .kg-btn:active {
+    transform: scale(0.975);
+    transition: transform 90ms ease-out;
+}
+
+.ls-button--secondary,
+.ls-home .ls-button--secondary,
+.kg-btn:not(.kg-btn-accent) {
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    box-shadow: none;
+    color: var(--ls-text);
+    padding: 0 20px;
+}
+
+.ls-button--secondary:hover,
+.ls-home .ls-button--secondary:hover,
+.kg-btn:not(.kg-btn-accent):hover {
+    background: var(--ls-surface-alt);
+    border-color: var(--ls-accent);
+    box-shadow: none;
+    color: var(--ls-accent-strong);
+    transform: translateY(-1px);
+}
+
+.ls-text-link {
+    color: var(--ls-accent-strong);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ls-text-link:hover {
+    color: var(--ls-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. Home Hero — Calm Editorial Canvas + Warm Graphite Featured Spotlight
+   -------------------------------------------------------------------------- */
+.ls-home .ls-home-hero {
+    background: var(--ls-bg);
+    border-bottom: 0;
+    padding-block: clamp(44px, 5vw, 76px) clamp(44px, 5vw, 68px);
+}
+
+.ls-home .ls-home-hero__grid {
+    align-items: stretch;
+    gap: clamp(28px, 4vw, 56px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+}
+
+@media (max-width: 1023px) {
+    .ls-home .ls-home-hero__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .ls-home .ls-home-hero {
+        padding-block: 28px 40px;
+    }
+
+    .ls-home .ls-home-hero h2.ls-home-hero__headline {
+        font-size: clamp(30px, 8.6vw, 38px);
+        max-width: none;
+    }
+
+    .ls-home-now {
+        min-height: 310px;
+        padding: 24px;
+    }
+
+    .ls-home-now > .ls-home-now__mark {
+        height: 60px;
+        right: 22px;
+        top: 22px;
+        width: 60px;
+    }
+
+    .ls-home .ls-home-now h2 {
+        font-size: 28px;
+    }
+}
+
+.ls-home .ls-home-hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ls-home .ls-home-hero h1.ls-home-hero__eyebrow {
+    color: var(--ls-accent-strong);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.ls-home .ls-home-hero h2.ls-home-hero__headline {
+    color: var(--ls-text);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin-top: 16px;
+}
+
+.ls-home-hero__lead {
+    color: var(--ls-muted);
+    font-size: clamp(16px, 1.45vw, 19px);
+    font-weight: 400;
+    line-height: 1.72;
+    margin-top: 20px;
+}
+
+.ls-home-hero__actions {
+    margin-top: 28px;
+}
+
+.ls-home-hero__secondary {
+    color: var(--ls-muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.18s ease;
+}
+
+.ls-home-hero__secondary:hover {
+    color: var(--ls-accent-strong);
+}
+
+/* Spotlight card — siwei.li reverse charcoal (#1f1f1f) with warm #E54B34 accent */
+.ls-home-now {
+    background:
+        radial-gradient(circle at 86% 10%, rgba(229, 75, 52, 0.18), transparent 40%),
+        linear-gradient(155deg, #242424, #181818 76%);
+    border: 1px solid #303030;
+    border-radius: var(--ls-radius-lg);
+    box-shadow: var(--ls-shadow);
+    min-height: 360px;
+    padding: clamp(26px, 3vw, 36px);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-home-now::after {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.ls-home-now:hover {
+    border-color: color-mix(in srgb, var(--ls-accent) 45%, #383838);
+    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.28);
+    transform: translateY(-2px);
+}
+
+.ls-home-now:active {
+    transform: scale(0.99);
+    transition: transform 90ms ease-out;
+}
+
+.ls-home-now__status > span:first-child {
+    background: var(--ls-accent);
+    box-shadow: 0 0 0 4px rgba(229, 75, 52, 0.24);
+}
+
+.ls-home-now__label {
+    margin-top: 44px;
+}
+
+.ls-home .ls-home-now h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-top: 10px;
+}
+
+.ls-home-now > p:not(.ls-home-now__label) {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-top: 14px;
+}
+
+.ls-home-now > .ls-home-now__mark {
+    border-radius: 18px;
+    height: 72px;
+    width: 72px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Editorial Hairline Section Headers & 3-Column Product Grid
+   -------------------------------------------------------------------------- */
+.ls-products,
+.ls-about,
+.ls-faq,
+.ls-final-cta {
+    background: var(--ls-bg);
+}
+
+.ls-section {
+    padding-block: clamp(44px, 4.5vw, 72px);
+}
+
+.ls-home .ls-products .ls-section-heading {
+    align-items: baseline;
+    border-bottom: 1px solid var(--ls-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    justify-content: space-between;
+    max-width: none;
+    padding-bottom: 14px;
+}
+
+.ls-home .ls-products .ls-section-heading h2 {
+    color: var(--ls-text);
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-top: 0;
+}
+
+.ls-home .ls-products .ls-section-heading > p:last-child {
+    color: var(--ls-muted);
+    font-size: 14.5px;
+    margin-top: 0;
+}
+
+.ls-product-grid {
+    gap: 24px;
+    margin-top: 28px;
+}
+
+.ls-product-card {
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius-lg);
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-product-card:hover,
+.ls-product-card:focus-within {
+    border-color: color-mix(in srgb, var(--ls-accent) 34%, var(--ls-line));
+    box-shadow: var(--ls-shadow);
+    transform: translateY(-2px);
+}
+
+.ls-product-card:active {
+    transform: scale(0.992);
+    transition: transform 90ms ease-out;
+}
+
+.ls-product-card__media {
+    background: var(--ls-surface-alt);
+    border-bottom: 1px solid var(--ls-line);
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px;
+}
+
+@media (min-width: 681px) and (max-width: 1079px) {
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+
+    .ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card__media {
+        border-bottom: 0;
+        border-right: 1px solid var(--ls-line);
+    }
+}
+
+.ls-product-card__media > img,
+.ls-product-card__media > span {
+    border-radius: var(--ls-radius-sm);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-product-card:hover .ls-product-card__media > img,
+.ls-product-card:hover .ls-product-card__media > span {
+    transform: scale(1.018);
+}
+
+.ls-product-card__body {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    padding: 24px;
+}
+
+.ls-home .ls-product-grid:has(> .ls-product-card:nth-child(3)) .ls-product-card__body {
+    min-height: 0;
+    padding: 24px;
+}
+
+.ls-product-status {
+    color: var(--ls-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.ls-product-status > span:first-child {
+    background: var(--ls-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ls-accent) 18%, transparent);
+}
+
+.ls-product-card h3 {
+    color: var(--ls-text);
+    font-size: clamp(21px, 1.9vw, 25px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    margin-top: 12px;
+    transition: color 0.18s ease;
+}
+
+.ls-product-card:hover h3 {
+    color: var(--ls-accent-strong);
+}
+
+.ls-product-card__body > p:not(.ls-product-status) {
+    color: var(--ls-muted);
+    font-size: 14.5px;
+    line-height: 1.68;
+    margin-top: 12px;
+}
+
+/* Baseline-align action links across all 3 desktop cards */
+.ls-product-card .ls-text-link {
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+/* Harmonize ShutterMap & OpenLoupe dark product card art to neutral graphite */
+.ls-shuttermap-art,
+.ls-openloupe-art {
+    border-radius: var(--ls-radius-sm);
+}
+
+.ls-shuttermap-art {
+    background:
+        radial-gradient(circle at 80% 18%, rgba(229, 75, 52, 0.2), transparent 40%),
+        linear-gradient(145deg, #222222, #151515 76%);
+}
+
+.ls-shuttermap-art__route path {
+    stroke: rgba(237, 129, 113, 0.9);
+}
+
+.ls-shuttermap-art__route circle {
+    fill: #e54b34;
+    stroke: #ffffff;
+}
+
+.ls-shuttermap-art__route circle:first-of-type {
+    opacity: 0.45;
+}
+
+.ls-shuttermap-art__route {
+    transform: translateY(-8%);
+}
+
+.ls-openloupe-art {
+    background:
+        radial-gradient(circle at 68% 42%, rgba(44, 198, 128, 0.2), transparent 36%),
+        radial-gradient(circle at 76% 62%, rgba(229, 75, 52, 0.18), transparent 34%),
+        linear-gradient(145deg, #212224, #141517 76%);
+}
+
+/* --------------------------------------------------------------------------
+   7. About, FAQ & Final CTA — Airy Editorial Hairlines
+   -------------------------------------------------------------------------- */
+.ls-about__intro {
+    border-top: 1px solid var(--ls-line);
+    padding-top: 40px;
+}
+
+.ls-about__intro h2,
+.ls-faq__grid h2 {
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.ls-about__copy .ls-about__lead {
+    color: var(--ls-text);
+    font-size: clamp(19px, 1.8vw, 23px);
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+.ls-about__copy p:not(.ls-about__lead) {
+    color: var(--ls-muted);
+    font-size: 15.5px;
+    line-height: 1.75;
+}
+
+.ls-faq__grid {
+    border-top: 1px solid var(--ls-line);
+    padding-top: 40px;
+}
+
+.ls-faq details {
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius-md);
+    margin-bottom: 12px;
+    padding: 0 22px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ls-faq details:hover,
+.ls-faq details[open] {
+    border-color: color-mix(in srgb, var(--ls-accent) 28%, var(--ls-line));
+}
+
+.ls-faq summary {
+    padding-block: 18px;
+}
+
+.ls-faq summary strong {
+    color: var(--ls-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ls-faq details p {
+    color: var(--ls-muted);
+    font-size: 15px;
+    line-height: 1.72;
+    padding-bottom: 20px;
+}
+
+.ls-final-cta__inner {
+    background: var(--ls-surface-alt);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius-lg);
+    padding: clamp(28px, 4vw, 44px);
+}
+
+.ls-final-cta__inner h2 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 600;
+}
+
+.ls-final-cta__inner p {
+    color: var(--ls-muted);
+    font-size: 15.5px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Product Detail Pages — Neutral Framing, Translucent Sub-Nav, Dark Safe
+   -------------------------------------------------------------------------- */
+.ls-product-page .ls-product-hero {
+    background: var(--ls-bg);
+    border-bottom: 1px solid var(--ls-line);
+    padding-block: clamp(44px, 5vw, 72px);
+}
+
+.ls-product-hero__media,
+.ls-product-hero__media--shuttermap-ui,
+.ls-product-hero__media--openloupe-ui {
+    background: var(--ls-surface-alt);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius-lg);
+    box-shadow: var(--ls-shadow);
+}
+
+html[data-color-scheme="dark"] .ls-product-hero__media--openloupe-ui,
+html[data-color-scheme="dark"] .ls-product-hero__media--shuttermap-ui {
+    background: var(--ls-surface);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-color-scheme="system"] .ls-product-hero__media--openloupe-ui,
+    html[data-color-scheme="system"] .ls-product-hero__media--shuttermap-ui {
+        background: var(--ls-surface);
+    }
+}
+
+.ls-product-nav {
+    background: var(--ls-bg-opac);
+    -webkit-backdrop-filter: saturate(170%) blur(18px);
+    backdrop-filter: saturate(170%) blur(18px);
+    border-bottom: 1px solid var(--ls-line);
+    box-shadow: none;
+    top: 62px;
+}
+
+.ls-product-nav a {
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ls-product-nav a:hover {
+    background: var(--ls-surface-alt);
+    color: var(--ls-text);
+}
+
+.ls-product-nav a.is-active {
+    background: var(--ls-accent-soft);
+    color: var(--ls-accent-strong);
+    font-weight: 600;
+}
+
+.ls-product-workflow li > span {
+    font-variant-numeric: tabular-nums;
+}
+
+.ls-shuttermap-shot {
+    background: var(--ls-surface-alt);
+    border: 1px solid var(--ls-line);
+    border-radius: var(--ls-radius-lg);
+    box-shadow: var(--ls-shadow);
+}
+
+.ls-shuttermap-shot img {
+    background: var(--ls-surface);
+    border-radius: var(--ls-radius-sm);
+}
+
+.ls-content > .ls-product-notice {
+    background: var(--ls-surface-alt);
+    border: 1px solid color-mix(in srgb, var(--ls-accent) 28%, var(--ls-line));
+    border-radius: var(--ls-radius-lg);
+}
+
+.ls-page-header {
+    padding-top: clamp(44px, 5vw, 72px);
+}
+
+.ls-page-header .ls-kicker {
+    color: var(--ls-accent-strong);
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer — siwei.li Multi-Column + Fading Hairline + 3-State Theme Pill
+   -------------------------------------------------------------------------- */
+.ls-footer,
+html[data-color-scheme="dark"] .ls-footer {
+    background: var(--ls-bg);
+    border-radius: 0;
+    color: var(--ls-text);
+    margin-top: 32px;
+    padding-block: 0 36px;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-color-scheme="system"] .ls-footer {
+        background: var(--ls-bg);
+    }
+}
+
+.ls-footer__shell {
+    padding-top: 48px;
+    position: relative;
+}
+
+.ls-footer__shell::before {
+    background-image: linear-gradient(to right, transparent, var(--ls-line), transparent);
+    content: "";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.ls-footer__grid {
+    display: grid;
+    gap: 32px 40px;
+    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(160px, 1fr));
+}
+
+.ls-footer__brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ls-footer__tagline {
+    color: var(--ls-muted);
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 340px;
+}
+
+.ls-footer__socials {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.ls-icon-link {
+    align-items: center;
+    background: var(--ls-surface);
+    border: 1px solid var(--ls-line);
+    border-radius: 12px;
+    color: var(--ls-muted);
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease-out;
+    width: 36px;
+}
+
+.ls-icon-link:hover {
+    background: var(--ls-surface-alt);
+    border-color: var(--ls-accent);
+    color: var(--ls-accent-strong);
+}
+
+.ls-icon-link:active {
+    transform: scale(0.94);
+}
+
+.ls-footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ls-footer__heading {
+    color: var(--ls-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.ls-footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ls-footer__col a {
+    color: var(--ls-muted);
+    font-size: 14px;
+    font-weight: 400;
+    min-height: 28px;
+    transition: color 0.18s ease;
+}
+
+.ls-footer__col a:hover {
+    color: var(--ls-accent-strong);
+}
+
+.ls-footer__bottom {
+    align-items: center;
+    border-top: 1px solid var(--ls-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 24px;
+}
+
+.ls-footer__copyright {
+    color: var(--ls-muted);
+    font-size: 13.5px;
+}
+
+.ls-footer__controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Exact siwei.li 3-state color-scheme segmented pill */
+.ls-theme-switcher {
+    align-items: center;
+    background: var(--ls-surface-alt);
+    border: 1px solid var(--ls-line);
+    border-radius: 20px;
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+}
+
+.ls-theme-switcher__btn {
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    color: var(--ls-text);
+    display: inline-flex;
+    height: 30px;
+    justify-content: center;
+    opacity: 0.5;
+    padding: 0;
+    transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.1s ease-out;
+    width: 32px;
+}
+
+.ls-theme-switcher__btn:hover {
+    background: var(--ls-bg);
+    opacity: 0.85;
+}
+
+.ls-theme-switcher__btn[aria-pressed="true"] {
+    background: var(--ls-bg);
+    border-color: var(--ls-line);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    opacity: 1;
+}
+
+.ls-theme-switcher__btn:active {
+    transform: scale(0.92);
+}
+
+html:not(.menu-ready) .ls-theme-switcher {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .ls-footer__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .ls-footer__bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. Native Screenshot Lightbox (<dialog>)
+   -------------------------------------------------------------------------- */
+[data-zoomable-image] {
+    cursor: zoom-in;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-zoomable-image]:focus-visible {
+    outline: 3px solid var(--ls-accent);
+    outline-offset: 4px;
+}
+
+.ls-lightbox {
+    background: transparent;
+    border: 0;
+    color: #f5f5f5;
+    margin: auto;
+    max-height: 94vh;
+    max-width: min(94vw, 1380px);
+    overflow: visible;
+    padding: 0;
+}
+
+.ls-lightbox::backdrop {
+    background: rgba(12, 12, 14, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.ls-lightbox__frame {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+}
+
+.ls-lightbox__img {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    max-height: 82vh;
+    max-width: 92vw;
+    object-fit: contain;
+    width: auto;
+}
+
+.ls-lightbox__caption {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 68ch;
+    text-align: center;
+}
+
+.ls-lightbox__close {
+    align-items: center;
+    background: rgba(28, 28, 30, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 14px;
+    font-weight: 500;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    transition: background-color 0.16s ease, transform 0.1s ease-out;
+}
+
+.ls-lightbox__close:hover {
+    background: var(--ls-accent);
+    border-color: var(--ls-accent);
+}
+
+.ls-lightbox__close:active {
+    transform: scale(0.95);
+}
+
+/* --------------------------------------------------------------------------
+   11. Accessibility Preferences (Reduced Transparency, Contrast, Motion)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+    .ls-header.is-scrolled,
+    .ls-home .ls-header.is-scrolled,
+    .ls-navigation .nav,
+    .ls-product-nav,
+    .ls-lightbox::backdrop {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .ls-header.is-scrolled,
+    .ls-home .ls-header.is-scrolled,
+    .ls-navigation .nav,
+    .ls-product-nav {
+        background: var(--ls-bg);
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --ls-line: #a3a3a3;
+        --ls-muted: #404040;
+    }
+
+    html[data-color-scheme="dark"] {
+        --ls-line: #666666;
+        --ls-muted: #d4d4d4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .ls-button,
+    .ls-product-card,
+    .ls-product-card__media > img,
+    .ls-product-card__media > span,
+    .ls-home-now,
+    .ls-header::after,
+    .ls-navigation .nav,
+    .ls-icon-link,
+    .ls-theme-switcher__btn {
+        transition: none !important;
+    }
+
+    .ls-product-card:hover,
+    .ls-home-now:hover,
+    .ls-button:hover,
+    .ls-product-card:hover .ls-product-card__media > img,
+    .ls-product-card:hover .ls-product-card__media > span {
+        transform: none !important;
+    }
+}

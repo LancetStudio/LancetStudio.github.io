@@ -1,28 +1,33 @@
 # Lancet Studio
 
-`lancet.studio` 的静态网站源码。页面内容、主题样式和图片从现有线上网站迁移，保留产品介绍、隐私说明、中英文切换与原有链接。构建和访问均不依赖 Ghost 服务或 API 密钥。
+Lancet Studio（柳叶刀科技工作室）官方网站静态源码，采用零依赖 Node.js 24 构建并自动部署至 GitHub Pages。视觉设计延续 `siwei.li`（Flair 2.0.0）克制、中性、高对比的编辑风格，支持中英文切换与跟随系统 / 浅色 / 深色三态外观，不依赖 Ghost 服务或任何 API 密钥。
 
 ## 本地使用
 
-需要 Node.js 24 或更新版本，无需安装依赖。
+需要 Node.js 24 或更新版本，无需安装第三方依赖：
 
 ```sh
 npm run check
 npm run preview
 ```
 
-本地预览地址为 `http://127.0.0.1:4173`。`PORT` 可修改本地端口。预览服务器仅监听本机。
+本地预览地址为 `http://127.0.0.1:4173`（可通过 `PORT` 修改，仅监听本机）。
 
-## 编辑与构建
+## 目录结构
 
-`src/pages.json` 定义页面路径和源文件。`src/pages/` 保存页面正文，`src/heads/` 保存各页面的标题与元信息，`src/layout.html` 保存共同页头和页脚。`public/assets/js/theme.js` 保存中英文翻译和界面交互；修改带 `data-i18n` 的文字时，同步核对对应的中文与英文翻译。`public/` 保存浏览器直接使用的主题资源和图片。`src/redirects.json` 保留旧链接的 301 跳转；RSS 内容保存在 `src/feed.xml`。
+- `src/pages.json`：页面清单、路径与更新时间。
+- `src/pages/`、`src/heads/`：各页面正文与元信息（使用 `{{ORIGIN}}` 占位符，构建时按 `SITE_URL` / `CUSTOM_DOMAIN` 注入）。
+- `src/layout.html`：统一页头、浮窗导航胶囊、多栏页脚与三态外观切换器。
+- `public/assets/css/siwei-style.css`：对齐 `siwei.li` 的色彩令牌、自托管 `DM Sans` 字体、视觉层次、暗色适配与原生截图灯箱样式。
+- `public/assets/js/theme.js`：中英文双语切换、三态外观切换、目录跟随、移动端菜单与截图灯箱。
+- `src/redirects.json`：旧链接跳转映射（构建时生成 GitHub Pages 原生静态跳转页）。
+- `src/feed.xml`、`src/llms.txt`、`src/llms-full.txt`：RSS 订阅与 AI 文档索引。
 
-修改后执行 `npm run check`。检查覆盖页面和资源是否完整、内部链接与锚点、中英文翻译键、JavaScript 语法、文件大小、疑似密钥和 Ghost 运行依赖。构建结果位于 `dist/`，不提交构建目录。
+## GitHub Pages 与自定义域名
 
-默认正式域名为 `https://lancet.studio`。临时域名构建可设置 `SITE_URL=https://example.pages.dev PREVIEW=1`；`PREVIEW=1` 为所有页面与响应添加禁止搜索引擎收录的标记。正式构建不要设置 `PREVIEW=1`。
+推送到 `main` 分支后，`.github/workflows/deploy.yml` 会先运行 `npm run check`（检查页面、图片扩展名与魔数一致性、JSON-LD / LLM 文档 / 内部链接与锚点、双语翻译键、JS 语法、疑似密钥及 Ghost 残留），通过后自动发布 `dist/` 到 GitHub Pages。
 
-## Cloudflare Pages 设置
-
-GitHub 仓库可以保持私有。使用 Pages 的 Git 集成时，构建命令为 `npm run check`，输出目录为 `dist`，Node.js 版本为 `24`。GitHub 工作流只执行构建与检查；发布由单独的 Pages 项目设置决定。
-
-迁移验收与域名切换是独立步骤。上线前需检查真实预览站点的页面、移动布局、语言切换、下载入口及隐私链接。域名、邮箱与网站托管各自独立；迁移网站不需要改动邮箱。域名切换前确认具体 DNS 改动并取得用户授权。
+- **预览阶段（未设置 `CUSTOM_DOMAIN`）**：发布至 `https://lancetstudio.github.io`，工作流自动启用 `PREVIEW=1`（输出 `noindex,nofollow` 与 `Disallow: /`），防止与正式域名 `lancet.studio` 重复收录。
+- **切换至正式域名 `lancet.studio`**：
+  1. 在仓库 Variables 中设置 `CUSTOM_DOMAIN=lancet.studio`（构建脚本将自动推导 `https://lancet.studio`、生成 `CNAME` 并关闭 `PREVIEW`）。
+  2. 在 Cloudflare DNS 更新 `lancet.studio` / `www.lancet.studio` 网站解析（不影响 Fastmail 邮件记录），并建议配置两条 301 Redirect Rule：`/shuttermap-privacy/*` → `/privacy/shuttermap/` 与 `/rss/` → `/rss.xml`（兼容传统 RSS 阅读器）。

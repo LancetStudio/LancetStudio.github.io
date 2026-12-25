@@ -1,0 +1,177 @@
+<article class="ls-product post tag-hash-product tag-chan-pin no-image">
+    <header id="ls-overview" class="ls-product-hero">
+        <div class="ls-container">
+            <div class="ls-product-hero__copy" data-reveal>
+                    <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="openLoupeStatus">GitHub 开源发布 · macOS</span></p>
+                    <h1>OpenLoupe<span data-i18n="openLoupeDisplayName">全景病理与多色荧光阅片器</span></h1>
+                    <p class="ls-product-hero__headline" data-i18n="openLoupeHeroHeadline">在 Mac 上流畅浏览全景病理与多色荧光切片</p>
+                    <p class="ls-product-hero__summary" data-i18n="openLoupeSummary">基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。</p>
+                <div
+                    class="ls-product-hero__actions"
+                    data-product-actions
+                    data-i18n-fallback-primary="exploreFeatures"
+                    data-fallback-primary="查看功能"
+                    >
+                        <a class="ls-button" href="https://github.com/LancetStudio/OpenLoupe/releases" target="_blank" rel="noopener noreferrer"><span data-i18n="openLoupeDownloadGitHub">前往 GitHub 下载</span></a>
+                        <a class="ls-button ls-button--secondary" href="#ls-openloupe-formats" data-i18n="openLoupeSeeFormats">查看支持格式</a>
+                </div>
+                    <ul class="ls-product-hero__facts" aria-label="OpenLoupe 产品特点" data-i18n-aria-label="openLoupeHeroFactsLabel">
+                        <li data-i18n="openLoupeHeroFactNative">MIT 开源 · 纯原生 Swift 与 Metal</li>
+                        <li data-i18n="openLoupeHeroFactOffline">100% 本地离线 · 无网络权限</li>
+                        <li data-i18n="openLoupeHeroFactResearch">仅供科研与教学 · 非医疗器械</li>
+                    </ul>
+                            </div>
+
+                <figure class="ls-product-hero__media ls-product-hero__media--openloupe-ui" data-reveal>
+                    <div class="ls-openloupe-hero-visual" role="group" aria-label="OpenLoupe 在 Mac 上浏览多色荧光切片的真实界面" data-i18n-aria-label="openLoupeHeroInterfaceLabel">
+                        <img
+                            class="ls-openloupe-hero-visual__mac"
+                            src="/assets/images/openloupe/openloupe-fluorescence-zh.webp"
+                            data-i18n-src-zh="/assets/images/openloupe/openloupe-fluorescence-zh.webp"
+                            data-i18n-src-en="/assets/images/openloupe/openloupe-fluorescence-en.webp"
+                            width="1920"
+                            height="1200"
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
+                            alt="Mac 版 OpenLoupe 浏览多通道免疫荧光 MRXS 切片并实时调节通道参数的主界面"
+                            data-i18n-alt="openLoupeMacScreenshotAlt">
+                    </div>
+                    <figcaption data-i18n="openLoupeHeroInterfaceCaption">原生 Metal GPU 瓦片渲染与实时多通道荧光调色，支持物理比例尺与导航图。</figcaption>
+                </figure>
+        </div>
+    </header>
+
+    <nav class="ls-product-nav" aria-label="本页内容" data-i18n-aria-label="onThisPage" data-product-navigation hidden>
+        <div class="ls-product-nav__shell" data-product-navigation-shell>
+            <button class="ls-product-nav__control ls-product-nav__control--previous" type="button" aria-label="向左查看目录" data-i18n-aria-label="previousSection" aria-controls="ls-product-nav-scroll" data-product-nav-previous hidden>
+                <span aria-hidden="true">←</span>
+            </button>
+            <div id="ls-product-nav-scroll" class="ls-product-nav__inner" data-product-nav-scroller>
+                <a href="#ls-overview" data-i18n="overview" data-product-overview-link>概览</a>
+                <div data-product-section-links></div>
+            </div>
+            <button class="ls-product-nav__control ls-product-nav__control--next" type="button" aria-label="向右查看目录" data-i18n-aria-label="nextSection" aria-controls="ls-product-nav-scroll" data-product-nav-next hidden>
+                <span aria-hidden="true">→</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="ls-content kg-canvas" data-product-content>
+            <section id="ls-openloupe-formats">
+    <h2 data-i18n="openLoupeFormatsTitle">支持五类主流显微切片格式</h2>
+    <p data-i18n="openLoupeFormatsBody">核心解码引擎基于纯 Swift 与苹果系统框架构建，直接读取本地全景病理与多色荧光切片金字塔，无需额外部署命令行工具或服务器。</p>
+    <div class="ls-product-capabilities">
+        <article>
+            <h3>3DHISTECH MIRAX (.mrxs)</h3>
+            <p data-i18n="openLoupeFormatMiraxBody">支持明场 RGB 与多通道荧光（含多组 FilterLevel 通道打包）、金字塔层级以及缩略图、宏观图与标签图；直接拖入同名数据文件夹即可一步打开。</p>
+        </article>
+        <article>
+            <h3>Aperio SVS (.svs)</h3>
+            <p data-i18n="openLoupeFormatSvsBody">支持分块 JPEG（含 JPEGTables 与色彩校准）及 JPEG 2000（33003/33005）、金字塔层级、物镜倍率与 MPP 物理分辨率以及附属图像。</p>
+        </article>
+        <article>
+            <h3>Hamamatsu NDPI (.ndpi)</h3>
+            <p data-i18n="openLoupeFormatNdpiBody">读取滨松切片的多倍率金字塔层级（SourceLens）、宏观图与导航图，并自动换算物理像素比例尺。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openLoupeFormatTiffTitle">OME-TIFF 与金字塔 TIFF / BigTIFF</h3>
+            <p data-i18n="openLoupeFormatTiffBody">兼容经典 TIFF 与 64 位 BigTIFF、8-bit / 16-bit 多通道荧光堆叠、OME-XML 通道伪彩与波长、SubIFD 金字塔及主流无损与有损压缩。</p>
+        </article>
+    </div>
+</section>
+
+<section id="ls-openloupe-fluorescence" class="ls-shuttermap-feature">
+    <div class="ls-shuttermap-feature__copy">
+        <p class="ls-shuttermap-feature__eyebrow" data-i18n="openLoupeFluorescenceEyebrow">多色荧光</p>
+        <h2 data-i18n="openLoupeFluorescenceTitle">GPU 实时多重免疫荧光调色</h2>
+        <p data-i18n="openLoupeFluorescenceBody">右侧面板提供单通道开关、单通道独显（Solo）、常用荧光伪彩预设、黑场/白场与 Gamma 滑杆，以及一键自动对比度。</p>
+        <ul class="ls-shuttermap-points">
+            <li data-i18n="openLoupeFluorescencePointOne">不限通道数的 Metal 硬件叠加混合</li>
+            <li data-i18n="openLoupeFluorescencePointTwo">拖动滑杆全程 GPU 实时计算，无需重新解码瓦片</li>
+            <li data-i18n="openLoupeFluorescencePointThree">支持 Solo（S）单通道独显与一键重置</li>
+        </ul>
+        <p class="ls-shuttermap-feature__note" data-i18n="openLoupeFluorescenceNote">静态浏览时按需渲染瓦片，CPU 与 GPU 保持近零占用，大尺寸多通道切片同样流畅。</p>
+    </div>
+    <figure class="ls-shuttermap-shot ls-openloupe-shot">
+        <img
+            src="/assets/images/openloupe/openloupe-detail-zh.webp"
+            data-i18n-src-zh="/assets/images/openloupe/openloupe-detail-zh.webp"
+            data-i18n-src-en="/assets/images/openloupe/openloupe-detail-en.webp"
+            width="1920"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt="OpenLoupe 在高倍视野下实时调节三通道免疫荧光黑场、白场与 Gamma 的界面"
+            data-i18n-alt="openLoupeDetailScreenshotAlt">
+        <figcaption data-i18n="openLoupeDetailScreenshotCaption">实时调节各通道黑场、白场、Gamma 与伪彩预设，高倍细节即时更新。</figcaption>
+    </figure>
+</section>
+
+<section id="ls-openloupe-workflow" class="ls-shuttermap-feature ls-shuttermap-feature--reverse">
+    <div class="ls-shuttermap-feature__copy">
+        <p class="ls-shuttermap-feature__eyebrow" data-i18n="openLoupeWorkflowEyebrow">原生体验</p>
+        <h2 data-i18n="openLoupeWorkflowTitle">流畅缩放、物理标尺与快照导出</h2>
+        <p data-i18n="openLoupeWorkflowBody">针对 macOS 键鼠与触控板细节打磨，并整合切片元数据、附属图像与高清视野导出，便于日常阅片与科研作图整理。</p>
+        <ul class="ls-shuttermap-points">
+            <li data-i18n="openLoupeWorkflowPointOne">鼠标滚轮光标定点缩放、触控板捏合与 5×–20× 倍率预设</li>
+            <li data-i18n="openLoupeWorkflowPointTwo">基于 MPP 元数据的实时 µm/mm 标尺与交互微缩导航图</li>
+            <li data-i18n="openLoupeWorkflowPointThree">支持 ⌘E 按 1×、2×、4× 无损导出 PNG 或 TIFF 并可选比例尺</li>
+        </ul>
+        <p class="ls-shuttermap-feature__note" data-i18n="openLoupeWorkflowNote">切片信息面板集中展示像素尺寸、物理尺寸、物镜倍率、压缩方式与缩略图、宏观图、标签图。</p>
+    </div>
+    <figure class="ls-shuttermap-shot ls-openloupe-shot">
+        <img
+            src="/assets/images/openloupe/openloupe-brightfield-zh.webp"
+            data-i18n-src-zh="/assets/images/openloupe/openloupe-brightfield-zh.webp"
+            data-i18n-src-en="/assets/images/openloupe/openloupe-brightfield-en.webp"
+            width="1920"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt="OpenLoupe 浏览明场 Aperio SVS 切片并展示切片信息与附属图像的界面"
+            data-i18n-alt="openLoupeBrightfieldScreenshotAlt">
+        <figcaption data-i18n="openLoupeBrightfieldScreenshotCaption">明场病理切片浏览、切片元数据核查与缩略图、宏观图、标签图查看。</figcaption>
+    </figure>
+</section>
+
+<section id="ls-openloupe-privacy" class="ls-shuttermap-trust">
+    <h2 data-i18n="openLoupeTrustTitle">本地隐私与使用边界</h2>
+    <p data-i18n="openLoupeTrustBody">OpenLoupe 面向科研与教学显微图像浏览设计，在系统架构层面隔绝网络访问并明示用途边界。</p>
+    <div class="ls-shuttermap-trust-grid">
+        <article>
+            <h3 data-i18n="openLoupeTrustOfflineTitle">100% 本地离线与沙盒</h3>
+            <p data-i18n="openLoupeTrustOfflineBody">开启 macOS App Sandbox 且不申请网络权限。所有切片读取、解码与 GPU 渲染仅在本地完成，文件不会离开设备，也不包含广告或统计。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openLoupeTrustOpenSourceTitle">MIT 开源与零外部依赖</h3>
+            <p data-i18n="openLoupeTrustOpenSourceBody">项目采用 MIT 协议开源，仅依赖苹果系统框架与 zlib，无需安装额外运行库，代码可公开查阅或从源码自行构建。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openLoupeTrustScopeTitle">仅用于科研与教学</h3>
+            <p data-i18n="openLoupeTrustScopeBody">OpenLoupe 仅用于医学科研、教学与一般显微图像浏览，并非医疗器械，不可用于临床病理诊断或医疗决策。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openLoupeTrustMiraxTitle">MRXS 切片打开方式</h3>
+            <p data-i18n="openLoupeTrustMiraxBody">每张 .mrxs 切片需与同名数据文件夹（含 Slidedat.ini 与数据文件）同目录存放；在沙盒模式下直接拖入同名数据文件夹即可一步完成授权与打开。</p>
+        </article>
+    </div>
+</section>
+
+<section class="ls-product-notice">
+    <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="openLoupeStatus">GitHub 开源发布 · macOS</span></p>
+    <h2 data-i18n="openLoupeAvailabilityTitle" data-product-navigation-hidden>下载与系统要求</h2>
+    <p data-i18n="openLoupeAvailabilityBody">OpenLoupe 适用于 macOS 14.0 及以上版本的 Apple Silicon 与 Intel Mac。当前可在 GitHub Releases 免费下载通用架构 .dmg（未附带苹果开发者签名，首次打开可在“系统设置 → 隐私与安全性”点击“仍要打开”）；带苹果官方签名的 Mac App Store 版本正在审核中，获批后同步提供。</p>
+    <div class="ls-product-notice__actions">
+        <a href="https://github.com/LancetStudio/OpenLoupe/releases" target="_blank" rel="noopener noreferrer" class="ls-button"><span data-i18n="openLoupeDownloadGitHub">前往 GitHub 下载</span></a>
+        <a href="https://github.com/LancetStudio/OpenLoupe" target="_blank" rel="noopener noreferrer" class="ls-button ls-button--secondary" data-i18n="openLoupeViewSource">查看开源代码</a>
+        <a href="/privacy/" class="ls-button ls-button--secondary" data-i18n="openLoupePrivacyLink">查看隐私说明</a>
+        <a href="mailto:support@lancet.studio?subject=OpenLoupe" class="ls-text-link" data-i18n="openLoupeSupportLink">联系产品支持</a>
+    </div>
+</section>
+    </div>
+
+    <footer class="ls-product-footer ls-container">
+        <a class="ls-button ls-button--secondary" href="/#products">← <span data-i18n="allProducts">全部产品</span></a>
+    </footer>
+</article>

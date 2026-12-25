@@ -1,1 +1,32 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title><![CDATA[柳叶刀科技工作室｜Lancet Studio]]></title><description><![CDATA[柳叶刀科技工作室（Lancet Studio）开发 BSA 微信小程序、ShutterMap 摄影位置管理应用和日见壁纸应用，提供产品介绍、获取方式与隐私说明。]]></description><link>https://lancet.studio/</link><image><url>https://lancet.studio/favicon.png</url><title>柳叶刀科技工作室｜Lancet Studio</title><link>https://lancet.studio/</link></image><generator>Ghost 6.67</generator><lastBuildDate>Tue, 06 Oct 2026 08:53:57 GMT</lastBuildDate><atom:link href="https://lancet.studio/rss/" rel="self" type="application/rss+xml"/><ttl>60</ttl></channel></rss>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>柳叶刀科技工作室｜Lancet Studio</title>
+    <description>柳叶刀科技工作室（Lancet Studio）开发 BSA 微信小程序、OpenLoupe 显微切片阅片器和 ShutterMap 摄影位置管理应用，提供产品介绍、获取方式与隐私说明。</description>
+    <link>{{ORIGIN}}/</link>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 25 Dec 2026 02:00:00 GMT</lastBuildDate>
+    <atom:link href="{{ORIGIN}}/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>OpenLoupe｜macOS 全景病理与多色荧光显微切片阅片器</title>
+      <link>{{ORIGIN}}/product/openloupe/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/openloupe/</guid>
+      <pubDate>Wed, 09 Dec 2026 14:45:16 GMT</pubDate>
+      <description>基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。</description>
+    </item>
+    <item>
+      <title>BSA 体表面积计算｜微信小程序</title>
+      <link>{{ORIGIN}}/product/bsa/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/bsa/</guid>
+      <pubDate>Tue, 06 Oct 2026 06:42:01 GMT</pubDate>
+      <description>BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供三种 BSA 公式、剂量依据与配药提示。</description>
+    </item>
+    <item>
+      <title>ShutterMap｜位置记录、GPX 与照片视频地理标记</title>
+      <link>{{ORIGIN}}/product/shuttermap/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/shuttermap/</guid>
+      <pubDate>Sun, 30 Aug 2026 17:08:39 GMT</pubDate>
+      <description>用 iPhone 或 iPad 记录拍摄轨迹，再按拍摄时间为照片和视频匹配地点；可在 iPhone、iPad 与 Mac 上管理 GPX，并按需写入位置与创作者信息。</description>
+    </item>
+  </channel>
+</rss>

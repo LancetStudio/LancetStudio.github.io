@@ -63,7 +63,6 @@ const server = http.createServer(async (request, response) => {
     try { pathname = decodeURIComponent(raw); } catch { response.writeHead(400); return response.end('Invalid path'); }
     if (pathname.includes('\0') || pathname.includes('\\') || pathname.split('/').some((part) => part === '.' || part === '..')) { response.writeHead(400); return response.end('Invalid path'); }
     if (redirects[pathname]) { response.writeHead(301, { Location: redirects[pathname] }); return response.end(); }
-    if (pathname === '/rss/') pathname = '/rss.xml';
     let relative = pathname.slice(1);
     if (pathname.endsWith('/')) relative += 'index.html';
     let entry = await safeFile(relative);

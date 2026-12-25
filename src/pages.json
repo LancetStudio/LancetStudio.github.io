@@ -6,7 +6,7 @@
     "bodyClass": "home-template ls-home",
     "sourceUrl": "https://lancet.studio/",
     "title": "柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-10-06T06:43:44.599Z"
+    "lastmod": "2026-12-15T11:32:54.543Z"
   },
   {
     "path": "/about/",
@@ -15,7 +15,7 @@
     "bodyClass": "page-template page-about",
     "sourceUrl": "https://lancet.studio/about/",
     "title": "关于工作室｜Lancet Studio",
-    "lastmod": "2026-10-06T06:41:46.000Z"
+    "lastmod": "2026-12-09T14:45:17.000Z"
   },
   {
     "path": "/author/siwei_li/",
@@ -24,7 +24,7 @@
     "bodyClass": "author-template author-siwei_li",
     "sourceUrl": "https://lancet.studio/author/siwei_li/",
     "title": "Siwei Li - 柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-10-06T05:55:17.000Z"
+    "lastmod": "2026-12-11T15:56:58.000Z"
   },
   {
     "path": "/liuyedao-privacy/",
@@ -51,7 +51,7 @@
     "bodyClass": "page-template page-privacy",
     "sourceUrl": "https://lancet.studio/privacy/",
     "title": "隐私｜Lancet Studio",
-    "lastmod": "2026-10-06T05:07:19.000Z"
+    "lastmod": "2026-12-09T14:45:26.000Z"
   },
   {
     "path": "/privacy/shuttermap/",
@@ -60,16 +60,16 @@
     "bodyClass": "page-template page-shuttermap-privacy",
     "sourceUrl": "https://lancet.studio/privacy/shuttermap/",
     "title": "ShutterMap 隐私政策 / Privacy Policy",
-    "lastmod": ""
+    "lastmod": "2026-08-22T08:36:50.000Z"
   },
   {
     "path": "/product/",
     "content": "pages/product.html",
     "head": "heads/product.html",
-    "bodyClass": "",
+    "bodyClass": "ls-product-archive",
     "sourceUrl": "https://lancet.studio/product/",
-    "title": "柳叶刀科技工作室｜Lancet Studio (Page 1)",
-    "lastmod": ""
+    "title": "产品｜柳叶刀科技工作室 · Lancet Studio",
+    "lastmod": "2026-12-15T11:32:54.543Z"
   },
   {
     "path": "/product/bsa/",
@@ -81,13 +81,13 @@
     "lastmod": "2026-10-06T06:42:01.000Z"
   },
   {
-    "path": "/product/rijian/",
-    "content": "pages/product-rijian.html",
-    "head": "heads/product-rijian.html",
+    "path": "/product/openloupe/",
+    "content": "pages/product-openloupe.html",
+    "head": "heads/product-openloupe.html",
     "bodyClass": "post-template tag-hash-product tag-chan-pin ls-product-page",
-    "sourceUrl": "https://lancet.studio/product/rijian/",
-    "title": "日见 · Dayveil｜每日精选壁纸",
-    "lastmod": "2026-10-06T05:07:11.000Z"
+    "sourceUrl": "https://lancet.studio/product/openloupe/",
+    "title": "OpenLoupe｜macOS 全景病理与多色荧光显微切片阅片器",
+    "lastmod": "2026-12-09T14:45:16.000Z"
   },
   {
     "path": "/product/shuttermap/",
@@ -114,7 +114,7 @@
     "bodyClass": "tag-template tag-chan-pin",
     "sourceUrl": "https://lancet.studio/tag/chan-pin/",
     "title": "产品 - 柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-08-06T17:30:44.000Z"
+    "lastmod": "2026-12-09T14:45:16.000Z"
   },
   {
     "path": "/tag/wei-xin-xiao-cheng-xu/",
@@ -123,6 +123,6 @@
     "bodyClass": "tag-template tag-wei-xin-xiao-cheng-xu",
     "sourceUrl": "https://lancet.studio/tag/wei-xin-xiao-cheng-xu/",
     "title": "微信小程序 - 柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-08-06T17:30:44.000Z"
+    "lastmod": "2026-10-06T06:42:01.000Z"
   }
 ]
