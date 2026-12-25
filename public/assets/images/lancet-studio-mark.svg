@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">Lancet Studio</title>
-  <desc id="desc">A white geometric L and a blue Studio Cursor inside a black rounded square.</desc>
-  <rect width="512" height="512" rx="140" fill="#0B0F17"/>
-  <path d="M210 176H250V290H322V330H210V176Z" fill="#FFFFFF"/>
-  <rect x="258" y="354" width="144" height="48" rx="24" fill="#3478F6"/>
+  <desc id="desc">A black geometric L and a blue Studio Cursor on a full-bleed pure white background.</desc>
+  <rect width="512" height="512" fill="#FFFFFF"/>
+  <path d="M136 102H196V274H306V334H136V102Z" fill="#000000"/>
+  <rect x="204" y="364" width="176" height="54" rx="27" fill="#3478F6"/>
 </svg>
