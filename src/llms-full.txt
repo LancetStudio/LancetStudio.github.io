@@ -1,6 +1,6 @@
 # 柳叶刀科技工作室｜Lancet Studio
 
-> 柳叶刀科技工作室（Lancet Studio）开发 BSA 微信小程序、OpenLoupe 显微切片阅片器和 ShutterMap 摄影位置管理应用，提供产品介绍、获取方式与隐私说明。
+> 柳叶刀科技工作室（Lancet Studio）开发 BSA、OpenLoupe、ShutterMap、OpenBLT2 和 OpenWB，提供产品介绍、获取方式与隐私说明。
 
 Static public documentation for AI and LLM tooling.
 
@@ -8,13 +8,13 @@ Static public documentation for AI and LLM tooling.
 
 ### 关于工作室 / About Lancet Studio
 URL: {{ORIGIN}}/about/
-Updated: 2026-12-09
+Updated: 2026-12-25
 
 柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、科研显微阅片与摄影位置管理应用。
 
 - [BSA 体表面积计算]({{ORIGIN}}/product/bsa/)：通过微信小程序提供成人体表面积计算及乳腺肿瘤常用方案复核。仅用于辅助计算，不能代替处方或临床判断。
 - [ShutterMap｜快门地图]({{ORIGIN}}/product/shuttermap/)：用于记录拍摄位置、管理 GPX，并按拍摄时间为照片和视频匹配位置。可从 App Store 获取，适用于 iPhone、iPad 与 Mac。
-- [OpenLoupe]({{ORIGIN}}/product/openloupe/)：MIT 开源的原生 macOS 全景病理与多色荧光显微切片阅片器，支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，完全本地离线运行。仅用于科研与教学浏览，非医疗器械。
+- [OpenLoupe]({{ORIGIN}}/product/openloupe/)：适用于 Mac、iPhone 和 iPad 的开源全景病理与多色荧光显微切片阅片器，支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，完全本地离线运行。仅用于科研与教学浏览，非医疗器械。
 
 联系邮箱：support@lancet.studio
 
@@ -22,11 +22,11 @@ Updated: 2026-12-09
 
 ### 隐私 / Privacy
 URL: {{ORIGIN}}/privacy/
-Updated: 2026-12-09
+Updated: 2026-12-25
 
 - **BSA 体表面积计算**：计算在设备本地完成，仅保存公式、方案、剂量比例和字号等使用偏好，不保存身高、体重、年龄与肌酐等当次输入，也不要求姓名、身份证号或病历号。
 - **ShutterMap**：位置、照片、视频及用户选择写入的创作者信息仅在用户设备和用户本人的私人 iCloud / CloudKit / iCloud Drive 中处理。不含广告、不跟踪、无第三方分析。完整隐私政策：{{ORIGIN}}/privacy/shuttermap/
-- **OpenLoupe**：在 macOS App Sandbox 下完全离线运行且不申请网络权限。切片读取、解码与 GPU 渲染仅在 Mac 本地完成，不含广告、不跟踪、无第三方统计。
+- **OpenLoupe**：在 macOS App Sandbox 下完全离线运行且不申请网络权限。切片读取、解码与 GPU 渲染在设备本地完成，不含广告、不跟踪、无第三方统计。
 
 ---
 
@@ -68,28 +68,47 @@ Permanent synthetic GPX, JPEG (with preserved DateTimeOriginal EXIF), and MOV sa
 
 ## Products
 
-### OpenLoupe｜macOS 全景病理与多色荧光显微切片阅片器
-URL: {{ORIGIN}}/product/openloupe/
-Status: GitHub 开源发布 · macOS（MIT License）
-Download: https://github.com/LancetStudio/OpenLoupe/releases
-Source: https://github.com/LancetStudio/OpenLoupe
-Updated: 2026-12-09
+### OpenBLT2
+URL: {{ORIGIN}}/product/openblt2/
+Download: https://github.com/LancetStudio/OpenBLT2/releases/latest
+Updated: 2026-12-25
 
-基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 3DHISTECH MIRAX (.mrxs)、Aperio SVS (.svs)、Hamamatsu NDPI (.ndpi)、OME-TIFF 与金字塔 TIFF / BigTIFF。
+面向小动物活体成像的原生 macOS 阅片器。打开 BLT2 与单通道 16 位发光 TIFF，支持明场叠图、全组统一标尺拼图与定量 ROI 统计，全程本地离线运行。
+
+---
+
+### OpenWB
+URL: {{ORIGIN}}/product/openwb/
+Download: https://github.com/LancetStudio/OpenWB/releases/latest
+Updated: 2026-12-25
+
+原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供全局色阶调节、泳道标注与 Marker 对齐，不含局部笔刷。
+
+---
+
+### OpenLoupe｜全景病理与多色荧光显微切片阅片器
+URL: {{ORIGIN}}/product/openloupe/
+Status: iPhone / iPad / Mac
+App Store: https://apps.apple.com/cn/app/openloupe/id6807307810
+Download: https://github.com/LancetStudio/OpenLoupe/releases/latest
+Source: https://github.com/LancetStudio/OpenLoupe
+Updated: 2026-12-25
+
+适用于 Mac、iPhone 和 iPad 的显微切片阅片器。支持 3DHISTECH MIRAX (.mrxs)、Aperio SVS (.svs)、Hamamatsu NDPI (.ndpi)、OME-TIFF 与金字塔 TIFF / BigTIFF。
 
 - **多色荧光**：Metal GPU 实时多通道叠加混合，提供单通道开关、Solo 单通道独显、伪彩预设、黑场/白场与 Gamma 滑杆及一键自动对比度。
 - **原生体验**：光标定点缩放、触控板捏合、5×–20× 倍率预设、基于 MPP 的物理比例尺、微缩导航图与 1×/2×/4× PNG/TIFF 无损导出。
 - **隐私与边界**：macOS App Sandbox 下 100% 本地离线运行且无网络权限；仅用于医学科研、教学与一般显微图像浏览，并非医疗器械，不可用于临床病理诊断或医疗决策。
-- **系统要求**：macOS 14.0 及以上（Apple Silicon 与 Intel Mac）；GitHub Releases 免费提供通用架构 .dmg，Mac App Store 官方签名版正在审核中。
+- **系统要求**：macOS 14.0 及以上（Apple Silicon 与 Intel Mac）；GitHub Releases 免费提供通用架构 .dmg。iPhone、iPad 与 Mac 版也可从 App Store 获取。
 
 ---
 
 ### ShutterMap｜快门地图
 URL: {{ORIGIN}}/product/shuttermap/
 Status: App Store 已上架 · iPhone / iPad / Mac
-Download: https://apps.apple.com/app/shuttermap/id6798739295
+Download: https://apps.apple.com/cn/app/shuttermap/id6798739295
 Privacy: {{ORIGIN}}/privacy/shuttermap/
-Updated: 2026-08-30
+Updated: 2026-12-25
 
 用 iPhone 或 iPad 记录拍摄轨迹，再在 iPhone、iPad 或 Mac 上按拍摄时间为照片和视频匹配地点；支持按日期管理轨迹、导入/导出 GPX，并按需写入位置与创作者信息。
 
@@ -102,8 +121,8 @@ Updated: 2026-08-30
 ### BSA 体表面积计算｜微信小程序
 URL: {{ORIGIN}}/product/bsa/
 Status: 微信小程序 · 已发布
-Access: https://wxmpurl.cn/3UIPxBqWlff（微信搜索“体表面积BSA”）
-Updated: 2026-10-06
+Access: 微信搜索“体表面积BSA”
+Updated: 2026-12-25
 
 BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供 Gehan-George、Du Bois 和 Mosteller 三种成人 BSA 公式、乳腺肿瘤常见方案（HR+/HER2−、HER2 阳性、三阴性）剂量依据、卡铂 AUC 分别处理与配药提示。
 

@@ -17,6 +17,8 @@
                 <li><a href="/product/bsa/"><span data-i18n="domainClinical">临床计算</span><strong>BSA</strong></a></li>
                 <li><a href="/product/openloupe/"><span data-i18n="domainMicroscopy">显微阅片</span><strong>OpenLoupe</strong></a></li>
                 <li><a href="/product/shuttermap/"><span data-i18n="domainPhotography">摄影位置</span><strong>ShutterMap</strong></a></li>
+                <li><a href="/product/openblt2/"><span data-i18n="domainImaging">活体成像</span><strong>OpenBLT2</strong></a></li>
+                <li><a href="/product/openwb/"><span data-i18n="domainBlots">蛋白印迹</span><strong>OpenWB</strong></a></li>
             </ul>
         </div>
 
@@ -40,91 +42,9 @@
             <p data-i18n="productsDescription">查看各产品的功能、适用设备和获取方式。</p>
         </header>
 
-                <div class="ls-product-grid">
-                        <article class="ls-product-card post tag-chan-pin tag-wei-xin-xiao-cheng-xu tag-hash-product featured" data-reveal>
-    <div class="ls-product-card__media" aria-hidden="true">
-            <img
-                src="/content/images/size/w1440/format/webp/2026/08/bsa-01-hero.webp"
-                srcset="/content/images/size/w480/format/webp/2026/08/bsa-01-hero.webp 480w,
-                        /content/images/size/w960/format/webp/2026/08/bsa-01-hero.webp 960w,
-                        /content/images/size/w1440/format/webp/2026/08/bsa-01-hero.webp 1440w"
-                sizes="(min-width: 1500px) 640px,
-                       (min-width: 1024px) 44vw,
-                       (min-width: 681px) calc(50vw - 42px),
-                       calc(100vw - 40px)"
-                width="1440" height="900"
-                decoding="async"
-                    alt="体表面积 BSA 微信小程序功能介绍">
-    </div>
-    <div class="ls-product-card__body">
-            <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="bsaStatus">微信小程序 · 已发布</span></p>
-        <h3>
-                <a href="/product/bsa/" data-i18n="bsaTitle">BSA 体表面积计算</a>
-        </h3>
-            <p data-i18n="bsaSummary">BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供三种 BSA 公式、剂量依据与配药提示。</p>
-            <a class="ls-text-link" href="/product/bsa/"><span data-i18n="learnBsa">查看 BSA</span> <span>→</span></a>
-    </div>
-</article>
-                        <article class="ls-product-card post tag-hash-product tag-chan-pin no-image" data-reveal>
-    <div class="ls-product-card__media" aria-hidden="true">
-                <span class="ls-openloupe-art" role="img" aria-label="OpenLoupe 显微切片与多色荧光视野示意图" data-i18n-aria-label="openLoupeHeroArtLabel">
-    <span class="ls-openloupe-art__grid" aria-hidden="true"></span>
-    <svg class="ls-openloupe-art__optics" viewBox="0 0 720 420" aria-hidden="true">
-        <circle class="ls-openloupe-art__ring" cx="468" cy="206" r="146"></circle>
-        <circle class="ls-openloupe-art__ring ls-openloupe-art__ring--inner" cx="468" cy="206" r="88"></circle>
-        <line class="ls-openloupe-art__axis" x1="296" y1="206" x2="640" y2="206"></line>
-        <line class="ls-openloupe-art__axis" x1="468" y1="36" x2="468" y2="376"></line>
-        <circle class="ls-openloupe-art__signal ls-openloupe-art__signal--green" cx="436" cy="176" r="18"></circle>
-        <circle class="ls-openloupe-art__signal ls-openloupe-art__signal--blue" cx="502" cy="222" r="24"></circle>
-        <circle class="ls-openloupe-art__signal ls-openloupe-art__signal--amber" cx="446" cy="244" r="12"></circle>
-    </svg>
-    <span class="ls-openloupe-art__app" aria-hidden="true">
-        <img src="/assets/images/openloupe-logo-384.png" width="384" height="384" alt="" decoding="async">
-    </span>
-    <span class="ls-openloupe-art__caption">
-        <strong>OpenLoupe</strong>
-        <span data-i18n="openLoupeArtCaption">全景切片 · 多色荧光 · 离线</span>
-    </span>
-</span>
-    </div>
-    <div class="ls-product-card__body">
-            <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="openLoupeStatus">GitHub 开源发布 · macOS</span></p>
-        <h3>
-                <a href="/product/openloupe/" data-i18n="openLoupeTitle">OpenLoupe</a>
-        </h3>
-            <p data-i18n="openLoupeSummary">基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。</p>
-            <a class="ls-text-link" href="/product/openloupe/"><span data-i18n="viewOpenLoupe">查看 OpenLoupe</span> <span>→</span></a>
-    </div>
-</article>
-                        <article class="ls-product-card post tag-hash-product tag-chan-pin no-image" data-reveal>
-    <div class="ls-product-card__media" aria-hidden="true">
-                <span class="ls-shuttermap-art" role="img" aria-label="ShutterMap 将拍摄轨迹与照片位置连接起来的示意图" data-i18n-aria-label="shutterMapHeroArtLabel">
-    <span class="ls-shuttermap-art__grid" aria-hidden="true"></span>
-    <svg class="ls-shuttermap-art__route" viewBox="0 0 720 420" aria-hidden="true">
-        <path d="M44 323 C118 336 146 223 219 237 C291 250 281 102 368 118 C448 133 445 269 526 241 C591 218 610 116 686 84"></path>
-        <circle cx="44" cy="323" r="10"></circle>
-        <circle cx="368" cy="118" r="10"></circle>
-        <circle cx="686" cy="84" r="13"></circle>
-    </svg>
-    <span class="ls-shuttermap-art__app" aria-hidden="true">
-        <img src="/assets/images/shuttermap-logo-384.png" width="384" height="384" alt="" decoding="async">
-    </span>
-    <span class="ls-shuttermap-art__caption">
-        <strong>ShutterMap</strong>
-        <span data-i18n="shutterMapArtCaption">记录 · 匹配 · 写入</span>
-    </span>
-</span>
-    </div>
-    <div class="ls-product-card__body">
-            <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="shutterMapStatus">App Store 已上架 · iPhone / iPad / Mac</span></p>
-        <h3>
-                <a href="/product/shuttermap/" data-i18n="shutterMapTitle">ShutterMap｜快门地图</a>
-        </h3>
-            <p data-i18n="shutterMapSummary">用 iPhone 或 iPad 记录地点，再在 iPhone、iPad 或 Mac 上按拍摄时间完成匹配。也可按日期管理轨迹、导入或导出 GPX，并按需写入创作者信息。</p>
-            <a class="ls-text-link" href="/product/shuttermap/"><span data-i18n="viewShutterMapProgress">查看 ShutterMap</span> <span>→</span></a>
-    </div>
-</article>
-                </div>
+        <div class="ls-product-grid">
+            {{PRODUCT_CARDS}}
+        </div>
     </div>
 </section>
 
@@ -160,11 +80,11 @@
             </details>
             <details>
                 <summary><strong data-i18n="faqReleaseTitle">获取产品</strong><span aria-hidden="true"></span></summary>
-                <p data-i18n="faqReleaseBody">BSA 可通过微信小程序使用；ShutterMap 可从 App Store 下载，适用于 iPhone、iPad 与 Mac（需要 iOS / iPadOS 18 或 macOS 15 及以上版本，价格与试用条款以 App Store 页面为准）；OpenLoupe 可从 GitHub Releases 免费下载通用架构 .dmg（需要 macOS 14 及以上版本），Mac App Store 官方签名版正在审核中。</p>
+                <p data-i18n="faqReleaseBody">BSA 可通过微信小程序使用。ShutterMap 和 OpenLoupe 可从 App Store 获取，适用于 iPhone、iPad 与 Mac，价格、试用条款和系统要求以商店页面为准。OpenLoupe、OpenBLT2 和 OpenWB 的 Mac 版也可从 GitHub Releases 免费下载，需 macOS 14 或更高版本。</p>
             </details>
             <details>
                 <summary><strong data-i18n="faqDataTitle">数据与文件</strong><span aria-hidden="true"></span></summary>
-                <p data-i18n="faqDataBody">BSA 的计算在设备本地完成，只保存公式、方案和显示方式等偏好，不保存当次计算输入。ShutterMap 的位置及受支持设置可通过用户本人的私人 iCloud 同步；照片默认导出副本，视频更新元数据时不转码画面或音频。OpenLoupe 在 macOS 沙盒下完全离线运行且不申请网络权限，所有切片文件仅在本地读取。</p>
+                <p data-i18n="faqDataBody">BSA 的计算在设备本地完成，只保存公式、方案和显示方式等偏好，不保存当次计算输入。ShutterMap 的位置及受支持设置可通过用户本人的私人 iCloud 同步；照片默认导出副本，视频更新元数据时不转码画面或音频。OpenLoupe、OpenBLT2 和 OpenWB 在设备本地处理科研图像。</p>
             </details>
         </div>
     </div>

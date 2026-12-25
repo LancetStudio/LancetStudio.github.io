@@ -139,6 +139,7 @@ function translationKeys(script) {
 
 async function main() {
   const pages = JSON.parse(await fs.readFile(path.join(source, 'pages.json'), 'utf8'));
+  const productCards = (await fs.readFile(path.join(source, 'product-cards.html'), 'utf8')).trim();
   const redirects = JSON.parse(await fs.readFile(path.join(source, 'redirects.json'), 'utf8'));
   const files = await walk(dist);
   const fileMap = new Map(files.map((entry) => ['/' + entry.relative, entry]));
@@ -165,7 +166,7 @@ async function main() {
       texts.set(entry.relative, text);
       if (/\.html?$/.test(entry.relative)) htmlMap.set('/' + entry.relative, parseHTML(text));
       if (/\.m?js$/.test(entry.relative)) translationScripts.push({ file: entry.relative, text });
-      if (/\{\{(?:ORIGIN|HEAD|BODY_CLASS|CONTENT)\}\}/.test(text)) fail(`Unresolved template marker in ${entry.relative}`);
+      if (/\{\{(?:ORIGIN|HEAD|BODY_CLASS|CONTENT|PRODUCT_CARDS)\}\}/.test(text)) fail(`Unresolved template marker in ${entry.relative}`);
       if (/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|\b[a-f\d]{24}:[a-f\d]{64}\b|\bAKIA[0-9A-Z]{16}\b/i.test(text)) fail(`Possible credential in ${entry.relative}`);
       if (/\/ghost\/api\/|\/\.ghost(?:\/|\b)|(?:cdn|unpkg)\.[^\s"']*\/[^\s"']*(?:ghost|portal)|ghost\.io\/.*(?:api|portal)|data-(?:ghost|key)\s*=|ghost-signup|ghost-members|members-signup|(?:portal|sodo|member-attribution|ghost-stats)(?:\.min)?\.js/i.test(text)) fail(`Ghost runtime dependency in ${entry.relative}`);
       if (/(?:api[_-]?key|access[_-]?token|client[_-]?secret)\s*[:=]\s*["'][A-Za-z0-9_:/+.-]{24,}["']/i.test(text)) fail(`Possible hard-coded secret in ${entry.relative}`);
@@ -264,10 +265,27 @@ async function main() {
     if (!entry) { fail(`Page was not built: ${page.path}`); continue; }
     const html = texts.get(output.slice(1));
     for (const field of ['content', 'head']) {
-      const original = (await fs.readFile(path.join(source, page[field]), 'utf8')).replaceAll('{{ORIGIN}}', origin);
+      const original = (await fs.readFile(path.join(source, page[field]), 'utf8'))
+        .replaceAll('{{PRODUCT_CARDS}}', () => productCards).replaceAll('{{ORIGIN}}', origin);
       if (!html.includes(original)) fail(`Captured ${field} changed or missing: ${page.path}`);
     }
     if (!htmlMap.get(output).tags.some((tag) => tag.name === 'body' && tag.attributes.class === page.bodyClass)) fail(`Body classes changed: ${page.path}`);
+  }
+
+  // A missing product can otherwise pass link validation if its entry was also omitted.
+  const products = pages.filter(page => page.bodyClass.split(' ').includes('ls-product-page'));
+  for (const file of fileMap.keys()) {
+    const slug = /^\/assets\/images\/([a-z0-9]+)-social-card\.png$/.exec(file)?.[1];
+    if (slug && !products.some(page => page.path === `/product/${slug}/`)) fail(`Missing product page for ${file}`);
+  }
+  for (const {path: route} of products) {
+    if (!productCards.includes(`href="${route}"`)) fail(`Missing product card: ${route}`);
+    if (!texts.get('rss.xml')?.includes(`<link>${origin}${route}</link>`)) fail(`Missing product in RSS: ${route}`);
+    for (const index of ['index.html', 'product/index.html', 'tag/chan-pin/index.html', 'author/siwei_li/index.html']) {
+      const html = texts.get(index) || '';
+      const [content, footer] = html.split('<footer class="ls-footer">');
+      if (!content.includes(productCards) || !footer?.includes(`href="${route}"`)) fail(`Missing product entry for ${route} in ${index}`);
+    }
   }
 
   for (const [from, to] of Object.entries(redirects)) {

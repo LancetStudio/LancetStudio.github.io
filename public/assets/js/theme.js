@@ -32,9 +32,9 @@
             faqWhoTitle: "开发与审核",
             faqWhoBody: "Lancet Studio 负责产品方向、功能范围、质量审核与发布。人工智能工具用于辅助资料整理、设计、开发、测试和文档，不替代最终判断。",
             faqReleaseTitle: "获取产品",
-            faqReleaseBody: "BSA 可通过微信小程序使用；ShutterMap 可从 App Store 下载，适用于 iPhone、iPad 与 Mac（需要 iOS / iPadOS 18 或 macOS 15 及以上版本，价格与试用条款以 App Store 页面为准）；OpenLoupe 可从 GitHub Releases 免费下载通用架构 .dmg（需要 macOS 14 及以上版本），Mac App Store 官方签名版正在审核中。",
+            faqReleaseBody: "BSA 可通过微信小程序使用。ShutterMap 和 OpenLoupe 可从 App Store 获取，适用于 iPhone、iPad 与 Mac，价格、试用条款和系统要求以商店页面为准。OpenLoupe、OpenBLT2 和 OpenWB 的 Mac 版也可从 GitHub Releases 免费下载，需 macOS 14 或更高版本。",
             faqDataTitle: "数据与文件",
-            faqDataBody: "BSA 的计算在设备本地完成，只保存公式、方案和显示方式等偏好，不保存当次计算输入。ShutterMap 的位置及受支持设置可通过用户本人的私人 iCloud 同步；照片默认导出副本，视频更新元数据时不转码画面或音频。OpenLoupe 在 macOS 沙盒下完全离线运行且不申请网络权限，所有切片文件仅在本地读取。",
+            faqDataBody: "BSA 的计算在设备本地完成，只保存公式、方案和显示方式等偏好，不保存当次计算输入。ShutterMap 的位置及受支持设置可通过用户本人的私人 iCloud 同步；照片默认导出副本，视频更新元数据时不转码画面或音频。OpenLoupe、OpenBLT2 和 OpenWB 在设备本地处理科研图像。",
             ctaTitle: "产品咨询与使用反馈",
             ctaBody: "如需咨询产品或反馈问题，请在邮件中注明产品名称、设备、系统版本和复现步骤，便于定位和处理。",
             ctaButton: "发送邮件",
@@ -50,25 +50,127 @@
             bsaSummary: "BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供三种 BSA 公式、剂量依据与配药提示。",
             bsaStatus: "微信小程序 · 已发布",
             learnBsa: "查看 BSA",
-            openMiniProgram: "打开 BSA 小程序",
+            openMiniProgram: "查看使用方式",
             bsaAccessTitle: "打开 BSA 小程序",
-            bsaAccessBody: "点击下方按钮可从手机浏览器或微信进入。若未能唤起微信，请在微信中搜索“体表面积BSA”。",
+            bsaAccessBody: "在微信中搜索下方名称，选择“小程序”即可打开。",
             miniProgramSearchLabel: "微信搜索：",
             copyMiniProgramName: "复制小程序名称",
             miniProgramNameCopied: "已复制“体表面积BSA”，请前往微信搜索。",
             miniProgramNameCopyFailed: "未能自动复制，请手动复制“体表面积BSA”。",
+            openBLT2Status: "GitHub 开源发布 · macOS",
+            openBLT2Title: "OpenBLT2",
+            openBLT2DisplayName: "小动物活体成像阅片器",
+            openBLT2HeroHeadline: "在 Mac 上查看活体发光叠图、统一标尺与 ROI",
+            openBLT2Summary: "面向小动物活体成像的原生 macOS 阅片器。打开 BLT2 与单通道 16 位发光 TIFF，支持明场叠图、全组统一标尺拼图与定量 ROI 统计，全程本地离线运行。",
+            viewOpenBLT2: "查看 OpenBLT2",
+            openBLT2DownloadGitHub: "前往 GitHub 下载",
+            openBLT2SeeCapabilities: "了解核心功能",
+            openBLT2ViewSource: "查看开源代码",
+            openBLT2PrivacyLink: "查看隐私说明",
+            openBLT2SupportLink: "联系产品支持",
+            openBLT2HeroArtLabel: "OpenBLT2 活体发光叠图与统一色标示意图",
+            openBLT2ArtCaption: "明场叠图 · 统一标尺 · 离线",
+            openBLT2HeroFactsLabel: "OpenBLT2 产品特点",
+            openBLT2HeroFactNative: "MIT 开源 · 原生 Swift 与 SwiftUI",
+            openBLT2HeroFactOffline: "100% 本地离线 · 无网络权限",
+            openBLT2HeroFactResearch: "统一标尺拼图 · 定量 ROI",
+            openBLT2HeroInterfaceLabel: "OpenBLT2 在 Mac 上查看明场与发光叠图的真实界面",
+            openBLT2MacScreenshotAlt: "OpenBLT2 显示模拟样本的明场图、发光信号和色标",
+            openBLT2HeroInterfaceCaption: "明场与 16 位发光信号实时叠图、伪彩标尺调节与椭圆/矩形 ROI 定量统计。",
+            openBLT2CapabilitiesTitle: "面向小动物活体成像的原生工作流",
+            openBLT2CapabilitiesBody: "基于纯 Swift 与 SwiftUI 构建，直接打开 BLT2 文件夹或单通道 16 位发光 TIFF，全程本地离线处理。",
+            openBLT2CapOverlayTitle: "明场与发光叠图",
+            openBLT2CapOverlayBody: "自动配对明场与发光通道，支持叠图、纯发光、透明层与明场视图切换，提供多种伪彩色表与阈值透明调节。",
+            openBLT2CapScaleTitle: "全组统一色标拼图",
+            openBLT2CapScaleBody: "为多份样本设置相同的线性或对数（Log10）色标上下限，并排生成带色标条的拼图，避免不同组别色标不一致。",
+            openBLT2CapRoiTitle: "定量 ROI 统计",
+            openBLT2CapRoiBody: "支持椭圆与矩形 ROI 区域测量，实时计算总计、超阈值和、均值、峰值与像素面积，一键复制统计表格。",
+            openBLT2CapExportTitle: "批量裁切与无损导出",
+            openBLT2CapExportBody: "统一裁切范围后批量导出高分辨率 PNG 或 TIFF，同时保留原始 BLT2 与 TIFF 文件不被改写。",
+            openBLT2GridEyebrow: "多样本对比",
+            openBLT2GridTitle: "全组统一标尺，直观并排比较",
+            openBLT2GridBody: "勾选多份样本后自动切换至全组统一标尺，可按线性或对数刻度调节上下限，并在曝光时长不一致时主动提示。",
+            openBLT2GridPointOne: "支持 BLT 彩虹、IVIS、Inferno、Magma、Viridis 等多套伪彩",
+            openBLT2GridPointTwo: "支持单图详查与多列拼图模式一键切换",
+            openBLT2GridPointThree: "导出图片自带标尺色带与清晰样本标签",
+            openBLT2GridNote: "原始 16 位计数数据全程保持只读，显示调节与 ROI 统计均基于原始数值计算。",
+            openBLT2GridScreenshotAlt: "OpenBLT2 用统一色标并排显示九个模拟样本",
+            openBLT2GridScreenshotCaption: "多份样本共用统一色标范围，快速完成组间信号强度对比与导出。",
+            openBLT2TrustTitle: "本地隐私与开源说明",
+            openBLT2TrustBody: "OpenBLT2 专为科研与教学成像整理设计，采用 macOS 沙盒隔离与完全离线架构。",
+            openBLT2TrustOfflineTitle: "100% 本地离线与沙盒",
+            openBLT2TrustOfflineBody: "开启 macOS App Sandbox 且不申请网络权限，图像读取、伪彩合成、ROI 统计与导出均在本机完成，不上传任何实验文件。",
+            openBLT2TrustOpenSourceTitle: "MIT 开源",
+            openBLT2TrustOpenSourceBody: "GitHub 提供 MIT 许可的源代码和免费的 Mac 通用版安装包。",
+            openBLT2TrustReadonlyTitle: "原始文件只读保护",
+            openBLT2TrustReadonlyBody: "只读取用户授权打开的目录与文件，所有导出结果均写入独立副本，避免覆盖原始仪器记录。",
+            openBLT2TrustScopeTitle: "科研与教学用途",
+            openBLT2TrustScopeBody: "OpenBLT2 仅用于生命科学科研与教学图像查看整理，并非医疗器械，不用于临床诊断。",
+            openBLT2AvailabilityTitle: "下载与系统要求",
+            openBLT2AvailabilityBody: "OpenBLT2 适用于 macOS 14 及以上版本的 Apple 芯片和 Intel Mac。GitHub 版免费，无需内购，未使用 Apple 开发者证书签名，也未经公证。请在下载页核对文件校验值。",
+            openWBStatus: "GitHub 开源发布 · macOS",
+            openWBTitle: "OpenWB",
+            openWBDisplayName: "Western Blot 曝光图工作台",
+            openWBHeroHeadline: "纯原生无损 Western Blot 曝光图工作台",
+            openWBSummary: "原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供全局色阶调节、泳道标注与 Marker 对齐，不含局部笔刷。",
+            viewOpenWB: "查看 OpenWB",
+            openWBDownloadGitHub: "前往 GitHub 下载",
+            openWBSeeFormats: "查看支持格式",
+            openWBViewSource: "查看开源代码",
+            openWBPrivacyLink: "查看隐私说明",
+            openWBSupportLink: "联系产品支持",
+            openWBHeroArtLabel: "OpenWB Western Blot 曝光条带与无损色阶示意图",
+            openWBArtCaption: "16 位曝光图 · 无损色阶 · 离线",
+            openWBHeroFactsLabel: "OpenWB 产品特点",
+            openWBHeroFactIntegrity: "仅全局色阶 · 无局部淡化或增强笔刷",
+            openWBHeroFactOffline: "100% 本地离线 · 原像素只读",
+            openWBHeroFactLicense: "MIT 开源 · GitHub 免费下载",
+            openWBHeroInterfaceLabel: "OpenWB 在 Mac 上进行 16 位曝光图无损色阶调节的真实界面",
+            openWBMacScreenshotAlt: "Mac 版 OpenWB 展示 128 段对数直方图、全局色阶滑杆与 Western Blot 曝光图的主界面",
+            openWBHeroInterfaceCaption: "128 段对数直方图与 16 位全局无损色阶调节，完整保留原始传感器灰度。",
+            openWBFormatsTitle: "直读主流仪器曝光原图，只做全局无损调节",
+            openWBFormatsBody: "OpenWB 基于纯 Swift 与 SwiftUI 原生重构，支持常见 Western Blot 成像仪原始格式与 16 位灰度图，原始像素全程保持不可变，不含任何局部淡化或局部增强笔刷。",
+            openWBFormatInstrumentTitle: "仪器原始曝光格式",
+            openWBFormatInstrumentBody: "可在本机读取 FluorChem E（.fcz）、Bio-Rad Image Lab（.scn / .mscn）和 Quantity One（.1sc）文件，另提供试验性的 .clx 支持。",
+            openWBFormatRasterTitle: "通用 8/16 位图像与压缩包",
+            openWBFormatRasterBody: "支持多页 TIFF、PNG、JPEG、BMP、WebP 和 ZIP 归档导入，可检查图像尺寸和解压大小。",
+            openWBFormatLevelsTitle: "全局色阶与原图对比",
+            openWBFormatLevelsBody: "提供 128 段对数直方图、黑场 / 白场截断、全局中间调、反相与 0.1% 自动色阶，随时按住对比导入时的原始显示效果。",
+            openWBFormatExportTitle: "多模式安全导出",
+            openWBFormatExportBody: "支持保存 .openwb 项目、无标注显示副本、16 位灰度 TIFF、多通道合并图与带泳道/Marker 标注的排版预览，严格禁止覆盖原件。",
+            openWBLanesEyebrow: "泳道与 Marker",
+            openWBLanesTitle: "泳道标注、Marker 对齐与清晰排版",
+            openWBLanesBody: "在不触碰曝光底图的前提下，快速标定泳道编号与样本名称，并导入独立的 16 位分子量 Marker 图像进行位置、缩放与透明度对齐。",
+            openWBLanesPointOne: "画布点选标注与右侧泳道表格实时联动编辑",
+            openWBLanesPointTwo: "支持鼠标拖拽与方向键像素级微调 Marker 位置",
+            openWBLanesPointThree: "导出时可自由决定是否叠加泳道文字与 Marker 图层",
+            openWBLanesNote: "所有显示参数、泳道标签与 Marker 对齐状态均可独立保存为 .openwb 项目文件，方便随时复查。",
+            openWBLanesScreenshotAlt: "OpenWB 在画布上标注泳道编号、对齐 Marker 并编辑泳道表格的工作区界面",
+            openWBLanesScreenshotCaption: "泳道标注与 16 位 Marker 叠合均以非破坏图层保存，随时一键隐藏或复核原始底图。",
+            openWBTrustTitle: "数据诚信与本地安全边界",
+            openWBTrustBody: "色阶调节作用于整张图像的显示，标注和原始曝光图分开保存。",
+            openWBTrustIntegrityTitle: "无局部笔刷 · 原始像素不可变",
+            openWBTrustIntegrityBody: "移除全部局部淡化与局部增强功能，所有调节仅作用于整张图像的全局显示查找表，并自动标记派生导出文件以保留溯源信息。",
+            openWBTrustOfflineTitle: "100% 本地离线与沙盒",
+            openWBTrustOfflineBody: "开启 macOS App Sandbox 且不申请网络权限，所有曝光图像解码、渲染与导出均在本地完成，不含广告或第三方统计。",
+            openWBTrustOpenSourceTitle: "MIT 开源",
+            openWBTrustOpenSourceBody: "GitHub 提供 MIT 许可的源代码和免费的 Mac 通用版安装包。",
+            openWBTrustScopeTitle: "科研与教学用途",
+            openWBTrustScopeBody: "OpenWB 仅用于生物医学科研与教学中的蛋白印迹图像查看与整理，并非医疗器械，不可用于临床诊断。",
+            openWBAvailabilityTitle: "下载与系统要求",
+            openWBAvailabilityBody: "OpenWB 适用于 macOS 14 及以上版本的 Apple 芯片和 Intel Mac。GitHub 版免费，无需内购，未使用 Apple 开发者证书签名，也未经公证。请在下载页核对文件校验值。",
             shutterMapStatus: "App Store 已上架 · iPhone / iPad / Mac",
             shutterMapTitle: "ShutterMap｜快门地图",
             shutterMapDisplayName: "快门地图",
             shutterMapHeroHeadline: "为照片与视频补全拍摄地点",
             shutterMapSummary: "用 iPhone 或 iPad 记录地点，再在 iPhone、iPad 或 Mac 上按拍摄时间完成匹配。也可按日期管理轨迹、导入或导出 GPX，并按需写入创作者信息。",
-            openLoupeStatus: "GitHub 开源发布 · macOS",
+            openLoupeStatus: "iPhone / iPad / Mac · App Store 与 GitHub",
             openLoupeTitle: "OpenLoupe",
             openLoupeDisplayName: "全景病理与多色荧光阅片器",
             openLoupeHeroHeadline: "在 Mac 上流畅浏览全景病理与多色荧光切片",
-            openLoupeSummary: "基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。",
+            openLoupeSummary: "适用于 Mac、iPhone 和 iPad 的显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，在设备上读取和渲染切片，仅供科研与教学使用。",
             viewOpenLoupe: "查看 OpenLoupe",
-            openLoupeDownloadGitHub: "前往 GitHub 下载",
+            openLoupeDownloadGitHub: "GitHub 下载 Mac 版",
             openLoupeSeeFormats: "查看支持格式",
             openLoupeViewSource: "查看开源代码",
             openLoupePrivacyLink: "查看隐私说明",
@@ -118,7 +220,7 @@
             openLoupeTrustMiraxTitle: "MRXS 切片打开方式",
             openLoupeTrustMiraxBody: "每张 .mrxs 切片需与同名数据文件夹（含 Slidedat.ini 与数据文件）同目录存放；在沙盒模式下直接拖入同名数据文件夹即可一步完成授权与打开。",
             openLoupeAvailabilityTitle: "下载与系统要求",
-            openLoupeAvailabilityBody: "OpenLoupe 适用于 macOS 14.0 及以上版本的 Apple Silicon 与 Intel Mac。当前可在 GitHub Releases 免费下载通用架构 .dmg（未附带苹果开发者签名，首次打开可在“系统设置 → 隐私与安全性”点击“仍要打开”）；带苹果官方签名的 Mac App Store 版本正在审核中，获批后同步提供。",
+            openLoupeAvailabilityBody: "iPhone、iPad 和 Mac 版可从 App Store 获取，价格与兼容性以商店页面为准。GitHub 提供免费的 Mac 通用版，支持 macOS 14 及以上版本的 Apple 芯片和 Intel Mac。GitHub 版未使用 Apple 开发者证书签名。",
             shutterMapHeroFactsLabel: "ShutterMap 产品特点",
             shutterMapHeroFactRecord: "iPhone / iPad 记录地点",
             shutterMapHeroFactRaw: "RAW 原文件保持不变",
@@ -221,6 +323,8 @@
             heroDomainsLabel: "产品领域快捷入口",
             domainClinical: "临床计算",
             domainMicroscopy: "显微阅片",
+            domainBlots: "蛋白印迹",
+            domainImaging: "活体成像",
             domainPhotography: "摄影位置"
         },
         en: {
@@ -248,9 +352,9 @@
             faqWhoTitle: "Development and review",
             faqWhoBody: "Lancet Studio is responsible for product direction, feature scope, quality review, and release. AI tools assist research, design, development, testing, and documentation but do not replace final judgment.",
             faqReleaseTitle: "Get the products",
-            faqReleaseBody: "BSA is available as a WeChat Mini Program. ShutterMap can be downloaded from the App Store for iPhone, iPad, and Mac (requires iOS/iPadOS 18 or macOS 15 or later; pricing and trial terms follow the App Store listing). OpenLoupe is available as a free universal .dmg from GitHub Releases (requires macOS 14 or later), while the Apple-signed Mac App Store edition is under review.",
+            faqReleaseBody: "Search for BSA in WeChat. ShutterMap and OpenLoupe are available on the App Store for iPhone, iPad, and Mac. See the store listings for prices, trial terms, and compatibility. Free Mac builds of OpenLoupe, OpenBLT2, and OpenWB are available on GitHub Releases for macOS 14 or later.",
             faqDataTitle: "Data and files",
-            faqDataBody: "BSA calculations stay on the device. The Mini Program saves formula, regimen, and display preferences but not the inputs from a calculation. ShutterMap can sync locations and supported settings through the user's private iCloud; photos export as copies by default, and video metadata is updated without transcoding picture or audio. OpenLoupe runs completely offline under the macOS App Sandbox with no network entitlement, reading slides locally only.",
+            faqDataBody: "BSA calculations stay on the device. The Mini Program saves formula, regimen, and display preferences but not the inputs from a calculation. ShutterMap can sync locations and supported settings through the user's private iCloud; photos export as copies by default, and video metadata is updated without transcoding picture or audio. OpenLoupe, OpenBLT2, and OpenWB process research images on the device.",
             ctaTitle: "Product enquiries and feedback",
             ctaBody: "For product enquiries or issue reports, include the product name, device, system version, and reproduction steps so the problem can be identified and handled efficiently.",
             ctaButton: "Send email",
@@ -266,25 +370,127 @@
             bsaSummary: "The BSA WeChat Mini Program supports adult body surface area calculations and checks of common breast cancer regimens, with three BSA formulas, dosing references, and preparation notes.",
             bsaStatus: "Available · WeChat Mini Program",
             learnBsa: "View BSA",
-            openMiniProgram: "Open the BSA Mini Program",
+            openMiniProgram: "How to access BSA",
             bsaAccessTitle: "Open the BSA Mini Program",
-            bsaAccessBody: "Use the button below on a phone or in WeChat. If WeChat does not open, search for “体表面积BSA” in WeChat.",
+            bsaAccessBody: "Search for the name below in WeChat, then select Mini Programs.",
             miniProgramSearchLabel: "Search in WeChat: ",
             copyMiniProgramName: "Copy Mini Program name",
             miniProgramNameCopied: "Copied \"体表面积BSA\". Open WeChat and paste it into Search.",
             miniProgramNameCopyFailed: "Automatic copy was unavailable. Copy \"体表面积BSA\" manually.",
+            openBLT2Status: "MIT Open Source · macOS",
+            openBLT2Title: "OpenBLT2",
+            openBLT2DisplayName: "In Vivo Bioluminescence Viewer",
+            openBLT2HeroHeadline: "View bioluminescence overlays, unified scales, and ROI stats on Mac",
+            openBLT2Summary: "A native macOS viewer for small-animal bioluminescence imaging. Open BLT2 sets and 16-bit single-channel TIFFs for brightfield overlay, unified-scale comparison grids, and quantitative ROI metrics completely offline.",
+            viewOpenBLT2: "View OpenBLT2",
+            openBLT2DownloadGitHub: "Download on GitHub",
+            openBLT2SeeCapabilities: "Explore capabilities",
+            openBLT2ViewSource: "View source code",
+            openBLT2PrivacyLink: "View privacy information",
+            openBLT2SupportLink: "Contact product support",
+            openBLT2HeroArtLabel: "Illustration of OpenBLT2 luminescence overlay and unified color scale",
+            openBLT2ArtCaption: "Overlay · Unified scale · Offline",
+            openBLT2HeroFactsLabel: "OpenBLT2 highlights",
+            openBLT2HeroFactNative: "MIT Open Source · Native Swift & SwiftUI",
+            openBLT2HeroFactOffline: "100% Offline · No network entitlement",
+            openBLT2HeroFactResearch: "Unified-scale grids · Quantitative ROI",
+            openBLT2HeroInterfaceLabel: "OpenBLT2 macOS interface showing brightfield and luminescence overlay",
+            openBLT2MacScreenshotAlt: "OpenBLT2 showing a simulated sample with brightfield, luminescence, and a color scale",
+            openBLT2HeroInterfaceCaption: "Real-time brightfield and 16-bit luminescence overlay, color-bar scaling, and ellipse/rectangle ROI statistics.",
+            openBLT2CapabilitiesTitle: "Native workflow for small-animal bioluminescence imaging",
+            openBLT2CapabilitiesBody: "Built purely with Swift and SwiftUI to open BLT2 directories or single-channel 16-bit luminescence TIFFs offline on macOS.",
+            openBLT2CapOverlayTitle: "Brightfield & luminescence overlay",
+            openBLT2CapOverlayBody: "Automatically pairs brightfield and signal layers with overlay, luminescence, transparent, and brightfield modes plus customizable colormaps.",
+            openBLT2CapScaleTitle: "Unified-scale comparison grids",
+            openBLT2CapScaleBody: "Share a single linear or Log10 color-bar range across multiple samples in a side-by-side grid to keep group comparisons consistent.",
+            openBLT2CapRoiTitle: "Quantitative ROI measurement",
+            openBLT2CapRoiBody: "Draw ellipse or rectangle ROIs to compute total counts, thresholded sums, mean, peak, and pixel area with one-click table copy.",
+            openBLT2CapExportTitle: "Batch crop & lossless export",
+            openBLT2CapExportBody: "Apply a shared crop frame and batch-export crisp PNG or TIFF outputs while keeping original BLT2 and TIFF data untouched.",
+            openBLT2GridEyebrow: "Multi-sample comparison",
+            openBLT2GridTitle: "Compare cohorts under one shared scale",
+            openBLT2GridBody: "Select multiple samples to lock a unified linear or Log10 range across the grid, with clear alerts whenever exposure durations differ.",
+            openBLT2GridPointOne: "Includes BLT Rainbow, IVIS, Inferno, Magma, Viridis, and grayscale colormaps",
+            openBLT2GridPointTwo: "Switch cleanly between single-sample inspection and multi-column grids",
+            openBLT2GridPointThree: "Export figures with calibrated color bars and sample labels",
+            openBLT2GridNote: "Original 16-bit count arrays remain strictly read-only; both rendering and ROI measurements read the raw signal values.",
+            openBLT2GridScreenshotAlt: "OpenBLT2 displaying nine simulated samples with a shared color scale",
+            openBLT2GridScreenshotCaption: "Compare multiple cohorts side by side under a single calibrated scale.",
+            openBLT2TrustTitle: "Local privacy and open-source distribution",
+            openBLT2TrustBody: "OpenBLT2 is built for research and educational image review inside the macOS App Sandbox with zero network access.",
+            openBLT2TrustOfflineTitle: "100% offline & sandboxed",
+            openBLT2TrustOfflineBody: "Runs inside macOS App Sandbox with no network entitlement. Decoding, rendering, ROI statistics, and exports stay on device.",
+            openBLT2TrustOpenSourceTitle: "MIT license",
+            openBLT2TrustOpenSourceBody: "The MIT-licensed source code and free universal Mac disk image are available on GitHub.",
+            openBLT2TrustReadonlyTitle: "Read-only source protection",
+            openBLT2TrustReadonlyBody: "Reads only user-selected files and folders, writing all exported figures as separate copies so raw captures stay intact.",
+            openBLT2TrustScopeTitle: "Research & educational use",
+            openBLT2TrustScopeBody: "OpenBLT2 is designed for life-science research and teaching image review only; it is not a medical device.",
+            openBLT2AvailabilityTitle: "Download & requirements",
+            openBLT2AvailabilityBody: "OpenBLT2 requires macOS 14 or later on Apple silicon or Intel Macs. The free GitHub build has no in-app purchases, Developer ID signature, or notarization. Verify the checksum on the release page.",
+            openWBStatus: "MIT Open Source · macOS",
+            openWBTitle: "OpenWB",
+            openWBDisplayName: "Western Blot Exposure Workbench",
+            openWBHeroHeadline: "Native, non-destructive Western Blot workbench for Mac",
+            openWBSummary: "A native Mac workspace for Western blot images. Open FCZ, SCN, MSCN, 1SC, and 16-bit TIFF/PNG files, adjust global levels, label lanes, and align markers without local brushes.",
+            viewOpenWB: "View OpenWB",
+            openWBDownloadGitHub: "Download on GitHub",
+            openWBSeeFormats: "View supported formats",
+            openWBViewSource: "View source code",
+            openWBPrivacyLink: "View privacy information",
+            openWBSupportLink: "Contact product support",
+            openWBHeroArtLabel: "Illustration of OpenWB Western Blot bands and non-destructive levels",
+            openWBArtCaption: "16-bit exposures · Global levels · Offline",
+            openWBHeroFactsLabel: "OpenWB highlights",
+            openWBHeroFactIntegrity: "Global levels only · No local dodge or burn",
+            openWBHeroFactOffline: "100% Offline · Immutable raw pixels",
+            openWBHeroFactLicense: "MIT license · Free on GitHub",
+            openWBHeroInterfaceLabel: "OpenWB macOS interface showing 16-bit non-destructive levels",
+            openWBMacScreenshotAlt: "OpenWB on macOS showing a 128-bin logarithmic histogram, global level sliders, and a Western Blot exposure",
+            openWBHeroInterfaceCaption: "128-bin logarithmic histogram and 16-bit global non-destructive levels preserving original sensor values.",
+            openWBFormatsTitle: "Direct instrument exposure reading with global-only adjustments",
+            openWBFormatsBody: "Rebuilt in pure Swift and SwiftUI to read native Western Blot instrument files and 16-bit grayscale images while keeping sensor pixels strictly immutable—with all local dodge and burn brushes removed.",
+            openWBFormatInstrumentTitle: "Native instrument formats",
+            openWBFormatInstrumentBody: "Open FluorChem E (.fcz), Bio-Rad Image Lab (.scn / .mscn), and Quantity One (.1sc) files locally. Support for .clx is experimental.",
+            openWBFormatRasterTitle: "8/16-bit rasters & ZIP bundles",
+            openWBFormatRasterBody: "Import multi-page TIFF, PNG, JPEG, BMP, WebP, and ZIP files with checks on image dimensions and decompressed size.",
+            openWBFormatLevelsTitle: "Global levels & original comparison",
+            openWBFormatLevelsBody: "Includes a 128-bin log histogram, black/white cutoffs, global midtone, inversion, 0.1% auto-levels, and press-and-hold comparison to the original display.",
+            openWBFormatExportTitle: "Protected multi-mode export",
+            openWBFormatExportBody: "Save .openwb projects, clean display copies, 16-bit grayscale TIFFs, multi-channel merges, or annotated sheets while blocking overwrites of source files.",
+            openWBLanesEyebrow: "Lanes & Marker",
+            openWBLanesTitle: "Lane labels, Marker alignment, and clean layouts",
+            openWBLanesBody: "Annotate lane indices and sample titles directly on the canvas and overlay a separate 16-bit molecular weight Marker with pan, scale, and opacity controls without touching the blot pixels.",
+            openWBLanesPointOne: "Interactive canvas labels synced live with the inspector lane table",
+            openWBLanesPointTwo: "Drag or arrow-key nudge Marker alignment down to the pixel",
+            openWBLanesPointThree: "Toggle lane labels and Marker overlays independently when exporting",
+            openWBLanesNote: "All display settings, lane labels, and Marker alignment stay in a separate .openwb project file for transparent verification.",
+            openWBLanesScreenshotAlt: "OpenWB workspace showing lane labels, aligned molecular weight Marker, and editable lane table",
+            openWBLanesScreenshotCaption: "Lane labels and 16-bit Marker overlays stay non-destructive and can be toggled at any time.",
+            openWBTrustTitle: "Data integrity and local security boundaries",
+            openWBTrustBody: "Levels apply to the entire displayed image. Annotations are saved separately from the original exposure.",
+            openWBTrustIntegrityTitle: "No local brushes · Immutable pixels",
+            openWBTrustIntegrityBody: "All local dodge and burn tools have been removed. Adjustments apply strictly to a global display lookup table, and derived exports carry provenance tags.",
+            openWBTrustOfflineTitle: "100% offline & sandboxed",
+            openWBTrustOfflineBody: "Runs inside macOS App Sandbox with zero network entitlement. All decoding, rendering, and exporting happen locally with no ads or analytics.",
+            openWBTrustOpenSourceTitle: "MIT license",
+            openWBTrustOpenSourceBody: "The MIT-licensed source code and free universal Mac disk image are available on GitHub.",
+            openWBTrustScopeTitle: "Research & educational use",
+            openWBTrustScopeBody: "OpenWB is intended solely for biomedical research and educational Western Blot review; it is not a medical device.",
+            openWBAvailabilityTitle: "Download & requirements",
+            openWBAvailabilityBody: "OpenWB requires macOS 14 or later on Apple silicon or Intel Macs. The free GitHub build has no in-app purchases, Developer ID signature, or notarization. Verify the checksum on the release page.",
             shutterMapStatus: "Available on the App Store · iPhone / iPad / Mac",
             shutterMapTitle: "ShutterMap",
             shutterMapDisplayName: "Photography location workflow",
             shutterMapHeroHeadline: "Add capture locations to your photos and videos",
             shutterMapSummary: "Record locations on iPhone or iPad, then match them by capture time on iPhone, iPad, or Mac. Manage tracks by date, import or export GPX, and add creator information when needed.",
-            openLoupeStatus: "Open-Source Release · macOS",
+            openLoupeStatus: "iPhone / iPad / Mac · App Store & GitHub",
             openLoupeTitle: "OpenLoupe",
             openLoupeDisplayName: "Whole-slide & fluorescence viewer",
             openLoupeHeroHeadline: "Fast, native whole-slide & fluorescence viewing on Mac",
-            openLoupeSummary: "A lightweight, native macOS microscopy viewer built in pure Swift, SwiftUI, and Metal. Opens MRXS, SVS, NDPI, OME-TIFF, and pyramidal TIFF completely offline for research and educational use.",
+            openLoupeSummary: "A microscopy viewer for Mac, iPhone, and iPad. Open MRXS, SVS, NDPI, OME-TIFF, and pyramidal TIFF slides on your device for research and teaching.",
             viewOpenLoupe: "View OpenLoupe",
-            openLoupeDownloadGitHub: "Download on GitHub",
+            openLoupeDownloadGitHub: "Download for Mac on GitHub",
             openLoupeSeeFormats: "Supported formats",
             openLoupeViewSource: "View source on GitHub",
             openLoupePrivacyLink: "View privacy information",
@@ -334,7 +540,7 @@
             openLoupeTrustMiraxTitle: "Opening MRXS slides in App Sandbox",
             openLoupeTrustMiraxBody: "Keep each .mrxs index file next to its same-name companion folder (containing Slidedat.ini and data files); dragging the companion folder directly into OpenLoupe opens it in one step.",
             openLoupeAvailabilityTitle: "Download and requirements",
-            openLoupeAvailabilityBody: "OpenLoupe runs on Apple Silicon and Intel Macs with macOS 14.0 or later. Download the free universal .dmg from GitHub Releases today (unsigned—on first launch, use System Settings → Privacy & Security → Open Anyway). The Apple-signed Mac App Store edition is currently under review.",
+            openLoupeAvailabilityBody: "OpenLoupe is available on the App Store for iPhone, iPad, and Mac. See the listing for pricing and compatibility. The free universal Mac build on GitHub supports Apple silicon and Intel Macs running macOS 14 or later. It is distributed without a Developer ID signature.",
             shutterMapHeroFactsLabel: "ShutterMap product highlights",
             shutterMapHeroFactRecord: "Record on iPhone and iPad",
             shutterMapHeroFactRaw: "Original RAW files stay untouched",
@@ -437,6 +643,8 @@
             heroDomainsLabel: "Product areas",
             domainClinical: "Clinical",
             domainMicroscopy: "Microscopy",
+            domainBlots: "Blots",
+            domainImaging: "Imaging",
             domainPhotography: "Photography"
         }
     };
@@ -506,6 +714,10 @@
 
                 if (url.origin !== window.location.origin) return;
                 if (url.pathname.startsWith("/content/") || url.pathname.startsWith("/assets/") || /\.(?:xml|txt|gpx|zip|mov|jpg|png|webp|svg)$/i.test(url.pathname)) return;
+                if (url.pathname === window.location.pathname && url.hash && !url.search) {
+                    link.setAttribute("href", url.hash);
+                    return;
+                }
                 if (currentLanguage === "zh") url.searchParams.delete("lang");
                 else url.searchParams.set("lang", currentLanguage);
 
@@ -524,17 +736,17 @@
             } else if (body.classList.contains("page-privacy")) {
                 document.title = textFor("privacy", "Privacy") + " | Lancet Studio";
             } else if (body.classList.contains("page-about")) {
-                document.title = textFor("aboutPageTitle", "About Lancet Studio") + " | Lancet Studio";
+                document.title = textFor("aboutPageTitle", "About Lancet Studio");
             } else if (body.classList.contains("ls-product-archive")) {
                 document.title = textFor("productsPageTitle", "Products") + " | Lancet Studio";
             } else if (body.classList.contains("ls-not-found")) {
                 document.title = textFor("notFoundTitle", "Page not found") + " | Lancet Studio";
-            } else if (body.classList.contains("ls-product-page") && document.querySelector('main .ls-product-hero [data-i18n="bsaTitle"]')) {
-                document.title = textFor("bsaTitle") + " | Lancet Studio";
-            } else if (body.classList.contains("ls-product-page") && document.querySelector('main .ls-product-hero [data-i18n="shutterMapDisplayName"]')) {
-                document.title = textFor("shutterMapTitle") + " | Lancet Studio";
-            } else if (body.classList.contains("ls-product-page") && document.querySelector('main .ls-product-hero [data-i18n="openLoupeDisplayName"]')) {
-                document.title = textFor("openLoupeTitle") + " | Lancet Studio";
+            } else if (body.classList.contains("ls-product-page")) {
+                const name = document.querySelector(".ls-product-hero h1");
+                const title = name?.dataset.i18n ? name.textContent : name?.firstChild?.textContent.trim();
+                if (title) document.title = title + " | Lancet Studio";
+            } else if (body.matches(".tag-template, .author-template")) {
+                document.title = document.querySelector("main h1").textContent.trim() + " | Lancet Studio";
             }
         }
 
@@ -542,6 +754,9 @@
             rememberDefaults(document);
             root.lang = currentLanguage === "zh" ? "zh-CN" : currentLanguage;
             root.dataset.language = currentLanguage;
+            document.querySelectorAll("[data-content-language]").forEach(function (block) {
+                block.hidden = block.dataset.contentLanguage !== currentLanguage;
+            });
 
             document.querySelectorAll("[data-i18n]").forEach(function (element) {
                 const key = element.dataset.i18n;
@@ -591,6 +806,18 @@
             }
         }
 
+        function fragmentLanguage() {
+            const id = window.location.hash.slice(1);
+            if (!id) return "";
+            let target = document.getElementById(id);
+            try {
+                target ||= document.getElementById(decodeURIComponent(id));
+            } catch {
+                return "";
+            }
+            return target?.closest("[data-content-language]")?.dataset.contentLanguage || "";
+        }
+
         function chooseLanguage(language, updateUrl) {
             currentLanguage = normaliseLanguage(language) || "zh";
             try {
@@ -601,6 +828,7 @@
 
             if (updateUrl) {
                 const url = new URL(window.location.href);
+                if (fragmentLanguage() && fragmentLanguage() !== currentLanguage) url.hash = "";
                 if (currentLanguage === "zh") url.searchParams.delete("lang");
                 else url.searchParams.set("lang", currentLanguage);
                 window.history.replaceState(null, "", url.href);
@@ -610,7 +838,7 @@
         }
 
         const requestedLanguage = normaliseLanguage(new URLSearchParams(window.location.search).get("lang"));
-        currentLanguage = requestedLanguage || storedLanguage() || "zh";
+        currentLanguage = fragmentLanguage() || requestedLanguage || storedLanguage() || "zh";
         if (requestedLanguage) {
             try {
                 window.localStorage.setItem(storageKey, currentLanguage);
@@ -619,6 +847,14 @@
             }
         }
         applyLanguage(false);
+
+        window.addEventListener("hashchange", function () {
+            const language = fragmentLanguage();
+            if (language && language !== currentLanguage) {
+                chooseLanguage(language, true);
+                document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+            }
+        });
 
         document.querySelectorAll("[data-language-option]").forEach(function (option) {
             option.addEventListener("click", function () {
@@ -741,7 +977,7 @@
             let localTarget = null;
             try {
                 const url = new URL(link.href, window.location.href);
-                if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.hash) {
+                if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.search === window.location.search && url.hash) {
                     localTarget = document.getElementById(decodeURIComponent(url.hash.slice(1)));
                 }
             } catch (error) {
@@ -1106,14 +1342,13 @@
 
         function updateActiveSection() {
             activeSectionFramePending = false;
-            const activationLine = Math.min(
-                productNavigation.getBoundingClientRect().bottom + 24,
-                window.innerHeight * 0.35
-            );
+            const activationLine = productNavigation.getBoundingClientRect().bottom + 40;
             let nextHeading = overview || navigationSections[0] || sections[0];
 
             navigationSections.forEach(function (heading) {
-                if (heading.getBoundingClientRect().top <= activationLine) nextHeading = heading;
+                // Hero buttons link to the enclosing section, which may have a padded header.
+                const section = heading.closest("section") || heading;
+                if (section.getBoundingClientRect().top <= activationLine) nextHeading = heading;
             });
             setActiveHeading(nextHeading);
         }
@@ -1166,6 +1401,10 @@
         function applyScheme(scheme, persist, announce) {
             const next = valid.includes(scheme) ? scheme : "system";
             root.setAttribute("data-color-scheme", next);
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+                const mode = meta.dataset.scheme;
+                meta.media = next === "system" ? "(prefers-color-scheme: " + mode + ")" : (next === mode ? "all" : "not all");
+            });
             if (persist) {
                 try {
                     window.localStorage.setItem(storageKey, next);
@@ -1272,6 +1511,15 @@
 
         document.addEventListener("lancet:languagechange", updateCloseLabel);
         updateCloseLabel();
+    }
+
+    // Apple's country-neutral URLs can redirect mainland visitors to Today.
+    // Keep the international storefront selector for visitors outside China.
+    const storeLinks = document.querySelectorAll("a[data-app-store]");
+    if (storeLinks.length && Intl.DateTimeFormat().resolvedOptions().timeZone !== "Asia/Shanghai" && !/^zh-(?:Hans-)?CN$/i.test(navigator.language)) {
+        storeLinks.forEach(function (link) {
+            link.pathname = link.pathname.replace(/^\/cn\/app\//, "/app/");
+        });
     }
 
     const language = initLanguage();

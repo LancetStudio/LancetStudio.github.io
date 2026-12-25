@@ -1,0 +1,146 @@
+<article class="ls-product post tag-hash-product tag-chan-pin no-image">
+    <header id="ls-overview" class="ls-product-hero">
+        <div class="ls-container">
+            <div class="ls-product-hero__copy" data-reveal>
+                    <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="openWBStatus">GitHub 开源发布 · macOS</span></p>
+                    <h1>OpenWB<span data-i18n="openWBDisplayName">Western Blot 曝光图工作台</span></h1>
+                    <p class="ls-product-hero__headline" data-i18n="openWBHeroHeadline">纯原生无损 Western Blot 曝光图工作台</p>
+                    <p class="ls-product-hero__summary" data-i18n="openWBSummary">原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供全局色阶调节、泳道标注与 Marker 对齐，不含局部笔刷。</p>
+                <div
+                    class="ls-product-hero__actions"
+                    data-product-actions
+                    data-i18n-fallback-primary="exploreFeatures"
+                    data-fallback-primary="查看功能"
+                    >
+                        <a class="ls-button" href="https://github.com/LancetStudio/OpenWB/releases/latest" target="_blank" rel="noopener noreferrer"><span data-i18n="openWBDownloadGitHub">前往 GitHub 下载</span></a>
+                        <a class="ls-button ls-button--secondary" href="#ls-openwb-formats" data-i18n="openWBSeeFormats">查看支持格式</a>
+                </div>
+                    <ul class="ls-product-hero__facts" aria-label="OpenWB 产品特点" data-i18n-aria-label="openWBHeroFactsLabel">
+                        <li data-i18n="openWBHeroFactIntegrity">仅全局色阶 · 无局部淡化或增强笔刷</li>
+                        <li data-i18n="openWBHeroFactOffline">100% 本地离线 · 原像素只读</li>
+                        <li data-i18n="openWBHeroFactLicense">MIT 开源 · GitHub 免费下载</li>
+                    </ul>
+            </div>
+
+                <figure class="ls-product-hero__media ls-product-hero__media--openloupe-ui" data-reveal>
+                    <div class="ls-openloupe-hero-visual" role="group" aria-label="OpenWB 在 Mac 上进行 16 位曝光图无损色阶调节的真实界面" data-i18n-aria-label="openWBHeroInterfaceLabel">
+                        <img
+                            class="ls-openloupe-hero-visual__mac"
+                            src="/assets/images/openwb/openwb-levels-zh.jpg"
+                            width="1920"
+                            height="1200"
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
+                            alt="Mac 版 OpenWB 展示 128 段对数直方图、全局色阶滑杆与 Western Blot 曝光图的主界面"
+                            data-i18n-alt="openWBMacScreenshotAlt">
+                    </div>
+                    <figcaption data-i18n="openWBHeroInterfaceCaption">128 段对数直方图与 16 位全局无损色阶调节，完整保留原始传感器灰度。</figcaption>
+                </figure>
+        </div>
+    </header>
+
+    <nav class="ls-product-nav" aria-label="本页内容" data-i18n-aria-label="onThisPage" data-product-navigation hidden>
+        <div class="ls-product-nav__shell" data-product-navigation-shell>
+            <button class="ls-product-nav__control ls-product-nav__control--previous" type="button" aria-label="向左查看目录" data-i18n-aria-label="previousSection" aria-controls="ls-product-nav-scroll" data-product-nav-previous hidden>
+                <span aria-hidden="true">←</span>
+            </button>
+            <div id="ls-product-nav-scroll" class="ls-product-nav__inner" data-product-nav-scroller>
+                <a href="#ls-overview" data-i18n="overview" data-product-overview-link>概览</a>
+                <div data-product-section-links></div>
+            </div>
+            <button class="ls-product-nav__control ls-product-nav__control--next" type="button" aria-label="向右查看目录" data-i18n-aria-label="nextSection" aria-controls="ls-product-nav-scroll" data-product-nav-next hidden>
+                <span aria-hidden="true">→</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="ls-content kg-canvas" data-product-content>
+<section id="ls-openwb-formats">
+    <h2 data-i18n="openWBFormatsTitle">直读主流仪器曝光原图，只做全局无损调节</h2>
+    <p data-i18n="openWBFormatsBody">OpenWB 基于纯 Swift 与 SwiftUI 原生重构，支持常见 Western Blot 成像仪原始格式与 16 位灰度图，原始像素全程保持不可变，不含任何局部淡化或局部增强笔刷。</p>
+    <div class="ls-product-capabilities">
+        <article>
+            <h3 data-i18n="openWBFormatInstrumentTitle">仪器原始曝光格式</h3>
+            <p data-i18n="openWBFormatInstrumentBody">可在本机读取 FluorChem E（.fcz）、Bio-Rad Image Lab（.scn / .mscn）和 Quantity One（.1sc）文件，另提供试验性的 .clx 支持。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openWBFormatRasterTitle">通用 8/16 位图像与压缩包</h3>
+            <p data-i18n="openWBFormatRasterBody">支持多页 TIFF、PNG、JPEG、BMP、WebP 和 ZIP 归档导入，可检查图像尺寸和解压大小。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openWBFormatLevelsTitle">全局色阶与原图对比</h3>
+            <p data-i18n="openWBFormatLevelsBody">提供 128 段对数直方图、黑场 / 白场截断、全局中间调、反相与 0.1% 自动色阶，随时按住对比导入时的原始显示效果。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openWBFormatExportTitle">多模式安全导出</h3>
+            <p data-i18n="openWBFormatExportBody">支持保存 .openwb 项目、无标注显示副本、16 位灰度 TIFF、多通道合并图与带泳道/Marker 标注的排版预览，严格禁止覆盖原件。</p>
+        </article>
+    </div>
+</section>
+
+<section id="ls-openwb-lanes" class="ls-shuttermap-feature">
+    <div class="ls-shuttermap-feature__copy">
+        <p class="ls-shuttermap-feature__eyebrow" data-i18n="openWBLanesEyebrow">泳道与 Marker</p>
+        <h2 data-i18n="openWBLanesTitle">泳道标注、Marker 对齐与清晰排版</h2>
+        <p data-i18n="openWBLanesBody">在不触碰曝光底图的前提下，快速标定泳道编号与样本名称，并导入独立的 16 位分子量 Marker 图像进行位置、缩放与透明度对齐。</p>
+        <ul class="ls-shuttermap-points">
+            <li data-i18n="openWBLanesPointOne">画布点选标注与右侧泳道表格实时联动编辑</li>
+            <li data-i18n="openWBLanesPointTwo">支持鼠标拖拽与方向键像素级微调 Marker 位置</li>
+            <li data-i18n="openWBLanesPointThree">导出时可自由决定是否叠加泳道文字与 Marker 图层</li>
+        </ul>
+        <p class="ls-shuttermap-feature__note" data-i18n="openWBLanesNote">所有显示参数、泳道标签与 Marker 对齐状态均可独立保存为 .openwb 项目文件，方便随时复查。</p>
+    </div>
+    <figure class="ls-shuttermap-shot ls-openloupe-shot">
+        <img
+            src="/assets/images/openwb/openwb-lanes-zh.jpg"
+            width="1920"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            alt="OpenWB 在画布上标注泳道编号、对齐 Marker 并编辑泳道表格的工作区界面"
+            data-i18n-alt="openWBLanesScreenshotAlt">
+        <figcaption data-i18n="openWBLanesScreenshotCaption">泳道标注与 16 位 Marker 叠合均以非破坏图层保存，随时一键隐藏或复核原始底图。</figcaption>
+    </figure>
+</section>
+
+<section id="ls-openwb-privacy" class="ls-shuttermap-trust">
+    <h2 data-i18n="openWBTrustTitle">数据诚信与本地安全边界</h2>
+    <p data-i18n="openWBTrustBody">色阶调节作用于整张图像的显示，标注和原始曝光图分开保存。</p>
+    <div class="ls-shuttermap-trust-grid">
+        <article>
+            <h3 data-i18n="openWBTrustIntegrityTitle">无局部笔刷 · 原始像素不可变</h3>
+            <p data-i18n="openWBTrustIntegrityBody">移除全部局部淡化与局部增强功能，所有调节仅作用于整张图像的全局显示查找表，并自动标记派生导出文件以保留溯源信息。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openWBTrustOfflineTitle">100% 本地离线与沙盒</h3>
+            <p data-i18n="openWBTrustOfflineBody">开启 macOS App Sandbox 且不申请网络权限，所有曝光图像解码、渲染与导出均在本地完成，不含广告或第三方统计。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openWBTrustOpenSourceTitle">MIT 开源</h3>
+            <p data-i18n="openWBTrustOpenSourceBody">GitHub 提供 MIT 许可的源代码和免费的 Mac 通用版安装包。</p>
+        </article>
+        <article>
+            <h3 data-i18n="openWBTrustScopeTitle">科研与教学用途</h3>
+            <p data-i18n="openWBTrustScopeBody">OpenWB 仅用于生物医学科研与教学中的蛋白印迹图像查看与整理，并非医疗器械，不可用于临床诊断。</p>
+        </article>
+    </div>
+</section>
+
+<section class="ls-product-notice">
+    <p class="ls-product-status"><span aria-hidden="true"></span><span data-i18n="openWBStatus">GitHub 开源发布 · macOS</span></p>
+    <h2 data-i18n="openWBAvailabilityTitle" data-product-navigation-hidden>下载与系统要求</h2>
+    <p data-i18n="openWBAvailabilityBody">OpenWB 适用于 macOS 14 及以上版本的 Apple 芯片和 Intel Mac。GitHub 版免费，无需内购，未使用 Apple 开发者证书签名，也未经公证。请在下载页核对文件校验值。</p>
+    <div class="ls-product-notice__actions">
+        <a href="https://github.com/LancetStudio/OpenWB/releases/latest" target="_blank" rel="noopener noreferrer" class="ls-button"><span data-i18n="openWBDownloadGitHub">前往 GitHub 下载</span></a>
+        <a href="https://github.com/LancetStudio/OpenWB" target="_blank" rel="noopener noreferrer" class="ls-button ls-button--secondary" data-i18n="openWBViewSource">查看开源代码</a>
+        <a href="/privacy/" class="ls-button ls-button--secondary" data-i18n="openWBPrivacyLink">查看隐私说明</a>
+        <a href="mailto:support@lancet.studio?subject=OpenWB" class="ls-text-link" data-i18n="openWBSupportLink">联系产品支持</a>
+    </div>
+</section>
+    </div>
+
+    <footer class="ls-product-footer ls-container">
+        <a class="ls-button ls-button--secondary" href="/#products">← <span data-i18n="allProducts">全部产品</span></a>
+    </footer>
+</article>

@@ -2,17 +2,31 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>柳叶刀科技工作室｜Lancet Studio</title>
-    <description>柳叶刀科技工作室（Lancet Studio）开发 BSA 微信小程序、OpenLoupe 显微切片阅片器和 ShutterMap 摄影位置管理应用，提供产品介绍、获取方式与隐私说明。</description>
+    <description>柳叶刀科技工作室（Lancet Studio）开发 BSA、OpenLoupe、ShutterMap、OpenBLT2 和 OpenWB，提供产品介绍、获取方式与隐私说明。</description>
     <link>{{ORIGIN}}/</link>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 02:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:59:59 GMT</lastBuildDate>
     <atom:link href="{{ORIGIN}}/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>OpenLoupe｜macOS 全景病理与多色荧光显微切片阅片器</title>
+      <title>OpenBLT2｜小动物活体成像阅片器</title>
+      <link>{{ORIGIN}}/product/openblt2/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/openblt2/</guid>
+      <pubDate>Fri, 25 Dec 2026 10:59:59 GMT</pubDate>
+      <description>面向小动物活体成像的原生 macOS 阅片器。打开 BLT2 与单通道 16 位发光 TIFF，支持明场叠图、全组统一标尺拼图与定量 ROI 统计，全程本地离线运行。</description>
+    </item>
+    <item>
+      <title>OpenWB｜Western Blot 曝光图工作台</title>
+      <link>{{ORIGIN}}/product/openwb/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/openwb/</guid>
+      <pubDate>Fri, 25 Dec 2026 10:59:59 GMT</pubDate>
+      <description>原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供全局色阶调节、泳道标注与 Marker 对齐，不含局部笔刷。</description>
+    </item>
+    <item>
+      <title>OpenLoupe｜全景病理与多色荧光显微切片阅片器</title>
       <link>{{ORIGIN}}/product/openloupe/</link>
       <guid isPermaLink="true">{{ORIGIN}}/product/openloupe/</guid>
       <pubDate>Wed, 09 Dec 2026 14:45:16 GMT</pubDate>
-      <description>基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。</description>
+      <description>适用于 Mac、iPhone 和 iPad 的显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，在设备上读取和渲染切片，仅供科研与教学使用。</description>
     </item>
     <item>
       <title>BSA 体表面积计算｜微信小程序</title>

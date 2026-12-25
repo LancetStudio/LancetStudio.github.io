@@ -936,8 +936,7 @@ li {
     margin-top: clamp(40px, 5vw, 64px);
 }
 
-.ls-product-hero h1 > [data-i18n="shutterMapDisplayName"],
-.ls-product-hero h1 > [data-i18n="openLoupeDisplayName"] {
+.ls-product-hero h1 > [data-i18n$="DisplayName"] {
     color: var(--ls-muted);
     display: block;
     font-size: clamp(17px, 1.6vw, 22px);

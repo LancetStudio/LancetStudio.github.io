@@ -1,17 +1,19 @@
 # 柳叶刀科技工作室｜Lancet Studio
-> 柳叶刀科技工作室（Lancet Studio）开发 BSA 微信小程序、OpenLoupe 显微切片阅片器和 ShutterMap 摄影位置管理应用，提供产品介绍、获取方式与隐私说明。
+> 柳叶刀科技工作室（Lancet Studio）开发 BSA、OpenLoupe、ShutterMap、OpenBLT2 和 OpenWB，提供产品介绍、获取方式与隐私说明。
 Static public documentation for AI and LLM tooling. Use `/llms-full.txt` for consolidated page and product context.
 
 ## Pages
-- [关于工作室 / About Lancet Studio]({{ORIGIN}}/about/) - 中文 柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、科研显微阅片与摄影位置管理应用。 产品 * BSA 体表面积计算：通过微信小程序提供成人体表面积计算及乳腺肿瘤常用方案复核。仅用于辅助计算，不能代替处方或临床判断。 * ShutterMap｜快门地图：用于记录拍摄位置、管理 GPX，并按拍摄时间为照片和视频匹配位置。可从 App Store 获取，适用于 iPhone、iPad 与 Mac。 * OpenLoupe：MIT 开源的原生 macOS 全景病理与多色荧光显微切片阅片器，支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，…
+- [关于工作室 / About Lancet Studio]({{ORIGIN}}/about/) - 中文 柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、科研显微阅片与摄影位置管理应用。 产品 * BSA 体表面积计算：通过微信小程序提供成人体表面积计算及乳腺肿瘤常用方案复核。仅用于辅助计算，不能代替处方或临床判断。 * ShutterMap｜快门地图：用于记录拍摄位置、管理 GPX，并按拍摄时间为照片和视频匹配位置。可从 App Store 获取，适用于 iPhone、iPad 与 Mac。 * OpenLoupe：适用于 Mac、iPhone 和 iPad 的开源全景病理与多色荧光显微切片阅片器，支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，…
 - [柳叶刀隐私政策 / Privacy Policy]({{ORIGIN}}/liuyedao-privacy/) - 中文 最后更新：2026 年 9 月 1 日 适用范围 本政策适用于 iOS 和 iPadOS 应用“柳叶刀”。柳叶刀用于在本机为照片中的姓名、号码、面孔、车牌等区域添加马赛克，并生成新的图片副本。 数据处理 柳叶刀不要求注册账号，不接入广告、分析或跟踪服务，也不收集或上传照片、使用记录、设备标识符或位置信息。用户选择的照片只在设备内存和应用沙盒中处理，不会发送给 Lancet Studio 或第三方服务器。 照片权限 选取照片由 Apple 提供的系统照片选择器完成，柳叶刀不申请读取整个照片图库。只有在用户主动选择“保存到照片”时，应用才请求添加照片的权限；用户也可以通过系统分享面板导出副…
 - [柳叶刀支持 / Support]({{ORIGIN}}/liuyedao-support/) - 中文 最后更新：2026 年 9 月 1 日 柳叶刀是一款适用于 iPhone 和 iPad 的图片隐私打码工具。应用在设备本地处理照片，始终生成新副本，不修改原图。 使用步骤 1. 选择一张照片。 2. 在图片上拖动，框选需要隐藏的区域；可以添加多个矩形选区。 3. 调整马赛克强度，并使用撤销、重做或清除功能修正选区。 4. 选择“检查并导出副本”，确认结果后保存到照片或通过系统分享面板导出。 隐私与文件处理 照片不会上传到服务器。导出文件重新编码为 JPEG，不保留原图中的 GPS、设备信息或嵌入缩略图。完整说明请查看柳叶刀隐私政策。 常见问题 为什么没有修改原图？ 柳叶刀只生成新副本，…
 - [隐私]({{ORIGIN}}/privacy/) - 中文 最后更新：2026 年 12 月 9 日 本页汇总 Lancet Studio 各软件的隐私说明与数据处理方式。各产品的功能、系统权限和存储方式不同，因此分别说明。 BSA 体表面积计算 BSA 微信小程序的计算在设备本地完成。小程序仅在设备本地保存所选公式、方案、剂量比例和字号等使用偏好，便于下次继续使用。 身高、体重、年龄与肌酐等输入只用于当次计算，不作为使用偏好保存。小程序不要求填写姓名、身份证号或病历号。 查看 BSA 产品说明 ShutterMap ShutterMap 处理的位置、照片、视频，以及用户选择写入的作者、邮箱、网址和版权等信息，仅在用户的设备和用户自己的私人 i…
-- [ShutterMap 隐私政策 / Privacy Policy]({{ORIGIN}}/shuttermap-privacy/) - 中文 最后更新：2026 年 8 月 14 日 数据处理 位置、照片、视频，以及用户选择写入的作者、邮箱、网址和版权等信息，仅在用户的设备和用户自己的私人 iCloud、CloudKit 或 iCloud Drive 中处理。Lancet Studio 不会收集、访问、出售或向第三方分享这些数据。 广告、跟踪和分析 ShutterMap 不包含广告，不跟踪用户，也不使用第三方分析服务。 系统权限 只有在用户使用相应功能时，ShutterMap 才会请求位置、照片或文件访问权限。用户可以随时在 Apple 设备的“系统设置”中更改或撤销权限。 iCloud 与数据保留 是否使用 iCloud…
+- [ShutterMap 隐私政策 / Privacy Policy]({{ORIGIN}}/privacy/shuttermap/) - 中文 最后更新：2026 年 8 月 14 日 数据处理 位置、照片、视频，以及用户选择写入的作者、邮箱、网址和版权等信息，仅在用户的设备和用户自己的私人 iCloud、CloudKit 或 iCloud Drive 中处理。Lancet Studio 不会收集、访问、出售或向第三方分享这些数据。 广告、跟踪和分析 ShutterMap 不包含广告，不跟踪用户，也不使用第三方分析服务。 系统权限 只有在用户使用相应功能时，ShutterMap 才会请求位置、照片或文件访问权限。用户可以随时在 Apple 设备的“系统设置”中更改或撤销权限。 iCloud 与数据保留 是否使用 iCloud…
 - [ShutterMap App Review Samples / 审核样例]({{ORIGIN}}/shuttermap-review-samples/) - Permanent synthetic GPX, JPEG, and MOV samples for ShutterMap App Review.
 
 ## Posts
-- [OpenLoupe]({{ORIGIN}}/product/openloupe/) - 基于纯 Swift、SwiftUI 与 Metal 构建的轻量级 macOS 显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，全程本地离线运行，适用于科研与教学浏览。
+- [OpenBLT2]({{ORIGIN}}/product/openblt2/) - 面向小动物活体成像的原生 macOS 阅片器。打开 BLT2 与单通道 16 位发光 TIFF，支持明场叠图、全组统一标尺拼图与定量 ROI 统计，全程本地离线运行。
+- [OpenWB]({{ORIGIN}}/product/openwb/) - 原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供全局色阶调节、泳道标注与 Marker 对齐，不含局部笔刷。
+- [OpenLoupe]({{ORIGIN}}/product/openloupe/) - 适用于 Mac、iPhone 和 iPad 的显微切片阅片器。支持 MRXS、SVS、NDPI、OME-TIFF 与金字塔 TIFF，在设备上读取和渲染切片，仅供科研与教学使用。
 - [ShutterMap｜快门地图]({{ORIGIN}}/product/shuttermap/) - 用 iPhone 或 iPad 记录拍摄轨迹，再按拍摄时间为照片和视频匹配地点；可在 iPhone、iPad 与 Mac 上管理 GPX，并按需写入位置与创作者信息。
 - [BSA 体表面积计算]({{ORIGIN}}/product/bsa/) - BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供三种 BSA 公式、剂量依据与配药提示。
 

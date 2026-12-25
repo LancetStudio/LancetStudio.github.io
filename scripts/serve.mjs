@@ -62,13 +62,14 @@ const server = http.createServer(async (request, response) => {
     let pathname;
     try { pathname = decodeURIComponent(raw); } catch { response.writeHead(400); return response.end('Invalid path'); }
     if (pathname.includes('\0') || pathname.includes('\\') || pathname.split('/').some((part) => part === '.' || part === '..')) { response.writeHead(400); return response.end('Invalid path'); }
-    if (redirects[pathname]) { response.writeHead(301, { Location: redirects[pathname] }); return response.end(); }
+    const search = request.url.slice(raw.length);
+    if (redirects[pathname]) { response.writeHead(301, { Location: redirects[pathname] + search }); return response.end(); }
     let relative = pathname.slice(1);
     if (pathname.endsWith('/')) relative += 'index.html';
     let entry = await safeFile(relative);
     if (!entry && !path.extname(pathname) && !pathname.endsWith('/')) {
       entry = await safeFile(relative + '/index.html');
-      if (entry) { response.writeHead(301, { Location: pathname + '/' }); return response.end(); }
+      if (entry) { response.writeHead(301, { Location: raw + '/' + search }); return response.end(); }
     }
     if (entry) return await sendFile(request, response, entry, 200);
     const notFound = await safeFile('404.html');

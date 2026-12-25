@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'src');
@@ -63,7 +64,7 @@ function buildRedirectHtml(targetPath, origin) {
     <meta name="robots" content="noindex">
     <link rel="canonical" href="${escapedAbsolute}">
     <meta http-equiv="refresh" content="0; url=${escapedPath}">
-    <script>window.location.replace(${JSON.stringify(targetPath)});</script>
+    <script>window.location.replace(${JSON.stringify(targetPath)} + location.search + location.hash);</script>
 </head>
 <body>
     <main id="ls-main"><p>正在跳转到 <a href="${escapedPath}">${escapedPath}</a> …</p></main>
@@ -77,7 +78,8 @@ async function main() {
   const origin = siteOrigin(cleanDomain);
   const pages = JSON.parse(await fs.readFile(path.join(source, 'pages.json'), 'utf8'));
   const redirects = JSON.parse(await fs.readFile(path.join(source, 'redirects.json'), 'utf8'));
-  const layout = await fs.readFile(path.join(source, 'layout.html'), 'utf8');
+  let layout = await fs.readFile(path.join(source, 'layout.html'), 'utf8');
+  const productCards = (await readSource('product-cards.html')).trim();
 
   if (!Array.isArray(pages) || !pages.length) throw new Error('pages.json must contain a nonempty array.');
   if (!redirects || typeof redirects !== 'object' || Array.isArray(redirects)) throw new Error('redirects.json must contain a mapping.');
@@ -144,10 +146,16 @@ async function main() {
   const compose = (head, bodyClass, content) => layout
     .replace('{{HEAD}}', () => applyOrigin(head) + (preview ? '\n    <meta name="robots" content="noindex,nofollow">' : ''))
     .replace('{{BODY_CLASS}}', () => escape(bodyClass))
-    .replace('{{CONTENT}}', () => applyOrigin(content));
+    .replace('{{CONTENT}}', () => applyOrigin(content.replaceAll('{{PRODUCT_CARDS}}', () => productCards)));
 
   try {
     await copyPublic(path.join(root, 'public'));
+    // HTML can reach visitors before cached scripts and styles have expired.
+    for (const asset of written) {
+      if (!/\.(css|js)$/.test(asset)) continue;
+      const version = createHash('sha256').update(await fs.readFile(path.join(stage, asset))).digest('hex').slice(0, 12);
+      layout = layout.replaceAll(`"/${asset}"`, `"/${asset}?v=${version}"`);
+    }
 
     for (const page of pages) {
       const [head, content] = await Promise.all([readSource(page.head), readSource(page.content)]);
