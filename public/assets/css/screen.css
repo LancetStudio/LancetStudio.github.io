@@ -1026,6 +1026,12 @@ li {
     width: 21%;
 }
 
+/* Reserve the sticky bar while its section links are being assembled. */
+html.js:not(.menu-ready) .ls-product-nav[hidden] {
+    display: block !important;
+    visibility: hidden;
+}
+
 .ls-product-nav {
     backdrop-filter: blur(22px) saturate(140%);
     -webkit-backdrop-filter: blur(22px) saturate(140%);
@@ -4471,16 +4477,16 @@ html[data-color-scheme="Dark"] .ls-footer .ls-brand__mark {
 }
 
 @media (max-width: 680px) {
-    html:not(.menu-ready) .ls-header,
-    html:not(.menu-ready) .ls-header.is-scrolled {
+    html:not(.js) .ls-header,
+    html:not(.js) .ls-header.is-scrolled {
         position: static;
     }
 
-    html:not(.menu-ready) .ls-header__inner {
+    html:not(.js) .ls-header__inner {
         flex-wrap: wrap;
     }
 
-    html:not(.menu-ready) .ls-navigation {
+    html:not(.js) .ls-navigation {
         display: block;
         min-height: 0;
         opacity: 1;
@@ -4492,7 +4498,7 @@ html[data-color-scheme="Dark"] .ls-footer .ls-brand__mark {
         width: 100%;
     }
 
-    html:not(.menu-ready) .ls-navigation .nav {
+    html:not(.js) .ls-navigation .nav {
         align-items: center;
         flex-direction: row;
         flex-wrap: wrap;
@@ -4502,22 +4508,29 @@ html[data-color-scheme="Dark"] .ls-footer .ls-brand__mark {
         transform: none;
     }
 
-    html:not(.menu-ready) .ls-navigation a {
+    html:not(.js) .ls-navigation a {
         font-size: 15px;
     }
 
-    html:not(.menu-ready) .ls-menu-button {
+    html:not(.js) .ls-menu-button {
         display: none;
     }
 
-    html:not(.menu-ready) .ls-home-hero,
-    html:not(.menu-ready) .ls-product-hero {
+    html:not(.js) .ls-home-hero,
+    html:not(.js) .ls-product-hero {
         padding-top: 56px;
     }
 }
 
-html:not(.menu-ready) .ls-language-switch,
-html:not(.menu-ready) [data-copy-mini-program-name] {
+/* Keep the header footprint stable until the deferred script binds its controls. */
+html.js:not(.menu-ready) .ls-menu-button,
+html.js:not(.menu-ready) .ls-language-switch,
+html.js:not(.menu-ready) [data-copy-mini-program-name] {
+    visibility: hidden;
+}
+
+html:not(.js) .ls-language-switch,
+html:not(.js) [data-copy-mini-program-name] {
     display: none;
 }
 

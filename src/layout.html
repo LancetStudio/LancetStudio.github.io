@@ -10,6 +10,15 @@
         (function () {
             const root = document.documentElement;
             root.classList.add('js');
+            // Restore the static navigation and images if the deferred script fails.
+            document.addEventListener('DOMContentLoaded', function () {
+                if (root.classList.contains('menu-ready')) return;
+                root.classList.remove('js');
+                delete root.dataset.language;
+                document.querySelectorAll('img[data-i18n-src-zh]:not([src])').forEach(function (image) {
+                    image.src = image.dataset.i18nSrcZh;
+                });
+            });
             let savedLanguage;
             try {
                 const scheme = localStorage.getItem('LANCET_COLOR_SCHEME');
