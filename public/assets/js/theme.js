@@ -1274,44 +1274,6 @@
         updateCloseLabel();
     }
 
-    function initPointerSheen() {
-        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-        if (!finePointer.matches || reducedMotionMedia.matches) return;
-
-        const cards = Array.from(document.querySelectorAll(".ls-home-now, .ls-product-card"));
-        cards.forEach(function (card) {
-            let rect = null;
-            let framePending = false;
-            let clientX = 0;
-            let clientY = 0;
-
-            function flushSheen() {
-                framePending = false;
-                if (!rect) rect = card.getBoundingClientRect();
-                card.style.setProperty("--mx", (clientX - rect.left) + "px");
-                card.style.setProperty("--my", (clientY - rect.top) + "px");
-            }
-
-            card.addEventListener("pointerenter", function () {
-                rect = card.getBoundingClientRect();
-            }, {passive: true});
-
-            card.addEventListener("pointerleave", function () {
-                rect = null;
-            }, {passive: true});
-
-            card.addEventListener("pointermove", function (event) {
-                if (reducedMotionMedia.matches) return;
-                clientX = event.clientX;
-                clientY = event.clientY;
-                if (!framePending) {
-                    framePending = true;
-                    window.requestAnimationFrame(flushSheen);
-                }
-            }, {passive: true});
-        });
-    }
-
     const language = initLanguage();
     initColorScheme(language);
     initMenu();
@@ -1321,5 +1283,4 @@
     initMiniProgramCopy(language);
     initProductPage(language);
     initLightbox(language);
-    initPointerSheen();
 }());
