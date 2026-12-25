@@ -142,7 +142,12 @@ async function main() {
     }
   };
 
-  const applyOrigin = (text) => text.replaceAll('{{ORIGIN}}', origin);
+  const versionedAsset = async (asset) => {
+    const version = createHash('sha256').update(await fs.readFile(path.join(stage, asset))).digest('hex').slice(0, 12);
+    return `/${asset}?v=${version}`;
+  };
+  let wechatCode;
+  const applyOrigin = (text) => text.replaceAll('{{ORIGIN}}', origin).replaceAll('{{BSA_WECHAT_CODE}}', wechatCode);
   const compose = (head, bodyClass, content) => layout
     .replace('{{HEAD}}', () => applyOrigin(head) + (preview ? '\n    <meta name="robots" content="noindex,nofollow">' : ''))
     .replace('{{BODY_CLASS}}', () => escape(bodyClass))
@@ -150,11 +155,11 @@ async function main() {
 
   try {
     await copyPublic(path.join(root, 'public'));
-    // HTML can reach visitors before cached scripts and styles have expired.
+    // A CDN can cache an earlier response, including a 404 for a new asset.
+    wechatCode = await versionedAsset('assets/images/bsa-wechat-code.jpg');
     for (const asset of written) {
       if (!/\.(css|js)$/.test(asset)) continue;
-      const version = createHash('sha256').update(await fs.readFile(path.join(stage, asset))).digest('hex').slice(0, 12);
-      layout = layout.replaceAll(`"/${asset}"`, `"/${asset}?v=${version}"`);
+      layout = layout.replaceAll(`"/${asset}"`, `"${await versionedAsset(asset)}"`);
     }
 
     for (const page of pages) {

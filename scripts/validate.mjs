@@ -166,7 +166,7 @@ async function main() {
       texts.set(entry.relative, text);
       if (/\.html?$/.test(entry.relative)) htmlMap.set('/' + entry.relative, parseHTML(text));
       if (/\.m?js$/.test(entry.relative)) translationScripts.push({ file: entry.relative, text });
-      if (/\{\{(?:ORIGIN|HEAD|BODY_CLASS|CONTENT|PRODUCT_CARDS)\}\}/.test(text)) fail(`Unresolved template marker in ${entry.relative}`);
+      if (/\{\{(?:ORIGIN|HEAD|BODY_CLASS|CONTENT|PRODUCT_CARDS|BSA_WECHAT_CODE)\}\}/.test(text)) fail(`Unresolved template marker in ${entry.relative}`);
       if (/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----|\b[a-f\d]{24}:[a-f\d]{64}\b|\bAKIA[0-9A-Z]{16}\b/i.test(text)) fail(`Possible credential in ${entry.relative}`);
       if (/\/ghost\/api\/|\/\.ghost(?:\/|\b)|(?:cdn|unpkg)\.[^\s"']*\/[^\s"']*(?:ghost|portal)|ghost\.io\/.*(?:api|portal)|data-(?:ghost|key)\s*=|ghost-signup|ghost-members|members-signup|(?:portal|sodo|member-attribution|ghost-stats)(?:\.min)?\.js/i.test(text)) fail(`Ghost runtime dependency in ${entry.relative}`);
       if (/(?:api[_-]?key|access[_-]?token|client[_-]?secret)\s*[:=]\s*["'][A-Za-z0-9_:/+.-]{24,}["']/i.test(text)) fail(`Possible hard-coded secret in ${entry.relative}`);
@@ -259,6 +259,8 @@ async function main() {
     }
   }
 
+  const codePath = 'assets/images/bsa-wechat-code.jpg';
+  const codeVersion = digest(await fs.readFile(path.join(dist, codePath))).slice(0, 12);
   for (const page of pages) {
     const output = page.path + 'index.html';
     const entry = fileMap.get(output);
@@ -266,7 +268,8 @@ async function main() {
     const html = texts.get(output.slice(1));
     for (const field of ['content', 'head']) {
       const original = (await fs.readFile(path.join(source, page[field]), 'utf8'))
-        .replaceAll('{{PRODUCT_CARDS}}', () => productCards).replaceAll('{{ORIGIN}}', origin);
+        .replaceAll('{{PRODUCT_CARDS}}', () => productCards).replaceAll('{{ORIGIN}}', origin)
+        .replaceAll('{{BSA_WECHAT_CODE}}', `/${codePath}?v=${codeVersion}`);
       if (!html.includes(original)) fail(`Captured ${field} changed or missing: ${page.path}`);
     }
     if (!htmlMap.get(output).tags.some((tag) => tag.name === 'body' && tag.attributes.class === page.bodyClass)) fail(`Body classes changed: ${page.path}`);
