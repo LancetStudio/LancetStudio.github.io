@@ -217,7 +217,11 @@
             aboutPageTitle: "关于工作室",
             productsPageTitle: "产品",
             miniProgramTag: "微信小程序",
-            lightboxLabel: "图片预览"
+            lightboxLabel: "图片预览",
+            heroDomainsLabel: "产品领域快捷入口",
+            domainClinical: "临床计算",
+            domainMicroscopy: "显微阅片",
+            domainPhotography: "摄影位置"
         },
         en: {
             skipToContent: "Skip to content",
@@ -429,7 +433,11 @@
             aboutPageTitle: "About Lancet Studio",
             productsPageTitle: "Products",
             miniProgramTag: "WeChat Mini Program",
-            lightboxLabel: "Image preview"
+            lightboxLabel: "Image preview",
+            heroDomainsLabel: "Product areas",
+            domainClinical: "Clinical",
+            domainMicroscopy: "Microscopy",
+            domainPhotography: "Photography"
         }
     };
 
@@ -1266,6 +1274,44 @@
         updateCloseLabel();
     }
 
+    function initPointerSheen() {
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+        if (!finePointer.matches || reducedMotionMedia.matches) return;
+
+        const cards = Array.from(document.querySelectorAll(".ls-home-now, .ls-product-card"));
+        cards.forEach(function (card) {
+            let rect = null;
+            let framePending = false;
+            let clientX = 0;
+            let clientY = 0;
+
+            function flushSheen() {
+                framePending = false;
+                if (!rect) rect = card.getBoundingClientRect();
+                card.style.setProperty("--mx", (clientX - rect.left) + "px");
+                card.style.setProperty("--my", (clientY - rect.top) + "px");
+            }
+
+            card.addEventListener("pointerenter", function () {
+                rect = card.getBoundingClientRect();
+            }, {passive: true});
+
+            card.addEventListener("pointerleave", function () {
+                rect = null;
+            }, {passive: true});
+
+            card.addEventListener("pointermove", function (event) {
+                if (reducedMotionMedia.matches) return;
+                clientX = event.clientX;
+                clientY = event.clientY;
+                if (!framePending) {
+                    framePending = true;
+                    window.requestAnimationFrame(flushSheen);
+                }
+            }, {passive: true});
+        });
+    }
+
     const language = initLanguage();
     initColorScheme(language);
     initMenu();
@@ -1275,4 +1321,5 @@
     initMiniProgramCopy(language);
     initProductPage(language);
     initLightbox(language);
+    initPointerSheen();
 }());

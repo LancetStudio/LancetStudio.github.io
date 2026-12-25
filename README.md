@@ -1,6 +1,6 @@
 # Lancet Studio
 
-Lancet Studio（柳叶刀科技工作室）官方网站静态源码，采用零依赖 Node.js 24 构建并自动部署至 GitHub Pages。视觉设计延续 `siwei.li`（Flair 2.0.0）克制、中性、高对比的编辑风格，支持中英文切换与跟随系统 / 浅色 / 深色三态外观，不依赖 Ghost 服务或任何 API 密钥。
+Lancet Studio（柳叶刀科技工作室）官方网站静态源码，采用零依赖 Node.js 24 构建并自动部署至 GitHub Pages。视觉系统以品牌 Logo 蓝（`#3478F6`）为主色，结合 `siwei.li`（Flair 2.0.0）克制编辑架构、Apple HIG Liquid Glass 功能层克制原则与 Linear 级精细表面层次，支持中英文切换与跟随系统 / 浅色 / 深色三态外观，不依赖 Ghost 服务或任何 API 密钥。
 
 ## 本地使用
 
