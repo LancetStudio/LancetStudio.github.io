@@ -12,7 +12,7 @@ body.menu-open {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .reveal-ready [data-reveal]:not(.is-visible) {
+    .reveal-ready [data-reveal]:not(.is-visible, :focus-within) {
         opacity: 0;
         transform: translate3d(0, 8px, 0);
     }
@@ -20,6 +20,11 @@ body.menu-open {
     .reveal-ready [data-reveal] {
         transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
             transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :is(.ls-button, .ls-hero-domains a, .ls-icon-link, .ls-theme-switcher__btn, .ls-product-nav a):active {
+        transform: scale(0.975);
+        transition: transform 90ms ease-out;
     }
 
     @media (max-width: 680px) {

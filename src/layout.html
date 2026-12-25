@@ -6,11 +6,30 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f4f5f7" data-scheme="light" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0d0f13" data-scheme="dark" media="(prefers-color-scheme: dark)">
-    <script>(function(){var r=document.documentElement;r.classList.add('js');try{var s=localStorage.getItem('LANCET_COLOR_SCHEME');if(s==='light'||s==='dark'||s==='system'){r.setAttribute('data-color-scheme',s);}}catch(e){}}());</script>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            root.classList.add('js');
+            let savedLanguage;
+            try {
+                const scheme = localStorage.getItem('LANCET_COLOR_SCHEME');
+                if (scheme === 'dark' || scheme === 'light') {
+                    root.dataset.colorScheme = scheme;
+                    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+                        meta.media = meta.dataset.scheme === scheme ? 'all' : 'not all';
+                    });
+                }
+                savedLanguage = localStorage.getItem('lancet-studio-language');
+            } catch (error) {}
+            const requested = new URLSearchParams(location.search).get('lang') || savedLanguage || '';
+            root.dataset.language = /^en($|-)/i.test(requested) ? 'en' : 'zh';
+        }());
+    </script>
     <link rel="preload" href="/assets/fonts/dm-sans-variable-2.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/screen.css">
     <link rel="stylesheet" href="/assets/css/motion.css">
     <link rel="stylesheet" href="/assets/css/siwei-style.css">
+    <script src="/assets/js/theme.js" defer></script>
 {{HEAD}}
     <link rel="alternate" type="application/rss+xml" title="柳叶刀科技工作室｜Lancet Studio" href="/rss.xml">
     <link rel="icon" href="/assets/images/lancet-studio-favicon.svg" type="image/svg+xml">
@@ -24,11 +43,11 @@
         <header class="ls-header" data-site-header>
     <div class="ls-container ls-header__inner">
         <div class="ls-header__brand">
-            <a class="ls-brand" href="/" rel="home" aria-label="柳叶刀科技工作室 · Lancet Studio">
+            <a class="ls-brand" href="/" rel="home">
                 <span class="ls-brand__mark" aria-hidden="true">
                     <img src="/assets/images/lancet-studio-mark.svg" width="36" height="36" alt="">
                 </span>
-                <span class="ls-brand__text" aria-hidden="true"><span class="ls-brand__wordmark"><span class="ls-brand__name">Lancet</span><span class="ls-brand__studio">Studio</span></span><span class="ls-brand__cn">柳叶刀科技工作室</span></span>
+                <span class="ls-brand__text"><span class="ls-brand__wordmark" lang="en"><span class="ls-brand__name">Lancet</span><span class="ls-brand__studio">Studio</span></span><span class="ls-brand__cn" lang="zh-CN">柳叶刀科技工作室</span></span>
             </a>
         </div>
 
@@ -40,9 +59,9 @@
                 <li><a href="/privacy/" data-i18n="privacy">隐私</a></li>
                 <li class="ls-language-item ls-mobile-only">
                     <div class="ls-language-switch" role="group" aria-label="语言" data-i18n-aria-label="language">
-                        <button class="ls-language-switch__option" type="button" aria-label="中文" aria-pressed="true" data-language-option="zh">中</button>
+                        <button class="ls-language-switch__option" type="button" aria-label="中文" lang="zh-CN" aria-pressed="true" data-language-option="zh">中</button>
                         <span class="ls-language-switch__divider" aria-hidden="true">/</span>
-                        <button class="ls-language-switch__option" type="button" aria-label="English" aria-pressed="false" data-language-option="en">EN</button>
+                        <button class="ls-language-switch__option" type="button" aria-label="EN · English" lang="en" aria-pressed="false" data-language-option="en">EN</button>
                     </div>
                 </li>
             </ul>
@@ -50,9 +69,9 @@
 
         <div class="ls-header__actions">
             <div class="ls-language-switch" role="group" aria-label="语言" data-i18n-aria-label="language">
-                <button class="ls-language-switch__option" type="button" aria-label="中文" aria-pressed="true" data-language-option="zh">中</button>
+                <button class="ls-language-switch__option" type="button" aria-label="中文" lang="zh-CN" aria-pressed="true" data-language-option="zh">中</button>
                 <span class="ls-language-switch__divider" aria-hidden="true">/</span>
-                <button class="ls-language-switch__option" type="button" aria-label="English" aria-pressed="false" data-language-option="en">EN</button>
+                <button class="ls-language-switch__option" type="button" aria-label="EN · English" lang="en" aria-pressed="false" data-language-option="en">EN</button>
             </div>
             <button class="ls-menu-button" type="button" aria-controls="ls-navigation" aria-expanded="false" aria-label="打开菜单" data-i18n-aria-label="openMenu" data-label-open="打开菜单" data-label-close="关闭菜单" data-menu-button>
                 <span></span><span></span>
@@ -65,11 +84,11 @@
     <div class="ls-container ls-footer__shell">
         <div class="ls-footer__grid">
             <div class="ls-footer__brand-col">
-                <a class="ls-brand" href="/" rel="home" aria-label="柳叶刀科技工作室 · Lancet Studio">
+                <a class="ls-brand" href="/" rel="home">
                     <span class="ls-brand__mark" aria-hidden="true">
                         <img src="/assets/images/lancet-studio-mark.svg" width="36" height="36" alt="">
                     </span>
-                    <span class="ls-brand__text" aria-hidden="true"><span class="ls-brand__wordmark"><span class="ls-brand__name">Lancet</span><span class="ls-brand__studio">Studio</span></span><span class="ls-brand__cn">柳叶刀科技工作室</span></span>
+                    <span class="ls-brand__text"><span class="ls-brand__wordmark" lang="en"><span class="ls-brand__name">Lancet</span><span class="ls-brand__studio">Studio</span></span><span class="ls-brand__cn" lang="zh-CN">柳叶刀科技工作室</span></span>
                 </a>
                 <p class="ls-footer__tagline" data-i18n="footerTagline">面向临床计算、科研显微阅片与摄影位置管理的独立软件工作室。</p>
                 <div class="ls-footer__socials">
@@ -111,9 +130,9 @@
             <p class="ls-footer__copyright">© 2026 柳叶刀科技工作室 · Lancet Studio</p>
             <div class="ls-footer__controls">
                 <div class="ls-language-switch" role="group" aria-label="语言" data-i18n-aria-label="language">
-                    <button class="ls-language-switch__option" type="button" aria-label="中文" aria-pressed="true" data-language-option="zh">中</button>
+                    <button class="ls-language-switch__option" type="button" aria-label="中文" lang="zh-CN" aria-pressed="true" data-language-option="zh">中</button>
                     <span class="ls-language-switch__divider" aria-hidden="true">/</span>
-                    <button class="ls-language-switch__option" type="button" aria-label="English" aria-pressed="false" data-language-option="en">EN</button>
+                    <button class="ls-language-switch__option" type="button" aria-label="EN · English" lang="en" aria-pressed="false" data-language-option="en">EN</button>
                 </div>
                 <div class="ls-theme-switcher" role="group" aria-label="外观模式" data-i18n-aria-label="themeSwitchLabel" data-theme-switcher>
                     <button class="ls-theme-switcher__btn" type="button" data-color-scheme-toggle="system" aria-label="跟随系统" data-i18n-aria-label="themeSystem" title="跟随系统" aria-pressed="true">
@@ -131,6 +150,5 @@
     </div>
 </footer>
     </div>
-    <script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

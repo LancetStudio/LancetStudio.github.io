@@ -80,6 +80,8 @@ async function main() {
   const redirects = JSON.parse(await fs.readFile(path.join(source, 'redirects.json'), 'utf8'));
   let layout = await fs.readFile(path.join(source, 'layout.html'), 'utf8');
   const productCards = (await readSource('product-cards.html')).trim();
+  // The homepage nests cards under Products (h2). Archives start with a page title (h1).
+  const archiveCards = productCards.replaceAll('<h3>', '<h2>').replaceAll('</h3>', '</h2>');
 
   if (!Array.isArray(pages) || !pages.length) throw new Error('pages.json must contain a nonempty array.');
   if (!redirects || typeof redirects !== 'object' || Array.isArray(redirects)) throw new Error('redirects.json must contain a mapping.');
@@ -151,7 +153,8 @@ async function main() {
   const compose = (head, bodyClass, content) => layout
     .replace('{{HEAD}}', () => applyOrigin(head) + (preview ? '\n    <meta name="robots" content="noindex,nofollow">' : ''))
     .replace('{{BODY_CLASS}}', () => escape(bodyClass))
-    .replace('{{CONTENT}}', () => applyOrigin(content.replaceAll('{{PRODUCT_CARDS}}', () => productCards)));
+    .replace('{{CONTENT}}', () => applyOrigin(content.replaceAll('{{PRODUCT_CARDS}}', () =>
+      bodyClass.split(' ').includes('ls-home') ? productCards : archiveCards)));
 
   try {
     await copyPublic(path.join(root, 'public'));

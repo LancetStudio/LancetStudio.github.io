@@ -285,6 +285,26 @@
             exploreFeatures: "查看功能",
             onThisPage: "本页内容",
             overview: "概览",
+            navBsaOpen: "打开小程序",
+            navBsaCalc: "BSA 计算",
+            navBsaRegimens: "方案与剂量",
+            navBsaUse: "使用与数据",
+            navFeatures: "核心功能",
+            navCompare: "并排比较",
+            navPrivacy: "隐私与开源",
+            navFormats: "支持格式",
+            navFluorescence: "荧光调色",
+            navViewing: "阅片工具",
+            navBoundaries: "隐私与使用",
+            navLanes: "泳道与排版",
+            navIntegrity: "数据安全",
+            navWorkflow: "使用流程",
+            navRecord: "记录地点",
+            navMatch: "匹配照片",
+            navOriginals: "原件与数据",
+            shutterPrivacyTitle: "ShutterMap 隐私政策",
+            liuyedaoPrivacyTitle: "柳叶刀隐私政策",
+            liuyedaoSupportTitle: "柳叶刀支持",
             previousSection: "向左查看目录",
             nextSection: "向右查看目录",
             allProducts: "全部产品",
@@ -609,6 +629,26 @@
             exploreFeatures: "View features",
             onThisPage: "On this page",
             overview: "Overview",
+            navBsaOpen: "Open BSA",
+            navBsaCalc: "Calculator",
+            navBsaRegimens: "Regimens",
+            navBsaUse: "Use & data",
+            navFeatures: "Features",
+            navCompare: "Comparison",
+            navPrivacy: "Privacy & source",
+            navFormats: "Formats",
+            navFluorescence: "Fluorescence",
+            navViewing: "Viewing tools",
+            navBoundaries: "Privacy & use",
+            navLanes: "Lanes & layout",
+            navIntegrity: "Data integrity",
+            navWorkflow: "Workflow",
+            navRecord: "Recording",
+            navMatch: "Matching",
+            navOriginals: "Files & data",
+            shutterPrivacyTitle: "ShutterMap Privacy Policy",
+            liuyedaoPrivacyTitle: "柳叶刀 Privacy Policy",
+            liuyedaoSupportTitle: "柳叶刀 Support",
             previousSection: "Previous section",
             nextSection: "Next section",
             allProducts: "All products",
@@ -741,10 +781,8 @@
 
             if (body.classList.contains("ls-home")) {
                 document.title = "Lancet Studio";
-            } else if (body.classList.contains("page-privacy")) {
-                document.title = textFor("privacy", "Privacy") + " | Lancet Studio";
-            } else if (body.classList.contains("page-about")) {
-                document.title = textFor("aboutPageTitle", "About Lancet Studio");
+            } else if (document.querySelector(".ls-page-header h1[data-i18n]")) {
+                document.title = document.querySelector(".ls-page-header h1").textContent + " | Lancet Studio";
             } else if (body.classList.contains("ls-product-archive")) {
                 document.title = textFor("productsPageTitle", "Products") + " | Lancet Studio";
             } else if (body.classList.contains("ls-not-found")) {
@@ -802,6 +840,8 @@
 
             updateDocumentTitle();
             syncInternalLinks();
+            const feedback = document.querySelector(".ls-final-cta a[href^='mailto:']");
+            if (feedback) feedback.search = "?subject=" + encodeURIComponent("Lancet Studio " + textFor("ctaTitle"));
 
             if (announce) {
                 document.dispatchEvent(new CustomEvent("lancet:languagechange"));
@@ -960,7 +1000,7 @@
             if (event.shiftKey && (active === first || !focusables.includes(active))) {
                 event.preventDefault();
                 last.focus({preventScroll: true});
-            } else if (!event.shiftKey && active === last) {
+            } else if (!event.shiftKey && (active === last || !focusables.includes(active))) {
                 event.preventDefault();
                 first.focus({preventScroll: true});
             }
@@ -1013,11 +1053,31 @@
         const header = document.querySelector("[data-site-header]");
         if (!header) return;
 
+        const links = Array.from(header.querySelectorAll(".nav a[data-i18n]"));
+        const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+        const current = document.querySelector(".ls-product, .ls-archive") ? "products"
+            : body.classList.contains("page-about") ? "about"
+            : body.matches(".page-privacy, .page-shuttermap-privacy, .page-liuyedao-privacy") ? "privacy" : "";
+        let activeLink;
         let framePending = false;
         let scrolled = null;
 
         function updateHeader() {
             framePending = false;
+            let next = links.find(link => link.dataset.i18n === current);
+            if (body.classList.contains("ls-home")) {
+                const line = header.getBoundingClientRect().bottom + 48;
+                sections.forEach(function (section, index) {
+                    if (!section) return;
+                    const bounds = section.getBoundingClientRect();
+                    if (bounds.top <= line && bounds.bottom > line) next = links[index];
+                });
+            }
+            if (next !== activeLink) {
+                activeLink?.removeAttribute("aria-current");
+                next?.setAttribute("aria-current", next.hash ? "location" : "page");
+                activeLink = next;
+            }
             const nextScrolled = window.scrollY > 24;
             if (nextScrolled === scrolled) return;
             scrolled = nextScrolled;
@@ -1032,6 +1092,8 @@
 
         updateHeader();
         window.addEventListener("scroll", scheduleHeaderUpdate, {passive: true});
+        window.addEventListener("resize", scheduleHeaderUpdate, {passive: true});
+        document.addEventListener("lancet:languagechange", scheduleHeaderUpdate);
     }
 
     function initReveals() {
@@ -1058,9 +1120,9 @@
             });
         }, {rootMargin: "0px 0px -8% 0px", threshold: 0.06});
 
+        // Never hide content that was already painted or is being read via keyboard.
         revealItems.forEach(function (item) {
-            // Hero content includes the LCP candidates and should never wait on motion.
-            if (item.closest(".ls-home-hero, .ls-product-hero")) {
+            if (item.closest(".ls-home-hero, .ls-product-hero") || item.getBoundingClientRect().top < window.innerHeight) {
                 item.classList.add("is-visible");
             } else {
                 revealObserver.observe(item);
@@ -1265,11 +1327,12 @@
         navigationSections.forEach(function (heading) {
             const link = document.createElement("a");
             link.href = "#" + heading.id;
-            link.textContent = heading.textContent.trim();
-            if (heading.dataset.i18n) {
-                link.dataset.i18n = heading.dataset.i18n;
-                link.dataset.i18nDefault = heading.getAttribute("data-i18n-default") || heading.textContent.trim();
+            const key = heading.dataset.navI18n || heading.dataset.i18n;
+            if (key) {
+                link.dataset.i18n = key;
+                link.dataset.i18nDefault = translations.zh[key] || heading.dataset.i18nDefault || heading.textContent.trim();
             }
+            link.textContent = heading.textContent.trim();
             linkFragment.appendChild(link);
             linkMap.set(heading, link);
         });
@@ -1283,12 +1346,15 @@
 
         function updateNavigationControls() {
             navigationFramePending = false;
+            // Measure the labels independently of space reserved for scroll buttons.
+            const gap = parseFloat(getComputedStyle(productNavigationScroller).columnGap) || 0;
+            const needed = sectionLinks.offsetWidth + (overviewLink?.offsetWidth || 0) + gap;
+            const hasOverflow = needed > productNavigationScroller.clientWidth + 1;
+            productNavigationShell.classList.toggle("has-overflow", hasOverflow);
             const maximumScroll = Math.max(0, productNavigationScroller.scrollWidth - productNavigationScroller.clientWidth);
-            const hasOverflow = maximumScroll > 2;
             const canScrollPrevious = hasOverflow && productNavigationScroller.scrollLeft > 2;
             const canScrollNext = hasOverflow && productNavigationScroller.scrollLeft < maximumScroll - 2;
 
-            productNavigationShell.classList.toggle("has-overflow", hasOverflow);
             productNavigationShell.classList.toggle("can-scroll-previous", canScrollPrevious);
             productNavigationShell.classList.toggle("can-scroll-next", canScrollNext);
             if (previousButton) {
@@ -1308,7 +1374,7 @@
         }
 
         function scrollNavigation(direction) {
-            const distance = Math.max(220, productNavigationScroller.clientWidth * 0.72);
+            const distance = Math.max(120, productNavigationScroller.clientWidth - 120);
             productNavigationScroller.scrollBy({
                 left: direction * distance,
                 behavior: reducedMotionMedia.matches ? "auto" : "smooth"
@@ -1319,7 +1385,7 @@
             if (!link) return;
             const scrollerBounds = productNavigationScroller.getBoundingClientRect();
             const linkBounds = link.getBoundingClientRect();
-            const edge = 48;
+            const edge = productNavigationShell.classList.contains("has-overflow") ? 58 : 0;
             let distance = 0;
 
             if (linkBounds.left < scrollerBounds.left + edge) {
@@ -1343,9 +1409,12 @@
             scrollNavigation(1);
         });
         productNavigationScroller.addEventListener("scroll", scheduleNavigationUpdate, {passive: true});
+        productNavigationScroller.addEventListener("focusin", function (event) {
+            keepLinkVisible(event.target.closest("a"));
+        });
         window.addEventListener("resize", scheduleNavigationUpdate, {passive: true});
         document.addEventListener("lancet:languagechange", function () {
-            scheduleNavigationUpdate();
+            updateNavigationControls();
             keepLinkVisible(activeHeading ? linkMap.get(activeHeading) : null);
         });
 
@@ -1357,7 +1426,12 @@
         });
 
         if ("ResizeObserver" in window) {
-            new ResizeObserver(scheduleNavigationUpdate).observe(productNavigationScroller);
+            const observer = new ResizeObserver(function () {
+                updateNavigationControls();
+                keepLinkVisible(linkMap.get(activeHeading));
+            });
+            observer.observe(productNavigationScroller);
+            observer.observe(sectionLinks);
         }
 
         scheduleNavigationUpdate();
@@ -1384,7 +1458,12 @@
 
         function updateActiveSection() {
             activeSectionFramePending = false;
-            const activationLine = productNavigation.getBoundingClientRect().bottom + 40;
+            const bounds = productNavigation.getBoundingClientRect();
+            if (overview && bounds.top > parseFloat(getComputedStyle(productNavigation).top) + 1) {
+                setActiveHeading(overview);
+                return;
+            }
+            const activationLine = bounds.bottom + 40;
             let nextHeading = overview || navigationSections[0] || sections[0];
 
             navigationSections.forEach(function (heading) {
@@ -1511,6 +1590,9 @@
         function updateCloseLabel() {
             dialog.setAttribute("aria-label", language.text("lightboxLabel", "图片预览"));
             closeButton.textContent = "× " + language.text("lightboxClose", "关闭预览");
+            images.forEach(function (image) {
+                image.setAttribute("aria-label", image.alt + " · " + language.text("lightboxOpen"));
+            });
         }
 
         function openLightbox(image) {
@@ -1545,6 +1627,7 @@
             image.setAttribute("data-zoomable-image", "");
             image.setAttribute("tabindex", "0");
             image.setAttribute("role", "button");
+            image.setAttribute("aria-haspopup", "dialog");
             image.addEventListener("click", function () {
                 openLightbox(image);
             });

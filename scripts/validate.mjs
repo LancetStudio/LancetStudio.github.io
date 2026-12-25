@@ -140,6 +140,7 @@ function translationKeys(script) {
 async function main() {
   const pages = JSON.parse(await fs.readFile(path.join(source, 'pages.json'), 'utf8'));
   const productCards = (await fs.readFile(path.join(source, 'product-cards.html'), 'utf8')).trim();
+  const archiveCards = productCards.replaceAll('<h3>', '<h2>').replaceAll('</h3>', '</h2>');
   const redirects = JSON.parse(await fs.readFile(path.join(source, 'redirects.json'), 'utf8'));
   const files = await walk(dist);
   const fileMap = new Map(files.map((entry) => ['/' + entry.relative, entry]));
@@ -225,7 +226,7 @@ async function main() {
         if (attributes[attribute]) for (const reference of srcsetURLs(attributes[attribute])) checkReference(reference, basePath, `${file} ${attribute}`, false);
       }
       if (attributes.style) for (const reference of cssURLs(attributes.style)) checkReference(reference, basePath, `${file} style`);
-      for (const attribute of ['data-i18n', 'data-i18n-alt', 'data-i18n-aria-label', 'data-i18n-title', 'data-i18n-placeholder']) {
+      for (const attribute of ['data-i18n', 'data-nav-i18n', 'data-i18n-alt', 'data-i18n-aria-label', 'data-i18n-title', 'data-i18n-placeholder']) {
         if (attributes[attribute]) i18nKeys.add(attributes[attribute]);
       }
     }
@@ -268,7 +269,7 @@ async function main() {
     const html = texts.get(output.slice(1));
     for (const field of ['content', 'head']) {
       const original = (await fs.readFile(path.join(source, page[field]), 'utf8'))
-        .replaceAll('{{PRODUCT_CARDS}}', () => productCards).replaceAll('{{ORIGIN}}', origin)
+        .replaceAll('{{PRODUCT_CARDS}}', () => page.path === '/' ? productCards : archiveCards).replaceAll('{{ORIGIN}}', origin)
         .replaceAll('{{BSA_WECHAT_CODE}}', `/${codePath}?v=${codeVersion}`);
       if (!html.includes(original)) fail(`Captured ${field} changed or missing: ${page.path}`);
     }
@@ -287,7 +288,7 @@ async function main() {
     for (const index of ['index.html', 'product/index.html', 'tag/chan-pin/index.html', 'author/siwei_li/index.html']) {
       const html = texts.get(index) || '';
       const [content, footer] = html.split('<footer class="ls-footer">');
-      if (!content.includes(productCards) || !footer?.includes(`href="${route}"`)) fail(`Missing product entry for ${route} in ${index}`);
+      if (!content.includes(index === 'index.html' ? productCards : archiveCards) || !footer?.includes(`href="${route}"`)) fail(`Missing product entry for ${route} in ${index}`);
     }
   }
 
