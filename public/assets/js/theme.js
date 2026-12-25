@@ -49,10 +49,14 @@
             bsaTitle: "BSA 体表面积计算",
             bsaSummary: "BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供三种 BSA 公式、剂量依据与配药提示。",
             bsaStatus: "微信小程序 · 已发布",
+            bsaHeroAlt: "体表面积 BSA 微信小程序功能介绍",
             learnBsa: "查看 BSA",
-            openMiniProgram: "查看使用方式",
+            openMiniProgram: "查看微信小程序码",
+            closeMiniProgramCode: "关闭小程序码",
+            miniProgramCodeAlt: "体表面积BSA 微信小程序码",
+            miniProgramScan: "用微信扫一扫，或在微信内长按识别。",
             bsaAccessTitle: "打开 BSA 小程序",
-            bsaAccessBody: "在微信中搜索下方名称，选择“小程序”即可打开。",
+            bsaAccessBody: "用微信扫描小程序码，或在微信的“小程序”中搜索下方名称。",
             miniProgramSearchLabel: "微信搜索：",
             copyMiniProgramName: "复制小程序名称",
             miniProgramNameCopied: "已复制“体表面积BSA”，请前往微信搜索。",
@@ -369,12 +373,16 @@
             bsaTitle: "BSA Body Surface Area Calculator",
             bsaSummary: "The BSA WeChat Mini Program supports adult body surface area calculations and checks of common breast cancer regimens, with three BSA formulas, dosing references, and preparation notes.",
             bsaStatus: "Available · WeChat Mini Program",
+            bsaHeroAlt: "Overview of the BSA WeChat Mini Program",
             learnBsa: "View BSA",
-            openMiniProgram: "How to access BSA",
+            openMiniProgram: "Show WeChat code",
+            closeMiniProgramCode: "Close WeChat code",
+            miniProgramCodeAlt: "WeChat Mini Program code for 体表面积BSA",
+            miniProgramScan: "Scan with WeChat, or press and hold the code in WeChat.",
             bsaAccessTitle: "Open the BSA Mini Program",
-            bsaAccessBody: "Search for the name below in WeChat, then select Mini Programs.",
+            bsaAccessBody: "Scan the code with WeChat or search for the name below under Mini Programs.",
             miniProgramSearchLabel: "Search in WeChat: ",
-            copyMiniProgramName: "Copy Mini Program name",
+            copyMiniProgramName: "Copy name",
             miniProgramNameCopied: "Copied \"体表面积BSA\". Open WeChat and paste it into Search.",
             miniProgramNameCopyFailed: "Automatic copy was unavailable. Copy \"体表面积BSA\" manually.",
             openBLT2Status: "MIT Open Source · macOS",
@@ -806,16 +814,18 @@
             }
         }
 
-        function fragmentLanguage() {
+        function fragmentTarget() {
             const id = window.location.hash.slice(1);
-            if (!id) return "";
-            let target = document.getElementById(id);
+            if (!id) return null;
             try {
-                target ||= document.getElementById(decodeURIComponent(id));
+                return document.getElementById(id) || document.getElementById(decodeURIComponent(id));
             } catch {
-                return "";
+                return null;
             }
-            return target?.closest("[data-content-language]")?.dataset.contentLanguage || "";
+        }
+
+        function fragmentLanguage() {
+            return fragmentTarget()?.closest("[data-content-language]")?.dataset.contentLanguage || "";
         }
 
         function chooseLanguage(language, updateUrl) {
@@ -852,7 +862,7 @@
             const language = fragmentLanguage();
             if (language && language !== currentLanguage) {
                 chooseLanguage(language, true);
-                document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+                fragmentTarget()?.scrollIntoView();
             }
         });
 
@@ -1076,18 +1086,43 @@
         });
     }
 
-    function initMiniProgramCopy(language) {
+    function initMiniProgram(language) {
         const buttons = document.querySelectorAll("[data-copy-mini-program-name]");
         if (!buttons.length) return;
 
-        function fallbackCopy(value) {
+        const dialog = document.getElementById("ls-bsa-dialog");
+        if (typeof dialog?.showModal === "function") {
+            document.querySelectorAll("[data-mini-program-code]").forEach(function (link) {
+                link.setAttribute("aria-haspopup", "dialog");
+                link.setAttribute("aria-controls", dialog.id);
+                link.addEventListener("click", function (event) {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    dialog.querySelector("[data-mini-program-copy-status]").textContent = "";
+                    dialog.showModal();
+                    event.preventDefault();
+                });
+            });
+            dialog.querySelector(".ls-mini-program-dialog__close").addEventListener("click", function () {
+                dialog.close();
+            });
+            dialog.addEventListener("click", function (event) {
+                if (event.target === dialog) dialog.close();
+            });
+        }
+
+        function fallbackCopy(value, button) {
             const field = document.createElement("textarea");
             field.value = value;
             field.setAttribute("readonly", "");
             field.style.position = "fixed";
+            field.style.top = "0";
+            field.style.left = "0";
+            field.style.fontSize = "16px";
             field.style.opacity = "0";
-            document.body.appendChild(field);
+            (button.closest("dialog") || document.body).appendChild(field);
+            field.focus({preventScroll: true});
             field.select();
+            field.setSelectionRange(0, value.length);
 
             let copied = false;
             try {
@@ -1096,13 +1131,15 @@
                 copied = false;
             }
             field.remove();
+            button.focus({preventScroll: true});
             return copied;
         }
 
         buttons.forEach(function (button) {
             button.addEventListener("click", async function () {
                 const value = button.dataset.copyMiniProgramName;
-                const status = document.querySelector("[data-mini-program-copy-status]");
+                const status = document.getElementById(button.getAttribute("aria-describedby"));
+                if (status) status.textContent = "";
                 let copied = false;
 
                 try {
@@ -1114,13 +1151,18 @@
                     copied = false;
                 }
 
-                if (!copied) copied = fallbackCopy(value);
+                if (!copied) copied = fallbackCopy(value, button);
                 if (status) {
                     status.textContent = language.text(
                         copied ? "miniProgramNameCopied" : "miniProgramNameCopyFailed",
                         copied ? "已复制“体表面积BSA”，请前往微信搜索。" : "未能自动复制，请手动复制“体表面积BSA”。"
                     );
                 }
+            });
+        });
+        document.addEventListener("lancet:languagechange", function () {
+            document.querySelectorAll("[data-mini-program-copy-status]").forEach(function (status) {
+                status.textContent = "";
             });
         });
     }
@@ -1350,6 +1392,11 @@
                 const section = heading.closest("section") || heading;
                 if (section.getBoundingClientRect().top <= activationLine) nextHeading = heading;
             });
+            // The last section may be too short to reach the sticky navigation.
+            if (navigationSections.length && window.scrollY > 0 &&
+                window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+                nextHeading = navigationSections[navigationSections.length - 1];
+            }
             setActiveHeading(nextHeading);
         }
 
@@ -1438,11 +1485,11 @@
     }
 
     function initLightbox(language) {
-        const selector = ".ls-openloupe-hero-visual__mac, .ls-shuttermap-hero-visual img, .ls-shuttermap-shot img, .ls-product-shot img, .kg-image-card .kg-image";
+        const selector = ".ls-product-hero__media > img, .ls-openloupe-hero-visual__mac, .ls-shuttermap-hero-visual img, .ls-shuttermap-shot img, .ls-product-shot img, .kg-image-card .kg-image";
         const images = Array.from(document.querySelectorAll(selector)).filter(function (image) {
             return !image.closest("a");
         });
-        if (!images.length || typeof HTMLDialogElement === "undefined") return;
+        if (!images.length || typeof window.HTMLDialogElement?.prototype.showModal !== "function") return;
 
         const dialog = document.createElement("dialog");
         dialog.className = "ls-lightbox";
@@ -1485,7 +1532,7 @@
 
         closeButton.addEventListener("click", closeLightbox);
         dialog.addEventListener("click", function (event) {
-            if (event.target === dialog) closeLightbox();
+            if (event.target === dialog || event.target.classList.contains("ls-lightbox__frame")) closeLightbox();
         });
         dialog.addEventListener("close", function () {
             if (triggerElement && typeof triggerElement.focus === "function") {
@@ -1528,7 +1575,7 @@
     initHeader();
     initReveals();
     initDeferredMedia();
-    initMiniProgramCopy(language);
+    initMiniProgram(language);
     initProductPage(language);
     initLightbox(language);
 }());

@@ -121,7 +121,7 @@ Updated: 2026-12-25
 ### BSA 体表面积计算｜微信小程序
 URL: {{ORIGIN}}/product/bsa/
 Status: 微信小程序 · 已发布
-Access: 微信搜索“体表面积BSA”
+Access: [微信小程序码]({{ORIGIN}}/assets/images/bsa-wechat-code.jpg) 或在微信搜索“体表面积BSA”
 Updated: 2026-12-25
 
 BSA 微信小程序用于成人体表面积计算及乳腺肿瘤常用方案复核，提供 Gehan-George、Du Bois 和 Mosteller 三种成人 BSA 公式、乳腺肿瘤常见方案（HR+/HER2−、HER2 阳性、三阴性）剂量依据、卡铂 AUC 分别处理与配药提示。
