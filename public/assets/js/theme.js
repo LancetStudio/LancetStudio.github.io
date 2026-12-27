@@ -18,8 +18,15 @@
             heroHeadline: "开发真正需要的软件",
             heroLead: "柳叶刀科技工作室（Lancet Studio）由独立开发者运营，开发和维护临床计算、科研显微阅片与摄影位置管理应用。",
             heroSecondary: "了解工作室",
-            currentBuild: "App Store 已上架",
+            currentBuild: "App Store 已上架 · iPhone / iPad / Mac",
             currentProduct: "已发布产品",
+            shutterMapPromoBadge: "新年限时特惠",
+            shutterMapPromoPrice: "¥48",
+            shutterMapPromoOriginal: "¥68",
+            shutterMapPromoEndsShort: "截至 2027-01-10 · 一次购买无订阅",
+            shutterMapPromoMeta: "全球同步 7 折，一次购买解锁三端，截至 2027 年 1 月 10 日",
+            shutterMapCardPromo: "新年限时特惠 ¥48（原价 ¥68，截至 2027-01-10）",
+            shutterMapNoticePromo: "新年限时特惠进行中：2027 年 1 月 10 日前一次性买断仅需 ¥48（原价 ¥68，海外同步享约 7 折），活动结束后自动恢复原价。",
             heroShutterMapSummary: "ShutterMap 使用 iPhone 或 iPad 记录拍摄位置，并可在 iPhone、iPad 或 Mac 上管理 GPX、匹配照片和视频，再按需写入位置与创作者信息。",
             viewProgress: "查看并下载",
             productsDescription: "查看各产品的功能、适用设备和获取方式。",
@@ -362,8 +369,15 @@
             heroHeadline: "Software built around real needs",
             heroLead: "Lancet Studio (柳叶刀科技工作室) is run by an independent developer, building and maintaining apps for clinical calculations, research microscopy viewing, and photography location management.",
             heroSecondary: "About the studio",
-            currentBuild: "Available on the App Store",
+            currentBuild: "App Store · iPhone, iPad & Mac",
             currentProduct: "Released product",
+            shutterMapPromoBadge: "New Year Offer",
+            shutterMapPromoPrice: "$6.99",
+            shutterMapPromoOriginal: "$9.99",
+            shutterMapPromoEndsShort: "Ends Jan 10, 2027 · One-time purchase",
+            shutterMapPromoMeta: "30% off worldwide, unlocks iPhone, iPad & Mac · Ends Jan 10, 2027",
+            shutterMapCardPromo: "New Year offer: $6.99 (reg. $9.99, ends Jan 10, 2027)",
+            shutterMapNoticePromo: "Limited-time New Year offer: one-time lifetime unlock is $6.99 (reg. $9.99, 30% off worldwide) through Jan 10, 2027, then returns to the standard price automatically.",
             heroShutterMapSummary: "ShutterMap records shooting locations on iPhone or iPad, then manages GPX, matches photos and videos, and writes location and creator metadata on iPhone, iPad, or Mac.",
             viewProgress: "View and download",
             productsDescription: "Explore each product’s features, supported devices, and download options.",
@@ -716,6 +730,18 @@
             return supported.includes(candidate) ? candidate : "";
         }
 
+        function detectSystemLanguage() {
+            const list = Array.isArray(navigator.languages) && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || navigator.userLanguage || ""];
+            for (let i = 0; i < list.length; i++) {
+                const code = String(list[i] || "").toLowerCase();
+                if (code === "zh" || code.startsWith("zh-")) return "zh";
+                if (code === "en" || code.startsWith("en-")) return "en";
+            }
+            return list.some(Boolean) ? "en" : "zh";
+        }
+
         function storedLanguage() {
             try {
                 return normaliseLanguage(window.localStorage.getItem(storageKey));
@@ -766,8 +792,12 @@
                     link.setAttribute("href", url.hash);
                     return;
                 }
-                if (currentLanguage === "zh") url.searchParams.delete("lang");
-                else url.searchParams.set("lang", currentLanguage);
+                const systemLanguage = detectSystemLanguage();
+                if (currentLanguage === systemLanguage && !new URLSearchParams(window.location.search).get("lang")) {
+                    url.searchParams.delete("lang");
+                } else {
+                    url.searchParams.set("lang", currentLanguage);
+                }
 
                 link.href = url.href;
             });
@@ -879,7 +909,7 @@
             if (updateUrl) {
                 const url = new URL(window.location.href);
                 if (fragmentLanguage() && fragmentLanguage() !== currentLanguage) url.hash = "";
-                if (currentLanguage === "zh") url.searchParams.delete("lang");
+                if (currentLanguage === detectSystemLanguage()) url.searchParams.delete("lang");
                 else url.searchParams.set("lang", currentLanguage);
                 window.history.replaceState(null, "", url.href);
             }
@@ -888,7 +918,7 @@
         }
 
         const requestedLanguage = normaliseLanguage(new URLSearchParams(window.location.search).get("lang"));
-        currentLanguage = fragmentLanguage() || requestedLanguage || storedLanguage() || "zh";
+        currentLanguage = fragmentLanguage() || requestedLanguage || storedLanguage() || detectSystemLanguage();
         if (requestedLanguage) {
             try {
                 window.localStorage.setItem(storageKey, currentLanguage);
@@ -897,6 +927,16 @@
             }
         }
         applyLanguage(false);
+        root.classList.add("i18n-ready");
+
+        window.addEventListener("languagechange", function () {
+            if (storedLanguage() || normaliseLanguage(new URLSearchParams(window.location.search).get("lang"))) return;
+            const next = detectSystemLanguage();
+            if (next !== currentLanguage) {
+                currentLanguage = next;
+                applyLanguage(true);
+            }
+        });
 
         window.addEventListener("hashchange", function () {
             const language = fragmentLanguage();
@@ -1643,6 +1683,16 @@
         updateCloseLabel();
     }
 
+    function initPromoWindows() {
+        const now = Date.now();
+        document.querySelectorAll("[data-promo-until]").forEach(function (element) {
+            const deadline = Date.parse(element.dataset.promoUntil || "");
+            if (Number.isFinite(deadline) && now >= deadline) {
+                element.hidden = true;
+            }
+        });
+    }
+
     // Apple's country-neutral URLs can redirect mainland visitors to Today.
     // Keep the international storefront selector for visitors outside China.
     const storeLinks = document.querySelectorAll("a[data-app-store]");
@@ -1653,6 +1703,7 @@
     }
 
     const language = initLanguage();
+    initPromoWindows();
     initColorScheme(language);
     initMenu();
     initHeader();
