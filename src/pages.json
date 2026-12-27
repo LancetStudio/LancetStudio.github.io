@@ -142,5 +142,23 @@
     "sourceUrl": "https://lancet.studio/tag/wei-xin-xiao-cheng-xu/",
     "title": "微信小程序 - 柳叶刀科技工作室｜Lancet Studio",
     "lastmod": "2026-10-06T06:42:01.000Z"
+  },
+  {
+    "path": "/privacy/shutterseek/",
+    "content": "pages/privacy-shutterseek.html",
+    "head": "heads/privacy-shutterseek.html",
+    "bodyClass": "page-template page-shutterseek-privacy",
+    "sourceUrl": "https://lancet.studio/privacy/shutterseek/",
+    "title": "ShutterSeek 隐私政策 / Privacy Policy",
+    "lastmod": "2026-12-27T05:08:00.000Z"
+  },
+  {
+    "path": "/support/shutterseek/",
+    "content": "pages/support-shutterseek.html",
+    "head": "heads/support-shutterseek.html",
+    "bodyClass": "page-template page-shutterseek-support",
+    "sourceUrl": "https://lancet.studio/support/shutterseek/",
+    "title": "ShutterSeek 使用支持 / Support",
+    "lastmod": "2026-12-27T05:08:00.000Z"
   }
 ]
