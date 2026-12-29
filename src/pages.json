@@ -6,7 +6,7 @@
     "bodyClass": "home-template ls-home",
     "sourceUrl": "https://lancet.studio/",
     "title": "柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/about/",
@@ -15,7 +15,7 @@
     "bodyClass": "page-template page-about",
     "sourceUrl": "https://lancet.studio/about/",
     "title": "关于工作室｜Lancet Studio",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/author/siwei_li/",
@@ -24,7 +24,7 @@
     "bodyClass": "author-template author-siwei_li",
     "sourceUrl": "https://lancet.studio/author/siwei_li/",
     "title": "Siwei Li - 柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/liuyedao-privacy/",
@@ -51,7 +51,7 @@
     "bodyClass": "page-template page-privacy",
     "sourceUrl": "https://lancet.studio/privacy/",
     "title": "隐私｜Lancet Studio",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/privacy/shuttermap/",
@@ -69,7 +69,7 @@
     "bodyClass": "ls-product-archive",
     "sourceUrl": "https://lancet.studio/product/",
     "title": "产品｜柳叶刀科技工作室 · Lancet Studio",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/product/bsa/",
@@ -87,7 +87,7 @@
     "bodyClass": "post-template tag-hash-product tag-chan-pin ls-product-page",
     "sourceUrl": "https://lancet.studio/product/openblt2/",
     "title": "OpenBLT2｜小动物活体成像阅片器",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/product/openloupe/",
@@ -96,7 +96,7 @@
     "bodyClass": "post-template tag-hash-product tag-chan-pin ls-product-page",
     "sourceUrl": "https://lancet.studio/product/openloupe/",
     "title": "OpenLoupe｜全景病理与多色荧光显微切片阅片器",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/product/openwb/",
@@ -105,7 +105,7 @@
     "bodyClass": "post-template tag-hash-product tag-chan-pin ls-product-page",
     "sourceUrl": "https://lancet.studio/product/openwb/",
     "title": "OpenWB｜Western Blot 曝光图工作台",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/product/shuttermap/",
@@ -115,6 +115,15 @@
     "sourceUrl": "https://lancet.studio/product/shuttermap/",
     "title": "ShutterMap｜位置记录、GPX 与照片视频地理标记",
     "lastmod": "2026-12-25T10:59:59.000Z"
+  },
+  {
+    "path": "/product/shutterseek/",
+    "content": "pages/product-shutterseek.html",
+    "head": "heads/product-shutterseek.html",
+    "bodyClass": "post-template tag-hash-product tag-chan-pin ls-product-page",
+    "sourceUrl": "https://lancet.studio/product/shutterseek/",
+    "title": "ShutterSeek｜按画面反查相机 RAW 原片",
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/shuttermap-review-samples/",
@@ -132,7 +141,7 @@
     "bodyClass": "tag-template tag-chan-pin",
     "sourceUrl": "https://lancet.studio/tag/chan-pin/",
     "title": "产品 - 柳叶刀科技工作室｜Lancet Studio",
-    "lastmod": "2026-12-25T10:59:59.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/tag/wei-xin-xiao-cheng-xu/",
@@ -150,7 +159,7 @@
     "bodyClass": "page-template page-shutterseek-privacy",
     "sourceUrl": "https://lancet.studio/privacy/shutterseek/",
     "title": "ShutterSeek 隐私政策 / Privacy Policy",
-    "lastmod": "2026-12-27T05:08:00.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   },
   {
     "path": "/support/shutterseek/",
@@ -159,6 +168,6 @@
     "bodyClass": "page-template page-shutterseek-support",
     "sourceUrl": "https://lancet.studio/support/shutterseek/",
     "title": "ShutterSeek 使用支持 / Support",
-    "lastmod": "2026-12-27T05:08:00.000Z"
+    "lastmod": "2026-12-29T14:30:00.000Z"
   }
 ]

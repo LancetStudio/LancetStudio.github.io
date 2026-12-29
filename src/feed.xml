@@ -2,24 +2,31 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>柳叶刀科技工作室｜Lancet Studio</title>
-    <description>柳叶刀科技工作室（Lancet Studio）开发 BSA、OpenLoupe、ShutterMap、OpenBLT2 和 OpenWB，提供产品介绍、获取方式与隐私说明。</description>
+    <description>柳叶刀科技工作室（Lancet Studio）开发 BSA、OpenLoupe、ShutterMap、OpenBLT2、OpenWB 和 ShutterSeek，提供产品介绍、获取方式与隐私说明。</description>
     <link>{{ORIGIN}}/</link>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 10:59:59 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 14:30:00 GMT</lastBuildDate>
     <atom:link href="{{ORIGIN}}/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>OpenBLT2｜小动物活体成像阅片器</title>
-      <link>{{ORIGIN}}/product/openblt2/</link>
-      <guid isPermaLink="true">{{ORIGIN}}/product/openblt2/</guid>
-      <pubDate>Fri, 25 Dec 2026 10:59:59 GMT</pubDate>
-      <description>面向小动物活体成像的原生 macOS 阅片器。打开 BLT2 与单通道 16 位发光 TIFF，支持明场叠图、全组统一标尺拼图与定量 ROI 统计，全程本地离线运行。</description>
+      <title>ShutterSeek｜按画面反查相机 RAW 原片</title>
+      <link>{{ORIGIN}}/product/shutterseek/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/shutterseek/</guid>
+      <pubDate>Tue, 29 Dec 2026 14:30:00 GMT</pubDate>
+      <description>面向摄影师的原生 macOS 原片反查工具。按画面内容将修图、微信压缩回图或截图匹配到相机 RAW 或原片，并排同步放大核对后安全导出副本，全程本机离线运行。</description>
     </item>
     <item>
       <title>OpenWB｜Western Blot 曝光图工作台</title>
       <link>{{ORIGIN}}/product/openwb/</link>
       <guid isPermaLink="true">{{ORIGIN}}/product/openwb/</guid>
-      <pubDate>Fri, 25 Dec 2026 10:59:59 GMT</pubDate>
-      <description>原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供全局色阶调节、泳道标注与 Marker 对齐，不含局部笔刷。</description>
+      <pubDate>Mon, 28 Dec 2026 01:38:40 GMT</pubDate>
+      <description>原生 macOS Western Blot 曝光图工作台。支持 FCZ、SCN、MSCN、1SC 和 16 位 TIFF/PNG，提供自适应全局色阶、360° 自由旋转、泳道标注与 Marker 对齐，不含局部笔刷。</description>
+    </item>
+    <item>
+      <title>OpenBLT2｜小动物活体成像阅片器</title>
+      <link>{{ORIGIN}}/product/openblt2/</link>
+      <guid isPermaLink="true">{{ORIGIN}}/product/openblt2/</guid>
+      <pubDate>Sun, 27 Dec 2026 12:52:00 GMT</pubDate>
+      <description>面向小动物活体成像的原生 macOS 阅片器。打开 BLT2 与单通道 16 位发光 TIFF，支持明场叠图、全组统一标尺拼图、交互式裁切与定量 ROI 统计，全程本地离线运行。</description>
     </item>
     <item>
       <title>OpenLoupe｜全景病理与多色荧光显微切片阅片器</title>
