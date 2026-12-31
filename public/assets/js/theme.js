@@ -373,6 +373,8 @@
             navOriginals: "原件与数据",
             navExport: "安全导出",
             shutterPrivacyTitle: "ShutterMap 隐私政策",
+            shutterSeekPrivacyTitle: "ShutterSeek 隐私政策",
+            shutterSeekSupportTitle: "ShutterSeek 使用支持",
             liuyedaoPrivacyTitle: "柳叶刀隐私政策",
             liuyedaoSupportTitle: "柳叶刀支持",
             previousSection: "向左查看目录",
@@ -787,6 +789,8 @@
             navOriginals: "Files & data",
             navExport: "Safe export",
             shutterPrivacyTitle: "ShutterMap Privacy Policy",
+            shutterSeekPrivacyTitle: "ShutterSeek Privacy Policy",
+            shutterSeekSupportTitle: "ShutterSeek Support",
             liuyedaoPrivacyTitle: "柳叶刀 Privacy Policy",
             liuyedaoSupportTitle: "柳叶刀 Support",
             previousSection: "Previous section",
@@ -1043,8 +1047,9 @@
             applyLanguage(true);
         }
 
+        const initialFragmentLanguage = fragmentLanguage();
         const requestedLanguage = normaliseLanguage(new URLSearchParams(window.location.search).get("lang"));
-        currentLanguage = fragmentLanguage() || requestedLanguage || storedLanguage() || detectSystemLanguage();
+        currentLanguage = initialFragmentLanguage || requestedLanguage || storedLanguage() || detectSystemLanguage();
         if (requestedLanguage) {
             try {
                 window.localStorage.setItem(storageKey, currentLanguage);
@@ -1054,6 +1059,9 @@
         }
         applyLanguage(false);
         root.classList.add("i18n-ready");
+        if (initialFragmentLanguage) {
+            fragmentTarget()?.scrollIntoView();
+        }
 
         window.addEventListener("languagechange", function () {
             if (storedLanguage() || normaliseLanguage(new URLSearchParams(window.location.search).get("lang"))) return;

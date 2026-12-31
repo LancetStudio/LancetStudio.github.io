@@ -92,7 +92,7 @@ Permanent synthetic GPX, JPEG (with preserved DateTimeOriginal EXIF), and MOV sa
 
 ### ShutterSeek｜按画面反查相机 RAW 原片
 URL: {{ORIGIN}}/product/shutterseek/
-Status: GitHub GPL-3.0 开源发布（v1.0.1）· Mac App Store 审核中
+Status: GitHub GPL-3.0 开源发布（v1.0.2）· Mac App Store 审核中
 Download: https://github.com/LancetStudio/ShutterSeek/releases/latest
 Source: https://github.com/LancetStudio/ShutterSeek
 Privacy: {{ORIGIN}}/privacy/shutterseek/
@@ -110,7 +110,7 @@ Updated: 2026-12-31
 
 ### OpenWB｜Western Blot 曝光图工作台
 URL: {{ORIGIN}}/product/openwb/
-Status: GitHub GPL-3.0 开源发布（v2.1.1）· Mac App Store 审核中
+Status: GitHub GPL-3.0 开源发布（v2.1.2）· Mac App Store 审核中
 Download: https://github.com/LancetStudio/OpenWB/releases/latest
 Source: https://github.com/LancetStudio/OpenWB
 Updated: 2026-12-31
@@ -125,7 +125,7 @@ Updated: 2026-12-31
 
 ### OpenBLT2｜小动物活体成像阅片器
 URL: {{ORIGIN}}/product/openblt2/
-Status: GitHub GPL-3.0 开源发布（v1.0.5）· Mac App Store 审核中
+Status: GitHub GPL-3.0 开源发布（v1.0.6）· Mac App Store 审核中
 Download: https://github.com/LancetStudio/OpenBLT2/releases/latest
 Source: https://github.com/LancetStudio/OpenBLT2
 Updated: 2026-12-31
@@ -139,7 +139,7 @@ Updated: 2026-12-31
 
 ### OpenLoupe｜全景病理与多色荧光显微切片阅片器
 URL: {{ORIGIN}}/product/openloupe/
-Status: iPhone / iPad / Mac · App Store 已上架与 GitHub GPL-3.0 开源（v1.1.5）
+Status: iPhone / iPad / Mac · App Store 已上架与 GitHub GPL-3.0 开源（v1.1.6）
 App Store: https://apps.apple.com/cn/app/openloupe/id6807307810
 Download: https://github.com/LancetStudio/OpenLoupe/releases/latest
 Source: https://github.com/LancetStudio/OpenLoupe
@@ -156,7 +156,7 @@ Updated: 2026-12-31
 
 ### ShutterMap｜快门地图
 URL: {{ORIGIN}}/product/shuttermap/
-Status: iPhone / iPad / Mac · App Store 已上架与 GitHub GPL-3.0 开源（v1.2.38）
+Status: iPhone / iPad / Mac · App Store 已上架与 GitHub GPL-3.0 开源（v1.2.39）
 App Store: https://apps.apple.com/cn/app/shuttermap/id6798739295
 Download: https://github.com/LancetStudio/ShutterMap/releases/latest
 Source: https://github.com/LancetStudio/ShutterMap
