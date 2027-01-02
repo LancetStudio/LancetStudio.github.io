@@ -31,3 +31,7 @@ npm run preview
 - **切换至正式域名 `lancet.studio`**：
   1. 在仓库 Variables 中设置 `CUSTOM_DOMAIN=lancet.studio`（构建脚本将自动推导 `https://lancet.studio`、生成 `CNAME` 并关闭 `PREVIEW`）。
   2. 在 Cloudflare DNS 更新 `lancet.studio` / `www.lancet.studio` 网站解析（不影响 Fastmail 邮件记录），并建议配置两条 301 Redirect Rule：`/shuttermap-privacy/*` → `/privacy/shuttermap/` 与 `/rss/` → `/rss.xml`（兼容传统 RSS 阅读器）。
+
+## 版权与商标声明
+
+Copyright © 2026–2027 Lancet Studio. All Rights Reserved. 本仓库中的 **Lancet Studio** 名称与图形 Logo、旗下产品名、官方应用图标、截图与网站文案均保留全部权利，公开托管仅用于 GitHub Pages 部署，不授予任何第三方复用或冒充官方的许可，详见 [TRADEMARKS.md](TRADEMARKS.md)。
